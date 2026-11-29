@@ -1,0 +1,142 @@
+{
+ "note": "Black box of every device under test: its code file and the pins its code reads or writes. {ied} is replaced by the protection point. Interface: [ds, pub] = fcn(ds, in, t, par). Inputs: in.sv (Sampled Values of its merging unit) and the datasets of the communication tier delivered in the step, one cell array per protocol handler: in.goose, in.rgoose, in.mms, in.iec104, in.oracle (sr2_comm_step). Outputs: pub (GOOSE dataset, field trip to the breaker; field TT, transfer trip to the paired DERs in Tier III) and ds.out (text for the Relay Output Window). The app adds every dataset of the tier to the black box; the pins listed here mark what the code uses.",
+ "devices": {
+  "PROBE": {
+   "name": "Environment test probe",
+   "desc": "Checks the device interface end to end: one-cycle DFT on the phase currents, definite-time pickup, trip by GOOSE. Not a protection algorithm.",
+   "file": "sr2/matlab/dut/sr2_dut_probe.m",
+   "uses": [
+    "sr2/matlab/lib/sr2_lib_dft.m",
+    "sr2/matlab/lib/sr2_lib_dft_init.m"
+   ],
+   "fpga": true,
+   "params": [
+    "pickup (A, RMS): twice the pre-fault load current at this point",
+    "delay (s): definite time"
+   ],
+   "inputs": [
+    {
+     "pin": "IA",
+     "signal": "Phase A current",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "1 mA per bit",
+     "used": true
+    },
+    {
+     "pin": "IB",
+     "signal": "Phase B current",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "1 mA per bit",
+     "used": true
+    },
+    {
+     "pin": "IC",
+     "signal": "Phase C current",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "1 mA per bit",
+     "used": true
+    },
+    {
+     "pin": "IN",
+     "signal": "Residual current 3I0",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "1 mA per bit",
+     "used": false
+    },
+    {
+     "pin": "VA",
+     "signal": "Phase A voltage",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "10 mV per bit",
+     "used": false
+    },
+    {
+     "pin": "VB",
+     "signal": "Phase B voltage",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "10 mV per bit",
+     "used": false
+    },
+    {
+     "pin": "VC",
+     "signal": "Phase C voltage",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "10 mV per bit",
+     "used": false
+    },
+    {
+     "pin": "VN",
+     "signal": "Residual voltage 3V0",
+     "from": "MU-{ied}",
+     "protocol": "SV 9-2 LE",
+     "unit": "10 mV per bit",
+     "used": false
+    }
+   ],
+   "outputs": [
+    {
+     "pin": "Trip",
+     "signal": "Trip command (BOOLEAN)",
+     "to": "CB-{ied}",
+     "protocol": "GOOSE 8-1, PROBE-{ied}/LLN0$GO$Trip",
+     "used": true
+    },
+    {
+     "pin": "Text",
+     "signal": "Status messages",
+     "to": "Relay Output Window",
+     "protocol": "Text",
+     "used": true
+    }
+   ]
+  },
+  "OCR": {
+   "name": "Overcurrent relay",
+   "desc": "Non-directional 50P/51P and 50N/51N, IEC standard inverse, one-cycle DFT of the Sampled Values. Settings come from the protection scheme: BASE (frozen), DS-1 (central study per state), DS-2 (local load and blocking), LUT-1 (setting groups), LUT-2 (interpolated table).",
+   "file": "sr2/matlab/dut/sr2_dut_ocr.m",
+   "uses": [
+    "sr2/matlab/lib/sr2_lib_dft.m",
+    "sr2/matlab/lib/sr2_lib_dft_init.m"
+   ],
+   "fpga": true,
+   "params": [
+    "p51, tms_p (A, RMS primary): 51P pickup and time multiplier",
+    "n51, tms_n (A): 51N pickup on 3I0 and time multiplier",
+    "p50, n50 (A): instantaneous pickups, 0 = off",
+    "tt: publish the trip as transfer trip to the paired DERs",
+    "learn, blk, d50: DS-2 options (load measurement, blocking by the downstream relay, delay of the 50 elements)",
+    "group, note: active setting group and the report of the scheme (Relay Output Window)"
+   ],
+   "inputs": [
+    {"pin": "IA", "signal": "Phase A current", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "1 mA per bit", "used": true},
+    {"pin": "IB", "signal": "Phase B current", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "1 mA per bit", "used": true},
+    {"pin": "IC", "signal": "Phase C current", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "1 mA per bit", "used": true},
+    {"pin": "IN", "signal": "Residual current 3I0", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "1 mA per bit", "used": true},
+    {"pin": "VA", "signal": "Phase A voltage", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "10 mV per bit", "used": false},
+    {"pin": "VB", "signal": "Phase B voltage", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "10 mV per bit", "used": false},
+    {"pin": "VC", "signal": "Phase C voltage", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "10 mV per bit", "used": false},
+    {"pin": "VN", "signal": "Residual voltage 3V0", "from": "MU-{ied}", "protocol": "SV 9-2 LE", "unit": "10 mV per bit", "used": false},
+    {"pin": "BLK", "signal": "Status of the downstream relay (DS-2 blocking)", "from": "downstream IED", "protocol": "R-GOOSE", "unit": "status code", "used": true}
+   ],
+   "outputs": [
+    {"pin": "Trip", "signal": "Trip command (BOOLEAN)", "to": "CB-{ied}", "protocol": "GOOSE 8-1, OCR-{ied}/LLN0$GO$Trip", "used": true},
+    {"pin": "TT", "signal": "Transfer trip to the paired DERs", "to": "DER gateway", "protocol": "R-GOOSE", "used": true},
+    {"pin": "Text", "signal": "Status messages, setting group, scheme report", "to": "Relay Output Window", "protocol": "Text", "used": true}
+   ]
+  },
+  "NONE": {
+   "name": "No device",
+   "desc": "The merging unit publishes Sampled Values but no device under test subscribes; the breaker only follows scheduled operations.",
+   "file": "",
+   "inputs": [],
+   "outputs": []
+  }
+ }
+}

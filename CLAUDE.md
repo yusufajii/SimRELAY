@@ -8,7 +8,8 @@ sebagai dasar urgensi relai adaptif.
 menjalankan, hasil validasi, keputusan yang masih menunggu pengguna, dan jebakan teknis yang
 sudah ditemukan. Kalau pengguna berkata "migrasi kesini" atau "lanjutkan", mulai dari bagian
 "Status dan langkah berikutnya" di dokumen itu. Posisi terbaru (paper selesai, rencana SimRELAY 2)
-ada di `docs/handover/README.md`. Pekerjaan campaign "Proof of Urgencies TA Proteksi
+ada di `docs/handover/README.md`. **SimRELAY 2** (branch `v2/phasor-sil`) seluruhnya MATLAB: kode di `sr2/matlab`,
+status tahap 1 di `docs/handover/SIMRELAY2_STAGE1.md`; engine Python dipensiunkan (SimRELAY 1.0 di tag `v1.0-phasor`). Pekerjaan campaign "Proof of Urgencies TA Proteksi
 Adaptif" (PoU) direncanakan di `docs/CAMPAIGN_PoU.md`.
 
 ## Ringkas
@@ -27,6 +28,13 @@ Adaptif" (PoU) direncanakan di `docs/CAMPAIGN_PoU.md`.
 
 - Teks di UI website: bahasa Inggris formal dan baku. Jangan pakai em dash, titik tengah, atau
   panah sebagai tanda baca di teks UI. Gaya putih, bersih, modern, profesional.
+- **Penamaan di UI tanpa keterangan apa pun** (aturan tegas pengguna, 29 November 2026): judul, field,
+  opsi, label diagram, dan hasil data hanya berisi nama variabel, nama komponen, atau tipe, seperti
+  aplikasi profesional. Contoh: `IED-L1` (bukan "IED-L1, REC-L1 (Lateral 818)"), `IBR-GFL`, `CB-A`,
+  `Vmin`, `t_on`, `DCC`/`ADMS`. Tanpa tanda kurung penjelas, tanpa kalimat. Penjelasan hanya di Key,
+  tooltip (i), atau info box. Titik data yang tidak relevan disembunyikan, bukan ditandai.
+- Diagram komunikasi adalah model, bukan hiasan: kotak hitam relai, tampilan SCADA per IED, dan info box
+  tautan diturunkan dari `web/js/comm.js` (`commModel`: tautan, aliran dataset, umur sinyal).
 - Laporan untuk Tugas Akhir: Bahasa Indonesia baku. Label di dalam gambar tetap bahasa Inggris.
 - Pengguna menjawab dan bertanya dalam Bahasa Indonesia; jawab dalam Bahasa Indonesia.
 - Jujur soal keterbatasan model: bedakan mana yang dihitung Simulink dan mana rumus buatan sendiri

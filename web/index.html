@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SimRELAY Test Bench</title>
+<title>SimRELAY 2</title>
 <link rel="icon" href="img/simrelay-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,8 +47,13 @@
       <svg class="ic rs-caret"><use href="#i-caret"/></svg>
     </button>
     <div class="hdr-actions">
-      <label class="sel eng-sel" title="Simulation engine. MATLAB Simulink runs a Simscape Electrical phasor model built from this app's network, relay logic and events.">Engine
-        <select id="engine"><option value="python">Python (fast)</option><option value="matlab">MATLAB Simulink</option></select>
+      <label class="sel tier-sel">Tier
+        <select id="tier" title="Communication tier of the scenario"></select>
+        <span class="info" tabindex="0" data-info="tier" aria-label="Information">i</span>
+      </label>
+      <span class="vsep"></span>
+      <label class="sel eng-sel" title="Every run is a MATLAB Simulink run: Simscape Electrical phasor model of the IEEE 34 feeder at 20 kV, 50 Hz, with merging units, Sampled Values, GOOSE and the devices under test.">Engine
+        <select id="engine" disabled><option value="matlab">MATLAB Simulink</option></select>
       </label>
       <span class="vsep"></span>
       <button class="btn" id="btn-sim" disabled title="Start Simulation runs a single scenario. Not available in View mode."><svg class="ic"><use href="#i-run"/></svg>Start Simulation</button>
@@ -75,7 +80,7 @@
           <button class="btn tiny" id="btn-simulink" title="Build this scenario as a Simscape Electrical model and open it in the Simulink Editor"><svg class="ic"><use href="#i-simulink"/></svg>Simulink</button>
           <label class="sel">RTU scan
             <select id="scan-rate">
-              <option value="0.01">Ideal (10 ms)</option>
+              <option value="0.01">10 ms</option>
               <option value="0.2">200 ms</option>
               <option value="1">1 s</option>
               <option value="2">2 s</option>
@@ -102,8 +107,16 @@
       </div>
       <div class="pb rec-stack">
         <section class="sec" id="sec-alarm">
-          <div class="sec-h"><span class="sec-t">SCADA Alarm</span><span class="info" tabindex="0" data-info="alarm" aria-label="Information">i</span><span class="sec-s" id="al-sum"></span></div>
+          <div class="sec-h"><span class="sec-t">SCADA Alarm</span><span class="info" tabindex="0" data-info="alarm" aria-label="Information">i</span><span class="sec-s" id="al-sum"></span>
+            <div class="sec-tools"><label class="sel">View as <select id="al-view" title="Whose data the annunciator shows"></select></label><span class="info" tabindex="0" data-info="view" aria-label="Information">i</span></div>
+          </div>
           <div class="ann" id="ann"></div>
+        </section>
+        <section class="sec" id="sec-rout">
+          <div class="sec-h"><span class="sec-t">Relay Output Window</span><span class="info" tabindex="0" data-info="rout" aria-label="Information">i</span>
+            <div class="sec-tools"><select id="rout-filter"><option value="">All</option></select></div>
+          </div>
+          <pre class="rout" id="rout"></pre>
         </section>
         <section class="sec" id="sec-char">
           <div class="sec-h"><span class="sec-t">Relay Characteristic</span><span class="info" tabindex="0" data-info="chart" aria-label="Information">i</span><select id="rc-sel" title="Relay to show"></select></div>
@@ -112,8 +125,8 @@
         </section>
         <section class="sec grow" id="sec-soe">
           <div class="sec-h"><span class="sec-t">Sequence of Events</span><span class="info" tabindex="0" data-info="soe" aria-label="Information">i</span>
-            <div class="sec-tools"><select id="soe-filter"><option value="">All IEDs</option></select>
-            <label class="tg"><input type="checkbox" id="soe-all"> Show later records</label></div>
+            <div class="sec-tools"><select id="soe-filter"><option value="">All</option></select>
+            <label class="tg"><input type="checkbox" id="soe-all"> Later</label></div>
           </div>
           <table class="soe" id="soe-relay"><thead><tr><th>IED Time</th><th>IED</th><th>Record</th></tr></thead><tbody></tbody></table>
         </section>
@@ -206,7 +219,7 @@
       <button class="on" data-d="dof1">DoF 1<small>DER</small></button>
       <button data-d="dof2">DoF 2<small>Load and Grid</small></button>
       <button data-d="dof3">DoF 3<small>Faults</small></button>
-      <button data-d="dof4">DoF 4<small>Relays</small></button>
+      <button data-d="dof4">DoF 4<small>Relays and Comms</small></button>
       <button data-d="sim">Simulation<small>Timing</small></button>
     </div>
     <div class="dr-body" id="dr-body"></div>
@@ -226,12 +239,12 @@
         <button class="m-x" id="cat-x" title="Close (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
       </div>
       <div class="m-tools">
-        <label class="f-search"><svg class="ic"><use href="#i-search"/></svg><input id="cat-q" type="search" placeholder="Search run ID, label, notes, bus or relay" autocomplete="off"></label>
+        <label class="f-search"><svg class="ic"><use href="#i-search"/></svg><input id="cat-q" type="search" placeholder="Search" autocomplete="off"></label>
         <div class="f-row" id="cat-filters"></div>
       </div>
       <div class="m-body">
         <table class="cat" id="cat-table">
-          <thead><tr><th>Run ID</th><th>Labels</th><th>Notes</th><th>DER and load</th><th>Fault</th><th>Relays</th><th>Outcome</th><th>Engine</th><th>Stored</th></tr></thead>
+          <thead><tr><th>Run ID</th><th>Labels</th><th>Notes</th><th>DER</th><th>Load</th><th>Fault</th><th>DUT</th><th>Tier</th><th>Outcome</th><th>Engine</th><th>Stored</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -239,7 +252,7 @@
     </div>
   </div>
 
-  <div id="busy" class="busy hidden"><div class="busy-card"><div class="spin"></div><div id="busy-t">Running the phasor engine</div></div></div>
+  <div id="busy" class="busy hidden"><div class="busy-card"><div class="spin"></div><div id="busy-t"></div></div></div>
   <div id="toast" class="toast hidden"></div>
 </div>
 <script type="module" src="js/app.js"></script>

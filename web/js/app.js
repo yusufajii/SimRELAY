@@ -5,6 +5,7 @@ import { PhasorView } from "./phasor.js";
 import { AlarmTiles, RelayChart, ANN_KEY, tOp as curveTime } from "./protect.js";
 import { EV, kindOf } from "./icons.js";
 import { Editor } from "./editor.js";
+import { TIERS, tierOf, tierInfo, PROTO, commModel, hubName } from "./comm.js";
 
 // Panels can live in detached windows, so lookups search the main document and every detached one.
 const DOCS = [document];
@@ -12,20 +13,17 @@ const $ = s => { for (const d of DOCS) { const e = d.querySelector(s); if (e) re
 const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v)) ? "N/A" : Number(v).toFixed(d);
 const icon = id => `<svg class="ic"><use href="#i-${id}"/></svg>`;
 const clone = o => JSON.parse(JSON.stringify(o));
-const CLS_SHORT = { OCR: "OCR", DOCR: "67", DIST: "21", DIFF: "87L" };
+const stripName = sc => { const s = clone(sc); delete s.name; return s; };
+const CLS_SHORT = { OCR: "OCR", DOCR: "67", DIST: "21", DIFF: "87L", PROBE: "Probe", NONE: "None" };
 const CAT_PAGE = 300;                 // stored runs listed at once (a campaign holds thousands)
-const CAMP_PART = { H1: "penetration and load", H2: "penetration and fault resistance", E: "relay classes", I: "islanded microgrid" };
-const CODE_DESC = {
-  "F-1": "Blinding", "F-2": "Sympathetic trip", "F-3": "Miscoordination (CTI)", "F-4": "Wrong direction", "F-5": "Impedance under-reach", "F-6": "Sustained DER backfeed", "NT": "Nuisance trip",
-};
+const LOAD_PCT = { min_siang: "40%", menengah: "70%", puncak_malam: "100%", "Minimum (day)": "40%", "Medium": "70%", "Peak (night)": "100%" };
 
 class App {
   constructor() {
     this.t = 0; this.playing = false; this.speed = 0.25; this.markers = [];
     this.insp = null;
     this.runCache = new Map();      // run payloads already downloaded in this session
-    this.engine = "python";         // simulation engine: "python" or "matlab" (MATLAB Simulink)
-    try { this.engine = localStorage.getItem("sr34-engine") || "python"; } catch (e) { /* storage unavailable */ }
+    this.engine = "matlab";         // SimRELAY 2: every run is a MATLAB Simulink run
     this.sld = new SLD($("#sld"), $("#sld-host"), this);
     this.detached = {};
     this.scope = new Scope($("#scope"), this);
@@ -38,7 +36,7 @@ class App {
   }
 
   async boot() {
-    this.busy(true, "Loading the IEEE 34 network and baseline settings");
+    this.busy(true, "Loading");
     const r = await fetch("/api/init");
     this.init = await r.json();
     this.layout = Object.fromEntries(this.init.topology.buses.map(b => [b.id, { x: b.x, y: b.y }]));
@@ -46,7 +44,7 @@ class App {
     const sel = $("#engine");
     if (!this.init.matlab_available) {
       sel.querySelector('option[value="matlab"]').disabled = true;
-      this.engine = "python";
+      this.engine = "matlab";
     }
     sel.value = this.engine;
     sel.onchange = () => this.setEngine(sel.value);
@@ -73,15 +71,15 @@ class App {
     return this.engine + "|" + (this.edited ? "custom:" + JSON.stringify(this.scenario) : "preset:" + this.presetId);
   }
 
-  // Download every precomputed preset (Python engine) in the background so switching is instant.
+  // Download every preset run (MATLAB) in the background so switching is instant.
   async prefetch() {
     for (const p of this.init.presets) {
-      if (this.runCache.has("python|preset:" + p.id)) continue;
+      if (this.runCache.has("matlab|preset:" + p.id)) continue;
       try {
         const st = await (await fetch("/api/status")).json();
         this.ready = st.ready;
         const j = await (await fetch(`/api/preset?id=${p.id}`)).json();
-        if (!j.error) { this.runCache.set("python|preset:" + p.id, j); this.ready[p.id] = true; }
+        if (!j.error) { this.runCache.set("matlab|preset:" + p.id, j); this.ready[p.id] = true; }
       } catch (e) { /* retried on demand */ }
     }
   }
@@ -106,7 +104,7 @@ class App {
   async openCatalog() {
     $("#catalog").classList.remove("hidden");
     this._catOpen = true;
-    if (!this._catFilters) this._catFilters = { q: "", source: "", engine: "", outcome: "", der: "", ftype: "", relay: "", label: "", part: "", pen: "", load: "", rf: "", bus: "" };
+    if (!this._catFilters) this._catFilters = { q: "", source: "", engine: "", outcome: "", der: "", ftype: "", relay: "", tier: "", label: "", part: "", pen: "", load: "", rf: "", bus: "" };
     this._catShow = CAT_PAGE;
     this.renderCatalog();
     await this.loadCatalog();
@@ -116,11 +114,12 @@ class App {
   closeCatalog() { $("#catalog").classList.add("hidden"); this._catOpen = false; }
   derText(m) {
     if (!m.der.length) return "None";
-    return m.der.map(d => `${d.type} ${Math.round(d.kva)} kVA at ${d.bus}`).join("; ") + (m.grid === "island" ? " (islanded)" : "");
+    return m.der.map(d => `${d.type} ${d.bus} ${Math.round(d.kva)} kVA`).join("; ") + (m.grid === "island" ? "; Island" : "");
   }
+  loadText(m) { return LOAD_PCT[m.load] || m.load || ""; }
   faultText(m) {
     if (!m.faults.length) return "None";
-    return m.faults.map(f => `${f.type}${f.type === "3PH" ? "" : "-" + String(f.phases || "").toUpperCase()} at ${f.at}, Rf ${f.rf} Ω`).join("; ");
+    return m.faults.map(f => `${f.type}${f.type === "3PH" ? "" : "-" + String(f.phases || "").toUpperCase()} ${f.at} Rf ${f.rf} Ω`).join("; ");
   }
   outcomeOf(m) { const c = Object.keys(m.counts || {}); return c.length ? c : ["OK"]; }
   renderCatalog() {
@@ -129,26 +128,27 @@ class App {
     const camp = runs.filter(m => m.source === "campaign");
     const num = a => [...new Set(a)].filter(x => x !== undefined && x !== null).sort((x, y) => x - y);
     const opts = {
-      source: [["", "All sources"], ["preset", "Preset"], ["custom", "Custom"], ["simulink", "Simulink Editor"],
-               ...uniq(camp.map(m => m.campaign_title)).map(t => ["campaign:" + t, "Campaign: " + t])],
-      engine: [["", "All engines"], ["python", "Python"], ["matlab", "MATLAB Simulink"]],
-      outcome: [["", "All outcomes"], ["OK", "Correct operation"], ...["F-1", "F-2", "F-3", "F-4", "F-5", "F-6", "NT"].map(c => [c, `${c} ${CODE_DESC[c]}`])],
-      der: [["", "All DER types"], ["none", "No DER"], ...uniq(runs.flatMap(m => m.der.map(d => d.type))).map(t => [t, t])],
-      ftype: [["", "All fault types"], ["none", "No fault"], ...uniq(runs.flatMap(m => m.faults.map(f => f.type))).map(t => [t, t])],
-      relay: [["", "All relay classes"], ...uniq(runs.map(m => m.relay)).map(c => [c, c])],
-      label: [["", "All labels"], ...uniq(runs.flatMap(m => m.labels || [])).map(l => [l, l])],
+      source: [["", "Source"], ["preset", "Preset"], ["custom", "Custom"], ["simulink", "Simulink"],
+               ...uniq(camp.map(m => m.campaign_title)).map(t => ["campaign:" + t, t])],
+      engine: [["", "Engine"], ["matlab", "MATLAB"]],
+      outcome: [["", "Outcome"], ["OK", "OK"], ...["F-1", "F-2", "F-3", "F-4", "F-5", "F-6", "NT"].map(c => [c, c])],
+      der: [["", "DER"], ["none", "None"], ...uniq(runs.flatMap(m => m.der.map(d => d.type))).map(t => [t, t])],
+      ftype: [["", "Fault"], ["none", "None"], ...uniq(runs.flatMap(m => m.faults.map(f => f.type))).map(t => [t, t])],
+      relay: [["", "DUT"], ...uniq(runs.map(m => m.relay)).map(c => [c, c])],
+      tier: [["", "Tier"], ...TIERS.map(t => [t.id, t.name])],
+      label: [["", "Label"], ...uniq(runs.flatMap(m => m.labels || [])).map(l => [l, l])],
     };
     if (camp.length) {                    // campaign runs: filters for the sweep dimensions
-      opts.part = [["", "All campaign parts"], ...uniq(camp.map(m => m.part)).map(p => [p, `Part ${p}: ${CAMP_PART[p] || p}`])];
-      opts.pen = [["", "All penetrations"], ...num(camp.map(m => m.pen)).map(p => [String(p), `${p} % DER penetration`])];
-      opts.load = [["", "All load levels"], ...uniq(camp.map(m => m.load)).map(l => [l, `${l} load`])];
-      opts.rf = [["", "All fault resistances"], ...num(camp.map(m => m.rf)).map(r => [String(r), `Rf ${r} Ω`])];
-      opts.bus = [["", "All fault buses"], ...uniq(camp.flatMap(m => m.faults.map(f => f.at))).map(b => [b, `Fault at ${b}`])];
+      opts.part = [["", "Part"], ...uniq(camp.map(m => m.part)).map(p => [p, p])];
+      opts.pen = [["", "Penetration"], ...num(camp.map(m => m.pen)).map(p => [String(p), `${p} %`])];
+      opts.load = [["", "Load"], ...uniq(camp.map(m => m.load)).map(l => [l, LOAD_PCT[l] || l])];
+      opts.rf = [["", "Rf"], ...num(camp.map(m => m.rf)).map(r => [String(r), `${r} Ω`])];
+      opts.bus = [["", "Fault bus"], ...uniq(camp.flatMap(m => m.faults.map(f => f.at))).map(b => [b, b])];
     }
     const host = $("#cat-filters");
     if (host.dataset.sig !== JSON.stringify(opts)) {
-      host.innerHTML = Object.entries(opts).map(([k, o]) => `<select data-f="${k}" title="Filter">${o.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`).join("")
-        + `<button class="lnk" id="cat-reset">Clear filters</button>`;
+      host.innerHTML = Object.entries(opts).map(([k, o]) => `<select data-f="${k}">${o.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`).join("")
+        + `<button class="lnk" id="cat-reset">Clear</button>`;
       host.dataset.sig = JSON.stringify(opts);
       host.querySelectorAll("select").forEach(s => { s.value = F[s.dataset.f] || ""; s.onchange = () => { F[s.dataset.f] = s.value; this._catShow = CAT_PAGE; this.renderCatalog(); }; });
       $("#cat-reset").onclick = () => { for (const k of Object.keys(F)) F[k] = ""; $("#cat-q").value = ""; host.dataset.sig = ""; this.renderCatalog(); };
@@ -167,37 +167,38 @@ class App {
       if (F.der && (F.der === "none" ? m.der.length : !m.der.some(d => d.type === F.der))) return false;
       if (F.ftype && (F.ftype === "none" ? m.faults.length : !m.faults.some(f => f.type === F.ftype))) return false;
       if (F.relay && m.relay !== F.relay) return false;
+      if (F.tier && (m.tier || "ORACLE") !== F.tier) return false;
       if (F.label && !(m.labels || []).includes(F.label)) return false;
       if (q) {
-        const hay = [m.run_id, String(m.run_no), m.notes, ...(m.labels || []), this.derText(m), m.load, this.faultText(m), m.relay, ...this.outcomeOf(m),
+        const hay = [m.run_id, String(m.run_no), m.notes, ...(m.labels || []), this.derText(m), this.loadText(m), this.faultText(m), m.relay, tierInfo(m.tier || "ORACLE").name, ...this.outcomeOf(m),
                      m.part || "", m.topology || ""].join(" ").toLowerCase();
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
       }
       return true;
     });
     const cur = this.run ? this.run.id : null;
-    const out = m => this.outcomeOf(m).map(c => c === "OK" ? `<span class="st ok">Correct operation</span>` : `<span class="st bad">${c}${m.counts[c] > 1 ? " (" + m.counts[c] + ")" : ""}</span>`).join(" ");
-    const edit = (key, f, html, empty) => `<td class="ed" data-key="${key}" data-f="${f}"><span class="ed-v">${html || `<span class="none">${empty}</span>`}</span><button class="lnk ed-e" title="Edit">Edit</button></td>`;
-    const eng = m => m.source === "simulink" ? "MATLAB<div class=\"meta\">Simulink Editor</div>"
-      : m.source === "campaign" ? `MATLAB<div class="meta">Campaign part ${esc(m.part)}${m.topology ? ", topology " + esc(m.topology) : ""}</div>`
+    const out = m => this.outcomeOf(m).map(c => c === "OK" ? `<span class="st ok">OK</span>` : `<span class="st bad">${c}${m.counts[c] > 1 ? " (" + m.counts[c] + ")" : ""}</span>`).join(" ");
+    const edit = (key, f, html) => `<td class="ed" data-key="${key}" data-f="${f}"><span class="ed-v">${html}</span><button class="lnk ed-e" title="Edit">Edit</button></td>`;
+    const eng = m => m.source === "simulink" ? "Simulink"
+      : m.source === "campaign" ? `MATLAB<div class="meta">${esc(m.part)}${m.topology ? " " + esc(m.topology) : ""}</div>`
       : m.engine === "matlab" ? "MATLAB" : "Python";
     const shown = list.slice(0, this._catShow || CAT_PAGE);
     $("#cat-table tbody").innerHTML = shown.map(m => `<tr data-key="${m.key}" class="${m.key === cur ? "cur" : ""}">
         <td class="rid">${esc(m.run_id)}</td>
-        ${edit(m.key, "labels", (m.labels || []).map(esc).join(", "), "No label")}
-        ${edit(m.key, "notes", esc(m.notes || ""), "No notes")}
-        <td>${esc(this.derText(m))}<div class="meta">${esc(m.load || "")} load</div></td>
+        ${edit(m.key, "labels", (m.labels || []).map(esc).join(", "))}
+        ${edit(m.key, "notes", esc(m.notes || ""))}
+        <td>${esc(this.derText(m))}</td>
+        <td>${esc(this.loadText(m))}</td>
         <td>${esc(this.faultText(m))}</td>
-        <td>${esc(m.relay)}${Object.keys(m.relay_overrides || {}).length ? " (mixed)" : ""}</td>
+        <td>${esc(Object.keys(m.relay_overrides || {}).length ? "MIXED" : m.relay)}</td>
+        <td>${esc(tierInfo(m.tier || "ORACLE").name)}</td>
         <td>${out(m)}</td>
         <td>${eng(m)}</td>
-        <td class="dt">${esc(m.created)}<div><button class="lnk go-dir" title="Open the folder of this run in Windows Explorer">Go to Folder</button></div></td></tr>`).join("")
-      || `<tr><td colspan="9" class="empty">${runs.length ? "No stored run matches the search and filters." : "Loading stored runs"}</td></tr>`;
-    $("#cat-count").textContent = runs.length
-      ? `${list.length} of ${runs.length} runs` + (shown.length < list.length ? `, the first ${shown.length} are listed` : "") : "";
+        <td class="dt">${esc(m.created)}<div><button class="lnk go-dir" title="Open the folder of this run in Windows Explorer">Go to Folder</button></div></td></tr>`).join("");
+    $("#cat-count").textContent = runs.length ? `${list.length} / ${runs.length}` : "";
     const more = $("#cat-more");
     more.classList.toggle("hidden", shown.length >= list.length);
-    more.textContent = `Show ${Math.min(CAT_PAGE, list.length - shown.length)} more`;
+    more.textContent = "More";
     more.onclick = () => { this._catShow = (this._catShow || CAT_PAGE) + CAT_PAGE; this.renderCatalog(); };
     $("#cat-table tbody").querySelectorAll("tr[data-key]").forEach(tr => tr.onclick = ev => {
       if (ev.target.closest(".ed")) return;
@@ -210,7 +211,7 @@ class App {
   editField(td) {
     const key = td.dataset.key, f = td.dataset.f, m = this.catalog.find(x => x.key === key);
     const val = f === "labels" ? (m.labels || []).join(", ") : m.notes || "";
-    td.innerHTML = `<input class="ed-in" value="${esc(val).replace(/"/g, "&quot;")}" placeholder="${f === "labels" ? "Label, another label" : "Notes for this run"}"><div class="hint">Enter to save, Esc to cancel.${f === "labels" ? " Separate labels with commas." : ""}</div>`;
+    td.innerHTML = `<input class="ed-in" value="${esc(val).replace(/"/g, "&quot;")}">`;
     const inp = td.querySelector("input"); inp.focus(); inp.select();
     inp.onkeydown = async ev => {
       ev.stopPropagation();
@@ -251,7 +252,7 @@ class App {
     const ck = "key:" + key;
     let j = this.runCache.get(ck);
     if (!j) {
-      this.busy(true, "Loading the stored run");
+      this.busy(true, "Loading");
       try {
         j = await (await fetch(`/api/result?key=${key}`)).json();
         if (j.error) throw new Error(j.error);
@@ -262,7 +263,7 @@ class App {
     this.presetId = null;
     this.scenario = clone(j.scenario); delete this.scenario._node;
     this.edited = true;
-    this.engine = j.engine || "python"; $("#engine").value = this.engine;
+    this.engine = "matlab"; $("#engine").value = this.engine;
     // A campaign run opens its own stored Simulink topology as long as the scenario is not changed.
     this._campRun = j.origin === "campaign" ? { key, sc: JSON.stringify(this.scenario) } : null;
     this.runCache.set(this.cacheKey(), j);
@@ -286,8 +287,7 @@ class App {
     if (hit) { this.setRun(hit); return; }
     const ml = this.engine === "matlab";
     const slow = this.edited || !this.ready[this.presetId] || ml;
-    this.busy(true, ml ? "Running MATLAB Simulink (Simscape Electrical). The first run starts MATLAB and builds the model, about 1 to 2 minutes; cached results load instantly."
-                       : slow ? "Running the three-phase phasor engine (dt = 1/960 s)" : "Loading precomputed results");
+    this.busy(true, ml ? "Running MATLAB Simulink" : "Loading");
     try {
       const body = Object.assign({}, this.scenario, { engine: this.engine });
       const r = this.edited
@@ -310,7 +310,7 @@ class App {
   async openSimulink() {
     if (!this.scenario || this._slBusy) return;
     this._slBusy = true;
-    this.busy(true, "Opening the Simulink model. A stored topology opens directly; a new topology is built once, about 1 minute. Starting MATLAB adds about 30 s.");
+    this.busy(true, "Opening Simulink");
     try {
       const body = Object.assign({}, this.scenario);
       const cr = this._campRun;
@@ -345,8 +345,30 @@ class App {
     }, 2500);
   }
 
+  // The communication tier belongs to the scenario. Runs stored without one are Oracle runs.
+  // Changing it runs the scenario again (or loads it from the cache).
+  setTier(tier) {
+    if (!this.scenario) return;
+    if (tier === "ORACLE") delete this.scenario.comm; else this.scenario.comm = { tier };
+    const p = this.init.presets.find(x => x.id !== this.presetId && JSON.stringify(stripName(x.scenario)) === JSON.stringify(stripName(this.scenario)));
+    if (p) { this.loadPreset(p.id, true); return; }      // a preset already holds this scenario
+    this.edited = true;
+    this.runScenario();
+  }
+  renderViewSel(run) {
+    const sel = $("#al-view");
+    const t = tierOf(run.scenario);
+    const opts = [["ORACLE", "Oracle"], ...(t === "II" || t === "III" ? [["P", hubName(t)]] : []), ...run.topology.ieds.map(m => [m.id, `IED-${m.id}`])];
+    sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+    if (!opts.some(o => o[0] === this.view)) this.view = "ORACLE";
+    sel.value = this.view;
+  }
+
   setRun(run) {
     this.run = run;
+    this.tier = tierOf(run.scenario);
+    $("#tier").value = this.tier;
+    this.renderViewSel(run);
     this.renderRunSel();
     this._kpiStatic = null;
     this.busIdx = Object.fromEntries(run.buses.map((b, i) => [b, i]));
@@ -376,7 +398,8 @@ class App {
     if (run.der.length) rows.push([`der:${run.der[0].id}:I`, "inst"]);
     this.scope.setRun(run, rows);
     // SOE filter
-    const f = $("#soe-filter"); f.innerHTML = `<option value="">All IEDs</option>` + run.ied.map(d => `<option>${d.id}</option>`).join("");
+    const f = $("#soe-filter"); f.innerHTML = `<option value="">All</option>` + run.ied.map(d => `<option value="${d.id}">IED-${d.id}</option>`).join("");
+    const rf = $("#rout-filter"); rf.innerHTML = `<option value="">All</option>` + run.ied.map(d => `<option value="${d.id}">IED-${d.id}</option>`).join(""); this._routKey = null;
     this.tiles.build(run);
     this.relayChart.setRun(run);
     this.renderMarks();
@@ -445,6 +468,7 @@ class App {
       this.tiles.update(r, k, iedState, !full && this.playing);
       this.relayChart.draw();
       this.renderSOE(t);
+      this.renderRout(t);
       this.phasor.draw();
       if (this.insp) this.renderInspector();
     }
@@ -468,7 +492,7 @@ class App {
         const n = ders.length > 1 ? `DER${i + 1} ` : "DER ";
         f.push([n + "type", d.type, ""], [n + "loc", d.bus, ""], [n + "size", fmt(d.kva, 0), "kVA"]);
       });
-      f.push(["Load", loadPct != null ? fmt(loadPct, 0) : "N/A", "% peak"]);
+      f.push(["Load", loadPct != null ? fmt(loadPct, 0) : "N/A", "%"]);
       f.push(["Grid", sc.grid && sc.grid.mode === "island" ? "Islanded" : "Connected", ""]);
       const faults = sc.faults || [];
       if (!faults.length) f.push(["Fault", "None", ""]);
@@ -478,7 +502,10 @@ class App {
           [n + "Rf", fmt(x.rf ?? 0, 1), "Ω"], [n + "time", fmt(x.t_on, 2), "s"]);
       });
       const rel = sc.relays || {};
-      f.push(["Relay class", (rel.default || "OCR") + (Object.keys(rel.classes || {}).length ? " (mixed)" : ""), ""]);
+      f.push(["DUT", Object.keys(rel.classes || {}).length ? "MIXED" : (rel.default || "PROBE"), ""]);
+      if (rel.case) f.push(["Case", rel.case, ""]);
+      if (rel.scheme) f.push(["Scheme", rel.scheme, ""]);
+      f.push(["Tier", tierInfo(tierOf(sc)).name, ""]);
       this._kpiStatic = f.map(([l, v, u]) => `<div class="k t"><div class="l">${l}</div><div class="v">${esc(v)}${u ? `<small>${u}</small>` : ""}</div></div>`).join("");
       $("#kpi").innerHTML = `<div class="k"><div class="l">Frequency</div><div class="v" id="kpi-f"></div></div>` + this._kpiStatic;
     }
@@ -492,9 +519,21 @@ class App {
 
   alarmPoint(id) {
     const T = this.run.topology;
-    if (T.buses.some(b => b.id === id)) return `Bus ${id}`;
-    if (T.ieds.some(x => x.id === id)) return `Relay ${id}`;
+    if (T.buses.some(b => b.id === id)) return id;
+    if (T.ieds.some(x => x.id === id)) return `IED-${id}`;
     return id;
+  }
+
+  // Relay Output Window: text printed by the devices under test (ds.out in MATLAB), up to the cursor
+  renderRout(t) {
+    const r = this.run, flt = $("#rout-filter").value;
+    const key = `${r.id}|${flt}|${Math.round(t * 1000)}`;
+    if (key === this._routKey) return; this._routKey = key;
+    const rows = (r.relay_out || []).filter(e => (!flt || e.id === flt) && e.t <= t + 1e-9);
+    const box = $("#rout");
+    box.innerHTML = rows.length ? rows.map(e => `<span class="ro-t">${Number(e.t).toFixed(4)}</span> <span class="ro-id">IED-${esc(e.id)}</span> <span class="ro-d">${esc(e.dut)}</span>  ${esc(e.text)}`).join("\n")
+      : "";
+    box.scrollTop = box.scrollHeight;
   }
 
   renderSOE(t) {
@@ -504,8 +543,8 @@ class App {
     if (key === this._soeKey) return; this._soeKey = key;
     const rows = r.events_relay.filter(e => (!flt || e.id === flt) && (all || e.t <= t + 1e-9));
     const tb = $("#soe-relay tbody");
-    tb.innerHTML = rows.map(e => `<tr class="k-${e.kind}${e.t > t ? " future" : ""}"><td>${clock(e.t)}</td><td><span class="iedtag">${e.id}</span></td><td><span class="evc" title="${EV[kindOf(e, "relay")].label}">${EV[kindOf(e, "relay")].svg}</span>${esc(this.relayText(e))}</td></tr>`).join("")
-      || `<tr><td colspan="3" class="empty">No IED records up to t = ${t.toFixed(3)} s</td></tr>`;
+    tb.innerHTML = rows.map(e => `<tr class="k-${e.kind}${e.t > t ? " future" : ""}"><td>${clock(e.t)}</td><td><span class="iedtag">IED-${e.id}</span></td><td><span class="evc" title="${EV[kindOf(e, "relay")].label}">${EV[kindOf(e, "relay")].svg}</span>${esc(this.relayText(e))}</td></tr>`).join("")
+      || "";
   }
 
   // SOE wording: a timed element reports its time delay (Timer Set) and the timer reset at dropout;
@@ -616,7 +655,10 @@ class App {
     const sw = c => `<i class="tile-sw ${c}"></i>`;
     if (key === "alarm") return `<b>SCADA alarm states</b>${ANN_KEY.map(([c, code, t, bl]) => `<div class="ir">${sw(c)}<span><b>${code}</b> ${t}${bl ? ", blinking" : ""}</span></div>`).join("")}<div class="ir">${sw("")}<span>Normal</span></div><p>States follow the RTU scan rate. Click a tile to open its information panel.</p>`;
     if (key === "soe") return `<b>Sequence of events</b><p>Records downloaded from field IEDs, time-stamped by each IED. The operator receives them only after the event.</p><p>Timer Set is the time delay from the relay curve at the current the relay measures one power cycle after pickup, when its one-cycle measuring filter has settled. It is N/A when the element resets or the relay trips within that cycle.</p>${["fault", "pickup", "dir", "trip", "cbopen", "cbclose", "dropout", "dertrip", "island", "cleared"].map(k => `<div class="ir">${EV[k].svg}<span>${EV[k].label}</span></div>`).join("")}`;
+    if (key === "rout") return `<b>Relay Output Window</b><p>Text printed by the device under test of each IED during the run (the field out of its MATLAB state), up to the playback cursor. Adaptive algorithms will report here, for example their switching table, the estimated operating state or missing data.</p>`;
     if (key === "phasor") return `<b>Output phasor</b><p>Phasors of the channels shown in the output waveform, at the playback cursor. Angles are referred to ${this.phasor.refText || "phase A of the first channel"}. N is the phasor sum of A, B and C (3I0 or 3V0). Values are fundamental components; Inst is the instantaneous fundamental value.</p>`;
+    if (key === "tier") return `<b>Communication tier</b>${TIERS.map(t => `<p><b>${t.name}.</b> ${t.desc}</p>`).join("")}<p>The tier sets the communication network on the diagram (layer Communication network) and the data each viewpoint can see in the SCADA Alarm panel. In this stage the MATLAB simulation itself is the same for every tier: it models the Sampled Values to each device under test and the GOOSE trip to its breaker. Channel models per tier, fallback states and setting groups follow the communication proposal and are not simulated yet. Runs stored without a tier are Oracle runs.</p>`;
+    if (key === "view") return `<b>View as</b><p>Oracle shows the true state of every point. DCC (Tier II) and ADMS (Tier III) show the control centre. An IED shows what that relay knows in the selected tier: its own CT, VT and breaker, plus the points it receives. Points it does not receive are not shown.</p><p>A small square in the corner marks a value that arrives late; the state shown is the state at the playback time minus that latency. Hover a tile for the path and the latency.</p>`;
     if (key === "catalog") return `<b>Stored runs</b><p>Runs are numbered in the order they were produced. Labels and notes are saved on this computer; labels can also be used as a filter.</p>`;
     if (key === "chart") {
       const d = this.run && this.run.ied[this.iedIdx[this.relayChart.sel]];
@@ -705,87 +747,31 @@ class App {
     } else { box.style.left = Math.max(8, host.width - W - 12) + "px"; box.style.top = "12px"; }
     this.buildInspector();
   }
-  // What each colour of the selected element means, with the colour shown now marked as current.
-  colourInfo(kind, id) {
-    const S = this.sld, INK = "#1e293b", DEAD = "#c3cad5", AMB = "#d97706", RED = "#dc2626", VIO = "#7c3aed", GRN = "#16a34a";
-    const sw = (type, c) => {
-      const svg = inner => `<svg viewBox="0 0 30 16" width="30" height="16">${inner}</svg>`;
-      if (type === "line") return svg(`<path d="M2,8H28" stroke="${c}" stroke-width="2.6"/>`);
-      if (type === "thick") return svg(`<path d="M2,8H28" stroke="${c}" stroke-width="4"/>`);
-      if (type === "dash") return svg(`<path d="M2,8H28" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/>`);
-      if (type === "dot") return svg(`<circle cx="15" cy="8" r="5" fill="${c}"/>`);
-      if (type === "box") return svg(`<rect x="9" y="2" width="12" height="12" fill="${c}" stroke="${c === "#fff" ? GRN : "#991b1b"}" stroke-width="2"/>`);
-      if (type === "relay") return svg(`<rect x="8" y="1.5" width="14" height="13" fill="${c[1]}" stroke="${c[0]}" stroke-width="1.6"/>`);
-      if (type === "wire") return svg(`<path d="M2,8H28" stroke="${c}" stroke-width="${c === RED ? 1.8 : 1.1}" stroke-dasharray="3 2"/>`);
-      return svg(`<path d="M2,8H28" stroke="${c}" stroke-width="2"/>`);
-    };
-    let rows = [], cur = -1;
-    const r = this.run, k = this.kOp;
-    if (kind === "line" || kind === "reg" || kind === "xfmr") {
-      const e = S.lineEls[id];
-      const stroke = e ? e.p.getAttribute("stroke") : INK, dashed = e && e.p.getAttribute("stroke-dasharray");
-      rows = [["line", INK, "Dark grey: energized, the line has voltage or carries current"],
-        ["dash", DEAD, "Light grey, dashed: de-energized, no voltage and no current"],
-        ["thick", RED, "Red, heavier: carries fault current from a connected source to the fault (ground truth layer only)"]];
-      cur = dashed ? 1 : stroke === RED ? 2 : 0;
-      rows.push(["flow", "#64748b", "Grey arrows: direction of active power flow; amber arrows: reverse flow towards the source"]);
-    } else if (kind === "bus") {
-      const st = S.busEls[id] ? S.busEls[id].st : "good";
-      rows = [["dot", INK, "Dark grey: voltage within 0.95 to 1.05 pu"], ["dot", AMB, "Amber: marginal voltage, 0.90 to 0.95 or 1.05 to 1.10 pu"],
-        ["dot", RED, "Red: critical voltage, below 0.90 or above 1.10 pu (also a bus near a fault that still carries current)"], ["dot", DEAD, "Light grey: de-energized"]];
-      cur = { good: 0, warn: 1, crit: 2, dead: 3 }[st] ?? 0;
-    } else if (kind === "ied") {
-      const st = this.iedStateAt(r.t[k])[id] || {};
-      rows = [["relay", [INK, "#fff"], "Dark outline: normal, no protection element has started"], ["relay", [VIO, "#f3efff"], "Violet: pickup, an element has started timing but has not tripped"],
-        ["relay", [RED, "#fee2e2"], "Red: trip, the relay has issued a trip command (blinks until the breaker opens)"],
-        ["wire", "#8a97a8", "Grey dashed wires: CT and VT measurement inputs, and the trip circuit at rest"], ["wire", RED, "Red trip circuit: trip command sent to the breaker"]];
-      cur = st.trip ? 2 : st.pick ? 1 : 0;
-    } else if (kind === "cb") {
-      const closed = id === "SUB" ? r.sub[k] : r.ied[this.iedIdx[id]].cb[k];
-      rows = [["box", "#dc2626", "Red, filled: closed (SCADA convention)"], ["box", "#fff", "Green outline: open"]];
-      cur = closed ? 0 : 1;
-    } else if (kind === "der") {
-      const on = r.der[this.derIdx[id]].on[k];
-      rows = [["line", INK, "Dark grey: in service"], ["dash", DEAD, "Light grey, dashed: disconnected by its own protection (IEEE 1547) or by the scenario"]];
-      cur = on ? 0 : 1;
-    } else if (kind === "load" || kind === "cap") {
-      const e = kind === "load" ? S.loadEls[id] : S.capEls[id];
-      const live = e && e.parts[0].getAttribute("stroke") !== DEAD;
-      rows = [["line", INK, kind === "load" ? "Dark grey: supplied" : "Dark grey: in service and energized"], ["line", DEAD, kind === "load" ? "Light grey: not supplied" : "Light grey: out of service or de-energized"]];
-      cur = live ? 0 : 1;
-    } else if (kind === "ct" || kind === "vt") {
-      const e = S.iedEls[id];
-      const live = e && e.ctc.getAttribute("stroke") !== DEAD;
-      rows = [["line", INK, "Dark grey: the measured point is energized"], ["line", DEAD, "Light grey: the measured point is de-energized"]];
-      cur = live ? 0 : 1;
-    } else return "";
-    return `<h5>Colour on the diagram</h5><div class="cmean">${rows.map(([t, c, txt], i) => `<div class="cr${i === cur ? " cur" : ""}">${sw(t, c)}<span>${txt}</span>${i === cur ? "<em>Current</em>" : "<i></i>"}</div>`).join("")}</div>`;
-  }
   dispGroups(kind, id) {
     return ({
-      bus: [["Bus", "bus:" + id]], load: [["Load", "load:" + id]], line: [["Line", "line:" + id]], reg: [["Regulator", "reg:" + id]],
-      xfmr: [["Transformer", "xfmr:" + id]], cap: [["Capacitor bank", "cap:" + id]], sub: [["Grid source", "src:SUB"], ["Breaker CB-GI", "cb:SUB"]],
-      der: [["Distributed energy resource", "der:" + id]], ct: [["Current transformer", "ct:" + id]], vt: [["Voltage transformer", "vt:" + id]],
-      cb: [["Breaker", "cb:" + id]], ied: [["Relay", "relay:" + id], ["Current transformer", "ct:" + id], ["Voltage transformer", "vt:" + id]],
+      bus: [["Bus", "bus:" + id]], load: [["Load", "load:" + id]], line: [["Line", "line:" + id]], reg: [["REG", "reg:" + id]],
+      xfmr: [["XFMR", "xfmr:" + id]], cap: [["CAP", "cap:" + id]], sub: [["GI", "src:SUB"], ["CB-GI", "cb:SUB"]],
+      der: [["DER", "der:" + id]], ct: [["CT", "ct:" + id]], vt: [["VT", "vt:" + id]],
+      cb: [["CB", "cb:" + id]], ied: [["IED", "relay:" + id], ["CT", "ct:" + id], ["VT", "vt:" + id]],
     })[kind] || [];
   }
   buildInspector() {
     const { kind, id } = this.insp;
     const box = $("#inspector");
-    const CAT = { id: "Identifier", rate: "Rating", in: "Input", out: "Output" };
+    const CAT = { id: "ID", rate: "Rating", in: "Input", out: "Output" };
     const groups = this.dispGroups(kind, id);
     const disp = groups.map(([title, key]) => {
       const qk = key.split(":")[0];
       const rows = (QTY[qk] || []).map(([q, label, cat]) => {
         const off = !this.sld.layers[cat];
-        return `<label class="chk${off ? " off" : ""}"${off ? ' title="This text layer is hidden. Enable it under Layers."' : ""}><input type="checkbox" data-key="${key}" data-q="${q}" ${this.sld.isOn(key, q) ? "checked" : ""}><span>${label}</span><em>${CAT[cat]}</em></label>`;
+        return `<label class="chk${off ? " off" : ""}"><input type="checkbox" data-key="${key}" data-q="${q}" ${this.sld.isOn(key, q) ? "checked" : ""}><span>${label}</span><em>${CAT[cat]}</em></label>`;
       }).join("");
       return `${groups.length > 1 ? `<div class="disp-t">${title}</div>` : ""}${rows}`;
     }).join("");
     const sig = kind === "ct" ? `ied:${id}:I` : kind === "vt" ? `ied:${id}:V` : null;
-    const act = sig ? `<div class="insp-act"><button class="btn tiny" id="insp-scope">${icon("plus")}Show on oscilloscope</button></div>` : "";
+    const act = sig ? `<div class="insp-act"><button class="btn tiny" id="insp-scope">${icon("plus")}Oscilloscope</button></div>` : "";
     box.innerHTML = `<div class="insp-h"><span class="ic2" id="insp-ic"></span><span class="nm" id="insp-nm"></span><span class="x" id="insp-x" title="Close">${icon("close")}</span></div>
-      <div class="insp-b"><div id="insp-body"></div>${act}${disp ? `<details class="disp"${this._dispOpen ? " open" : ""}><summary>Show on diagram</summary><div class="disp-b">${disp}</div></details>` : ""}</div>`;
+      <div class="insp-b"><div id="insp-body"></div>${act}${disp ? `<details class="disp"${this._dispOpen ? " open" : ""}><summary>Diagram</summary><div class="disp-b">${disp}</div></details>` : ""}</div>`;
     $("#insp-x").onclick = () => { this.insp = null; box.classList.add("hidden"); };
     box.querySelectorAll(".disp input").forEach(cb => cb.onchange = () => { this.sld.setOn(cb.dataset.key, cb.dataset.q, cb.checked); this.render(); });
     const d = box.querySelector("details.disp");
@@ -794,6 +780,57 @@ class App {
     this._inspHTML = null;
     this.renderInspector();
   }
+  // Black box of the device under test of one IED, built from the communication model of the tier:
+  // inputs are the Sampled Values of its merging unit (in.sv) and every dataset a flow delivers to
+  // it; outputs are the GOOSE trip to its breaker, every dataset it sends, and its text (ds.out).
+  // Filled pins are read or written by the device's code.
+  blackBox(id, d, m) {
+    const dev = (this.init.devices || {})[d.cls] || { inputs: [], outputs: [] };
+    const pins = [...(dev.inputs || []), ...(dev.outputs || [])];
+    const used = list => pins.some(q => list.includes(q.pin) && q.used);
+    const M = commModel(this.tier, this.run), nm = M.name, cb = m.name.split(" (")[0];
+    const lat = f => f.latS === f.latA ? fmtLat(f.latS) : `${fmtLat(f.latS)} / ${fmtLat(f.latA)}`;
+    const ins = [
+      { pin: "I", peer: `MU-${id}`, proto: "SV", used: used(["IA", "IB", "IC", "IN"]), sigs: ["Ia", "Ib", "Ic"] },
+      { pin: "V", peer: `MU-${id}`, proto: "SV", used: used(["VA", "VB", "VC", "VN"]), sigs: ["Va", "Vb", "Vc"] },
+    ];
+    const outs = [{ pin: "Trip", peer: cb, proto: "GOOSE", used: used(["Trip"]), sigs: [] }];
+    for (const f of M.flows) {
+      const proto = f.proto.map(p => PROTO[p].short).join(", ");
+      const nrx = f.rx_t ? `rx ${f.rx_t.length}` : "";
+      if (f.dst === id && f.ds !== "I" && f.ds !== "V") ins.push({ pin: f.ds, peer: nm(f.src), proto, used: used([f.ds]), sigs: f.sigs, lat: [lat(f), nrx].filter(Boolean).join(" ") });
+      if (f.src === id) outs.push({ pin: f.ds, peer: nm(f.dst), proto, used: used([f.ds]), sigs: f.sigs, lat: [lat(f), nrx].filter(Boolean).join(" ") });
+    }
+    outs.push({ pin: "Text", peer: "Relay Output Window", proto: "", used: used(["Text"]), sigs: [] });
+    const W = 340, P = 17, y0 = 40, n = Math.max(ins.length, outs.length, 2), H = y0 + n * P + 8, bx0 = 118, bx1 = 222;
+    const pin = (x, y, u) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${u ? "#1e293b" : "#fff"}" stroke="#1e293b" stroke-width="1.2"/>`;
+    const tip = p => esc([p.pin, p.peer, p.proto, p.lat, p.sigs.length ? p.sigs.join(", ") : ""].filter(Boolean).join("  "));
+    let s = `<svg class="bbox" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="IED-${esc(id)}">`;
+    s += `<text class="bt" x="${W / 2}" y="13" text-anchor="middle">IED-${esc(id)}</text><text class="bs" x="${W / 2}" y="26" text-anchor="middle">${esc(d.cls)}</text>`;
+    s += `<text class="gh" x="0" y="${y0 - 10}">IN</text><text class="gh" x="${W}" y="${y0 - 10}" text-anchor="end">OUT</text>`;
+    s += `<rect x="${bx0}" y="${y0 - 6}" width="${bx1 - bx0}" height="${H - y0 + 6}" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>`;
+    ins.forEach((p, i) => {
+      const y = y0 + 6 + i * P;
+      s += `<g><title>${tip(p)}</title><line x1="${bx0 - 16}" y1="${y}" x2="${bx0}" y2="${y}" stroke="#1e293b" stroke-width="1.2"/>${pin(bx0 - 16, y, p.used)}` +
+        `<text class="pn" x="${bx0 + 6}" y="${y + 3.5}">${esc(p.pin)}</text><text x="${bx0 - 23}" y="${y + 3.5}" text-anchor="end">${esc(p.peer)}</text></g>`;
+    });
+    outs.forEach((p, i) => {
+      const y = y0 + 6 + i * P;
+      s += `<g><title>${tip(p)}</title><line x1="${bx1}" y1="${y}" x2="${bx1 + 16}" y2="${y}" stroke="#1e293b" stroke-width="1.2"/>${pin(bx1 + 16, y, p.used)}` +
+        `<text class="pn" x="${bx1 - 6}" y="${y + 3.5}" text-anchor="end">${esc(p.pin)}</text><text x="${bx1 + 23}" y="${y + 3.5}">${esc(p.peer)}</text></g>`;
+    });
+    s += `<g transform="translate(0,${H + 12})">${pin(4, 0, true)}<text x="11" y="3.5">used</text>${pin(52, 0, false)}<text x="59" y="3.5">not used</text></g></svg>`;
+    return s;
+  }
+  async openCode(dev) {
+    try {
+      const r = await fetch("/api/matlab/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ device: dev }) });
+      const j = await r.json();
+      if (!r.ok) { this.toastInfo(j.error || "The code could not be opened.", 5000); return; }
+      this.toastInfo(j.state === "idle" || j.state === "busy" ? `Opening ${j.file} in the MATLAB Editor.` : `Starting MATLAB desktop and opening ${j.file} (about 30 s the first time).`, 6000);
+    } catch (e) { this.toastInfo("The server could not be reached.", 4000); }
+  }
+  // Information box: identifiers, variable names and values only.
   renderInspector() {
     const { kind, id } = this.insp, r = this.run, k = this.kOp, kg = this.kG;
     const T = r.topology;
@@ -801,107 +838,123 @@ class App {
     const kv = pairs => `<table class="kvt">${pairs.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>`;
     const pill = (cls, txt) => `<span class="pill ${cls}">${txt}</span>`;
     const h = t => `<h5>${t}</h5>`;
+    const M = commModel(this.tier, r);
     let ic = kind.toUpperCase(), nm = id, body = "";
-    const iedShort = m => m.name.split(" (")[0];
-    if (kind === "bus") {
+    if (kind === "link") {
+      const l = M.links[id];
+      if (!l) { this.insp = null; $("#inspector").classList.add("hidden"); return; }
+      ic = "COM"; nm = `${l.code} ${PROTO[l.proto].short}`;
+      body = linkCard(l, M);
+    } else if (kind === "wnode") {
+      const ls = M.links.filter(l => !l.wired && (l.from === id || l.to === id));
+      ic = "COM"; nm = M.name(id);
+      body = `<table class="lk-tab"><thead><tr><th>Link</th><th>Protocol</th><th>Peer</th><th>Medium</th><th class="r">lat</th></tr></thead><tbody>${ls.map(l => {
+        const P = PROTO[l.proto], peer = l.from === id ? l.to : l.from;
+        return `<tr data-li="${l.idx}"><td class="mono">${esc(l.code)}</td><td><i class="lk-sw" style="border-color:${P.color};border-top-style:${P.dash ? "dashed" : "solid"}"></i>${esc(P.short)}</td><td class="mono">${esc(M.name(peer))}</td><td>${esc(l.media)}</td><td class="r mono">${fmtLat(l.lat)}</td></tr>`;
+      }).join("")}</tbody></table><div class="bb-file">web/js/comm.js</div>`;
+    } else if (kind === "bus") {
       const b = T.buses.find(x => x.id === id), i = this.busIdx[id];
       const loads = T.loads.filter(l => l.bus === id);
-      nm = `Bus ${id}`;
-      body = kv([["Nominal voltage", `${b.kv} kV line to line`], ["Phases", b.phases.toUpperCase()], ["Feeder", b.feeder]]) +
-        h("Measurements (SCADA)") + ph3([["|V| (pu)", r.Vpu[k][i], 4], ["Angle (°)", r.Vang[k][i], 1]]) +
-        (loads.length ? h("Connected load (nominal multiplied by load level)") + kv(loads.map(l => [`${l.id}, ${l.conn}, ${l.model}`, `${fmt(l.P.reduce((a, c) => a + c, 0), 1)} kW, ${fmt(l.Q.reduce((a, c) => a + c, 0), 1)} kvar`])) : "");
+      body = kv([["Vn", `${b.kv} kV`], ["Phases", b.phases.toUpperCase()], ["Feeder", b.feeder]]) +
+        h("V") + ph3([["|V| pu", r.Vpu[k][i], 4], ["∠V °", r.Vang[k][i], 1]]) +
+        (loads.length ? h("Load") + kv(loads.map(l => [l.id, `${fmt(l.P.reduce((a, c) => a + c, 0), 1)} kW, ${fmt(l.Q.reduce((a, c) => a + c, 0), 1)} kvar`])) : "");
     } else if (kind === "load") {
       const ls = T.loads.filter(l => l.bus === id), i = this.busIdx[id];
-      ic = "LOAD"; nm = `Load at Bus ${id}`;
-      body = kv([["Supply", r.energized[k][i] ? pill("ok", "Energized") : pill("mute", "De-energized")], ["Engine model", "Constant impedance"]]) +
-        ls.map(l => h(`${l.id}, ${l.conn === "Y" ? "wye" : "delta"}, IEEE model ${l.model}`) + ph3([["P (kW)", l.P, 1], ["Q (kvar)", l.Q, 1]])).join("");
+      ic = "LOAD"; nm = ls.map(l => l.id).join(", ") || id;
+      body = kv([["Bus", id], ["Supply", r.energized[k][i] ? pill("ok", "Energized") : pill("mute", "De-energized")], ["Model", "Z"]]) +
+        ls.map(l => h(`${l.id} ${l.conn}`) + ph3([["P kW", l.P, 1], ["Q kvar", l.Q, 1]])).join("");
     } else if (kind === "line" || kind === "reg" || kind === "xfmr") {
       const br = T.branches.find(x => x.id === id), j = this.brIdx[id];
-      nm = kind === "reg" ? `Voltage regulator ${id}` : kind === "xfmr" ? `Transformer ${id}` : `Line ${br.from} to ${br.to}`;
       const P = r.Pbr[k][j];
-      const info = kind === "line" ? [["From bus", br.from], ["To bus", br.to], ["Length", `${fmt(br.len_ft, 0)} ft (${fmt(br.len_ft / 5280, 2)} mi)`], ["Configuration", `${br.cfg}, phases ${br.phases.toUpperCase()}`]]
-        : kind === "reg" ? [["From bus", br.from], ["To bus", br.to], ["Tap A / B / C", br.taps.join(" / ")], ["Ratio", br.taps.map(x => (1 + 0.00625 * x).toFixed(4)).join(" / ")]]
-        : [["From bus", br.from], ["To bus", br.to], ["Rating", `${br.kva} kVA, ${br.kv1}/${br.kv2} kV`], ["Impedance", `${br.r_pct} + j${br.x_pct} %`]];
-      body = kv(info) + h("Flow at the sending end (SCADA)") + ph3([["|I| (A)", r.Ibr[k][j], 1]]) +
-        kv([["Active power", `${fmt(P[0], 1)} kW ${P[0] < -1 ? pill("warn", "Reverse flow") : ""}`], ["Reactive power", `${fmt(P[1], 1)} kvar`]]);
+      const info = kind === "line" ? [["From", br.from], ["To", br.to], ["Length", `${fmt(br.len_ft, 0)} ft`], ["Config", br.cfg], ["Phases", br.phases.toUpperCase()]]
+        : kind === "reg" ? [["From", br.from], ["To", br.to], ["Tap", br.taps.join(" / ")], ["Ratio", br.taps.map(x => (1 + 0.00625 * x).toFixed(4)).join(" / ")]]
+        : [["From", br.from], ["To", br.to], ["S", `${br.kva} kVA`], ["V", `${br.kv1}/${br.kv2} kV`], ["Z", `${br.r_pct} + j${br.x_pct} %`]];
+      body = kv(info) + h("I") + ph3([["|I| A", r.Ibr[k][j], 1]]) +
+        kv([["P", `${fmt(P[0], 1)} kW ${P[0] < -1 ? pill("warn", "Reverse") : ""}`], ["Q", `${fmt(P[1], 1)} kvar`]]);
     } else if (kind === "cap") {
       const c = T.caps.find(x => x.id === id);
-      nm = `Capacitor bank ${id}`;
-      body = kv([["Bus", c.bus], ["Rating", c.kvar.join(" / ") + " kvar per phase"], ["Status", c.on ? pill("ok", "In service") : pill("mute", "Out of service")]]);
+      body = kv([["Bus", c.bus], ["Q", c.kvar.join(" / ") + " kvar"], ["Status", c.on ? pill("ok", "In service") : pill("mute", "Out of service")]]);
     } else if (kind === "sub") {
-      ic = "SUB"; nm = "Substation 69/24.9 kV";
+      ic = "SUB"; nm = "GI";
       const s = T.substation;
-      body = kv([["Transformer", `${s.kva} kVA, ${s.kv_hv}/${s.kv_lv} kV, ${s.conn}`], ["Transformer impedance", `${s.r_pct} + j${s.x_pct} %`], ["Source voltage", `${s.v_pu} pu`],
-        ["Breaker CB-GI", r.sub[k] ? pill("crit", "Closed") : pill("ok", "Open (islanded)")], ["Frequency", `${fmt(r.freq[k], 3)} Hz`]]);
+      body = kv([["XFMR", `${s.kva / 1000} MVA, ${s.kv_hv}/${s.kv_lv} kV, ${s.conn}`], ["uk", `${s.uk_pct} %`], ["NGR", `${s.ngr_ohm} ohm`], ["Vbus", `${s.v_pu} pu`],
+        ["CB-GI", r.sub[k] ? pill("crit", "Closed") : pill("ok", "Open")], ["f", `${fmt(r.freq[k], 3)} Hz`]]);
     } else if (kind === "der") {
       const j = this.derIdx[id], d = r.der[j], c = d.cfg;
-      ic = d.type; nm = `${id} at Bus ${d.bus}`;
-      body = kv([["Technology", d.type === "SG" ? "Synchronous generator" : d.type === "IBR-GFM" ? "Grid-forming inverter" : "Grid-following inverter (PV)"],
-        ["Capacity", `${fmt(d.kva, 0)} kVA (${fmt(d.kva / this.baseLoadKW * 100, 0)}% of Feeder A peak load)`],
-        ["Interconnection transformer", d.xfmr === "YgD" ? "Yg-delta (zero-sequence source)" : "Delta-Yg (no zero-sequence path)"],
-        ...(d.type === "IBR-GFL" ? [["Fault ride-through", c.frt === "P" ? "Active power priority" : "Reactive power priority (IEEE 2800)"], ["Current limit", `${c.imax ?? 1.2} pu`], ["Negative-sequence injection", c.neg_seq ? "Enabled" : "Disabled (conventional)"]] : []),
+      ic = "DER";
+      body = kv([["Type", d.type], ["Bus", d.bus], ["S", `${fmt(d.kva, 0)} kVA`], ["XFMR", d.xfmr],
+        ...(d.type === "IBR-GFL" ? [["FRT", c.frt === "P" ? "P" : "Q"], ["Imax", `${c.imax ?? 1.2} pu`], ["I2 injection", c.neg_seq ? "On" : "Off"]] : []),
         ...(d.type === "SG" ? [["X''d / X'd / Xd", `${c.xdpp ?? 0.15} / ${c.xdp ?? 0.25} / ${c.xd ?? 1.0} pu`]] : []),
         ["Status", d.on[k] ? pill("ok", "In service") : pill("warn", "Disconnected")]]) +
-        h("Measurements") + kv([["Active power", `${fmt(d.P[k], 1)} kW`], ["Reactive power", `${fmt(d.Q[k], 1)} kvar`], ...(d.irr ? [["Irradiance", `${fmt(d.irr[k], 0)} W/m²`]] : [])]) + ph3([["|I| (A)", d.I[k], 1]]);
+        h("Output") + kv([["P", `${fmt(d.P[k], 1)} kW`], ["Q", `${fmt(d.Q[k], 1)} kvar`], ...(d.irr ? [["G", `${fmt(d.irr[k], 0)} W/m²`]] : [])]) + ph3([["|I| A", d.I[k], 1]]);
     } else if (kind === "ied" || kind === "ct" || kind === "vt" || kind === "cb") {
       if (kind === "cb" && id === "SUB") {
-        nm = "Breaker CB-GI (substation)"; ic = "CB";
-        body = kv([["Position", r.sub[k] ? pill("crit", "Closed") : pill("ok", "Open")], ["Location", "Substation, 24.9 kV side"], ["Operated by", "Scheduled switching events (islanding studies)"]]);
+        nm = "CB-GI"; ic = "CB";
+        body = kv([["Position", r.sub[k] ? pill("crit", "Closed") : pill("ok", "Open")]]);
       } else {
-        const j = this.iedIdx[id], d = r.ied[j], m = T.ieds.find(x => x.id === id), s = this.init.settings[id];
+        const j = this.iedIdx[id], d = r.ied[j], m = T.ieds.find(x => x.id === id);
         const st = this.iedStateAt(r.t[k])[id];
-        const fn = FUNC[d.cls] || [d.cls, d.cls];
-        const cbName = iedShort(m);
+        const cbName = m.name.split(" (")[0];
         const cbPos = d.cb[k] ? pill("crit", "Closed") : pill("ok", "Open");
         if (kind === "ied") {
-          ic = "RELAY"; nm = `Relay ${id}, ${m.name}`;
-          const status = st.trip ? pill("crit", "Trip") : st.pick ? pill("pick", "Pickup " + st.picks.join(", ")) : pill("ok", "Normal");
-          body = kv([["Location", `Bus ${m.from} to Bus ${m.to} (forward is toward the load)`], ["Active function", `${this.init.classes[d.cls]}`], ["Device function", `${fn[1]} (IEEE C37.2)`],
-            ["Inputs", `CT-${id} (currents), VT-${id} (voltages)`], ["Trip output", cbName], ...(d.fallback ? [["Note", d.fallback]] : []),
-            ["Breaker", cbPos], ["Relay status", status]]) +
-            h("Measurements (one-cycle filtered phasors)") + ph3([["|I| (A)", d.I[k], 1], ["|V| (pu)", d.Vpu[k], 3]]) + kv([["3I0", `${fmt(d.I0x3[k], 1)} A`], ["51P / 51N progress", `${fmt(d.prog[k][0] * 100, 0)}% / ${fmt(d.prog[k][1] * 100, 0)}%`]]) +
-            h("Frozen settings (baseline, 0% DER)") + kv([["51P", `${s["51P_pu"]} A, TMS ${s["51P_tms"]}, IEC SI`], ["50P", s["50P_pu"] ? `${s["50P_pu"]} A` : "Not set"], ["51N", s["51N_pu"] ? `${s["51N_pu"]} A, TMS ${s["51N_tms"]}` : "Not set (single-phase)"], ["50N", s["50N_pu"] ? `${s["50N_pu"]} A` : "Not set"],
-              ["21 Z1 / Z2 / Z3", s.zreach.map(z => fmt(z, 1)).join(" / ") + " Ω"], ["87L", s["87_pu"] ? `${s["87_pu"]} A, slope 30%` : "Not set"]]);
+          ic = "IED"; nm = `IED-${id}`;
+          const dev = (this.init.devices || {})[d.cls] || {};
+          const status = st.trip ? pill("crit", "Trip") : st.pick ? pill("pick", "Pickup") : pill("ok", "Normal");
+          const par = d.dut && d.dut.params ? Object.entries(d.dut.params).map(([a, b]) => [a, a === "pickup" ? `${fmt(b, 1)} A` : a === "delay" ? `${fmt(b, 3)} s` : String(b)]) : [];
+          body = this.blackBox(id, d, m) +
+            (dev.file ? `<div class="bb-act"><button class="btn tiny" id="insp-code" data-dev="${d.cls}">Open code in MATLAB</button><span class="bb-file">${esc(dev.file)}</span></div>` : "") +
+            kv([["DUT", esc(d.cls)], ...par, ["From", m.from], ["To", m.to], [cbName, cbPos], ["State", status],
+              ...(M.dut_rx && M.dut_rx[id] ? ["goose", "rgoose", "mms", "iec104", "oracle"].filter(p => M.dut_rx[id][p] > 0).map(p => [`in.${p}`, `${M.dut_rx[id][p]}`]) : []),
+              ...(d.prog[k] && d.prog[k][0] !== null && d.prog[k][0] !== undefined ? [["prog", `${fmt(d.prog[k][0] * 100, 0)} %`]] : [])]) +
+            h(`MU-${id}`) + ph3([["|I| A", d.I[k], 1], ["|V| pu", d.Vpu[k], 3]]) + kv([["3I0", `${fmt(d.I0x3[k], 1)} A`]]);
         } else if (kind === "ct") {
-          ic = "CT"; nm = `Current transformer CT-${id}`;
-          body = kv([["Location", `Line ${m.from} to ${m.to}, load side of ${cbName}`], ["Connected relay", `${id} (${fn[1]})`], ["Quantity", "Phase currents, in primary amperes"]]) +
-            h("Measured currents (one-cycle filtered)") + ph3([["|I| (A)", d.I[k], 1]]) + kv([["Residual current 3I0", `${fmt(d.I0x3[k], 1)} A`]]);
+          ic = "CT"; nm = `CT-${id}`;
+          body = kv([["Line", `${m.from}-${m.to}`], ["IED", `IED-${id}`]]) + h("I") + ph3([["|I| A", d.I[k], 1]]) + kv([["3I0", `${fmt(d.I0x3[k], 1)} A`]]);
         } else if (kind === "vt") {
-          ic = "VT"; nm = `Voltage transformer VT-${id}`;
+          ic = "VT"; nm = `VT-${id}`;
           const b = T.buses.find(x => x.id === m.from);
-          body = kv([["Location", `Bus ${m.from}, source side of ${cbName}`], ["Connected relay", `${id} (${fn[1]})`], ["Quantity", "Phase-to-neutral voltages"]]) +
-            h("Measured voltages (one-cycle filtered)") + ph3([["|V| (pu)", d.Vpu[k], 4], ["|V| (kV)", d.Vpu[k].map(v => v === null ? null : v * (b ? b.kv : 24.9) / Math.sqrt(3)), 2]]);
+          body = kv([["Bus", m.from], ["IED", `IED-${id}`]]) + h("V") +
+            ph3([["|V| pu", d.Vpu[k], 4], ["|V| kV", d.Vpu[k].map(v => v === null ? null : v * (b ? b.kv : 20) / Math.sqrt(3)), 2]]);
         } else {
-          ic = "CB"; nm = `${m.kind === "CB" ? "Circuit breaker" : "Recloser"} ${cbName}`;
-          body = kv([["Position", cbPos], ["Location", `Bus ${m.from} to Bus ${m.to}`], ["Tripped by", `Relay ${id} (${fn[1]})`], ["Trip command", st.trip ? pill("crit", "Issued") : pill("mute", "Not issued")]]);
+          ic = "CB"; nm = cbName;
+          body = kv([["Position", cbPos], ["From", m.from], ["To", m.to], ["IED", `IED-${id}`], ["Trip", st.trip ? pill("crit", "Issued") : pill("mute", "None")]]);
         }
       }
     }
     let god = "";
     if (this.sld.layers.god && r.faults.length && (kind === "bus" || kind === "ied")) {
       const f = r.faults[0];
-      if (kind === "bus" && f.node === id) god = `<div class="god-note">Ground truth: fault ${f.id} (${f.type}) is located here from t = ${f.t_on} s. |If| = ${(f.I[kg] || []).map(x => fmt(x, 0)).join(" / ")} A.</div>`;
-      if (kind === "ied") { const hf = r.hunter.faults[0]; if (hf) god = `<div class="god-note">Ground truth: for ${hf.fault} at ${hf.node}, this relay is ${hf.primary === id ? "the primary relay" : hf.backup === id ? "the backup relay" : hf.upstream.includes(id) ? "upstream (remote backup)" : "outside the fault path and must not trip"}.</div>`; }
+      if (kind === "bus" && f.node === id) god = h("Ground truth") + kv([["Fault", f.id], ["Type", f.type], ["t_on", `${f.t_on} s`], ["|If|", `${(f.I[kg] || []).map(x => fmt(x, 0)).join(" / ")} A`]]);
+      if (kind === "ied") { const hf = r.hunter.faults[0]; if (hf) god = h("Ground truth") + kv([["Role", hf.primary === id ? "Primary" : hf.backup === id ? "Backup" : hf.upstream.includes(id) ? "Upstream" : "None"]]); }
     }
-    const html = body + this.colourInfo(kind, id) + god;
-    if (html !== this._inspHTML) { this._inspHTML = html; $("#insp-body").innerHTML = html; }
+    const html = body + god;
+    if (html !== this._inspHTML) {
+      this._inspHTML = html; $("#insp-body").innerHTML = html;
+      const b = $("#insp-code"); if (b) b.onclick = () => this.openCode(b.dataset.dev);
+      $("#insp-body").querySelectorAll("tr[data-li]").forEach(tr => tr.onclick = () => { this.insp = { kind: "link", id: +tr.dataset.li }; this.buildInspector(); });
+    }
     $("#insp-ic").textContent = ic; $("#insp-nm").textContent = nm;
   }
 
   // wiring
   _wire() {
     $("#run-sel").onclick = () => this.openCatalog();
+    $("#tier").innerHTML = TIERS.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+    $("#tier").value = this.tier = "ORACLE";
+    $("#tier").onchange = e => this.setTier(e.target.value);
+    this.view = "ORACLE";
+    $("#al-view").onchange = e => { this.view = e.target.value; this.render(); };
     $("#cat-x").onclick = () => this.closeCatalog();
     $("#catalog").addEventListener("mousedown", ev => { if (ev.target.id === "catalog") this.closeCatalog(); });
     $("#cat-q").oninput = e => { this._catFilters.q = e.target.value; this.renderCatalog(); };
     $("#pl-play").onclick = () => this.playing ? this.pause() : this.play();
     $("#pl-start").onclick = () => this.seek(0);
     $("#pl-end").onclick = () => this.seek(this.run.T);
-    $("#pl-back").onclick = () => this.seek(this.t - 1 / 60);
-    $("#pl-fwd").onclick = () => this.seek(this.t + 1 / 60);
+    $("#pl-back").onclick = () => this.seek(this.t - 1 / (this.run ? this.run.f0 : 50));
+    $("#pl-fwd").onclick = () => this.seek(this.t + 1 / (this.run ? this.run.f0 : 50));
     $("#pl-speed").onchange = e => this.speed = Number(e.target.value);
     $("#btn-fit").onclick = () => this.sld.fit();
-    for (const id of ["#scan-rate", "#soe-all", "#soe-filter"]) $(id).onchange = () => { this._soeKey = null; this.render(); };
+    for (const id of ["#scan-rate", "#soe-all", "#soe-filter", "#rout-filter"]) $(id).onchange = () => { this._soeKey = null; this._routKey = null; this.render(); };
     document.querySelectorAll("#rec-tabs .tab").forEach(b => b.onclick = () => {
       const panel = b.closest(".panel");
       panel.querySelectorAll("#rec-tabs .tab").forEach(x => x.classList.toggle("on", x === b));
@@ -934,8 +987,8 @@ class App {
       if (ev.code === "Escape" && this._catOpen) { this.closeCatalog(); return; }
       if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT" || this._catOpen) return;
       if (ev.code === "Space") { ev.preventDefault(); this.playing ? this.pause() : this.play(); }
-      if (ev.code === "ArrowLeft") this.seek(this.t - (ev.shiftKey ? 0.1 : 1 / 60));
-      if (ev.code === "ArrowRight") this.seek(this.t + (ev.shiftKey ? 0.1 : 1 / 60));
+      if (ev.code === "ArrowLeft") this.seek(this.t - (ev.shiftKey ? 0.1 : 1 / (this.run ? this.run.f0 : 50)));
+      if (ev.code === "ArrowRight") this.seek(this.t + (ev.shiftKey ? 0.1 : 1 / (this.run ? this.run.f0 : 50)));
       if (ev.code === "Home") this.seek(0);
       if (ev.code === "End") this.seek(this.run.T);
       if (ev.code === "Escape") { if (this._catOpen) { this.closeCatalog(); return; } this.editor.close(); this.insp = null; $("#inspector").classList.add("hidden"); this._closePops(); }
@@ -969,10 +1022,9 @@ class App {
   _buildLayers() {
     const L = this.sld.layers;
     const row = l => `<label class="chk${l.locked ? " dis" : ""}"><input type="checkbox" data-layer="${l.id}" ${L[l.id] ? "checked" : ""} ${l.locked ? "disabled" : ""}><span>${l.label}</span></label>`;
-    $("#pop-layers").innerHTML = `<div class="pop-h">Component layers</div>${LAYERS.comp.map(row).join("")}
-      <div class="pop-h">Text layers</div>${LAYERS.text.map(row).join("")}
-      <div class="pop-f"><button class="lnk" data-all="1">Show all text</button><button class="lnk" data-all="0">Hide all text</button></div>
-      <div class="pop-note">The quantities shown for an individual element are chosen in its information panel, under Show on diagram.</div>`;
+    $("#pop-layers").innerHTML = `<div class="pop-h">Components</div>${LAYERS.comp.map(row).join("")}
+      <div class="pop-h">Text</div>${LAYERS.text.map(row).join("")}
+      <div class="pop-f"><button class="lnk" data-all="1">All text</button><button class="lnk" data-all="0">No text</button></div>`;
     $("#pop-layers").querySelectorAll("input[data-layer]").forEach(cb => cb.onchange = () => {
       this.sld.setLayer(cb.dataset.layer, cb.checked); this.render(); if (this.insp) this.buildInspector();
     });
@@ -1008,6 +1060,29 @@ function alarmText(a) {
 }
 
 // Key: IEC 60617 symbols used on the diagram and the colour convention.
+const fmtLat = s => s >= 1 ? `${s.toFixed(1)} s` : `${(s * 1000).toFixed(s < 0.01 ? 2 : 0)} ms`;
+const WIFI = (x, y, c) => `<g transform="translate(${x},${y})"><path d="M-6.5,-1.5A9,9 0 0 1 6.5,-1.5M-3.8,1.6A5.2,5.2 0 0 1 3.8,1.6" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/><circle cx="0" cy="4.6" r="1.7" fill="${c}"/></g>`;
+// One communication link: its two ends, protocol and medium, the variable lat of the code, and
+// the datasets (flows) that travel over it.
+function linkCard(l, M) {
+  const P = PROTO[l.proto], W = 340, y = 40, x0 = 104, x1 = 236;
+  const box = (x, id) => `<rect x="${x}" y="${y - 14}" width="96" height="28" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.3"/><text class="pn" x="${x + 48}" y="${y + 4}" text-anchor="middle">${esc(M.name(id))}</text>`;
+  const head = (x, dir) => `<path d="M${x},${y} l${-7 * dir},-4 v8 z" fill="${P.color}"/>`;
+  let s = `<svg class="bbox" viewBox="0 0 ${W} 72" role="img" aria-label="${esc(l.code)}">`;
+  s += `<text class="bs" x="${W / 2}" y="11" text-anchor="middle">${esc(P.label)}</text>`;
+  s += box(8, l.from) + box(W - 104, l.to);
+  if (l.wired) s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${P.color}" stroke-width="2.2" ${P.dash ? `stroke-dasharray="${P.dash}"` : ""}/>`;
+  else s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${P.color}" stroke-width="1.2" stroke-dasharray="1.5 4" stroke-linecap="round"/>` + WIFI(x0 + 14, y - 6, P.color) + WIFI(x1 - 14, y - 6, P.color);
+  s += head(x1, 1) + (l.two ? head(x0, -1) : "");
+  s += `<text class="pn" x="${W / 2}" y="${y - 8}" text-anchor="middle" style="fill:${P.color}">${esc(P.short)}</text>`;
+  s += `<text x="${W / 2}" y="${y + 16}" text-anchor="middle">${esc(l.media)}</text></svg>`;
+  const rows = l.flows.map(f => `<tr><td class="mono">${esc(f.ds)}</td><td class="mono">${esc(M.name(f.src))}</td><td class="mono">${esc(M.name(f.dst))}</td><td class="r mono">${f.latS === f.latA ? fmtLat(f.latS) : fmtLat(f.latS) + " / " + fmtLat(f.latA)}</td>${f.rx_t ? `<td class="r mono">${f.cont ? "cont" : f.rx_t.length}</td>` : ""}</tr>`).join("");
+  const cnt = l.sent !== undefined ? ["sent", "delivered", "lost"].map(k => `<span class="mono">${k}</span><b class="mono">${l[k]}</b>`).join("") : "";
+  return s + `<div class="lk-var"><span class="mono">lat</span><b class="mono">${fmtLat(l.lat)}</b>${l.latA !== l.lat ? `<span class="mono">latA</span><b class="mono">${fmtLat(l.latA)}</b>` : ""}${cnt}</div>` +
+    (rows ? `<table class="lk-tab"><thead><tr><th>Dataset</th><th>From</th><th>To</th><th class="r">lat</th>${M.simulated ? '<th class="r">rx</th>' : ""}</tr></thead><tbody>${rows}</tbody></table>` : "") +
+    `<div class="bb-file">${!M.simulated ? "web/js/comm.js" : l.proto === "SV" ? "sr2/matlab/env/sr2_mu.m" : "sr2/matlab/env/sr2_h_" + l.proto.toLowerCase() + ".m"}</div>`;
+}
+
 function keyHTML() {
   const sv = (inner, w = 34) => `<svg viewBox="0 0 ${w} 22" width="${w}" height="22" class="ksym">${inner}</svg>`;
   const ink = 'stroke="#1e293b" fill="none" stroke-width="1.5"';
@@ -1038,7 +1113,13 @@ function keyHTML() {
   ];
   return `<div class="pop-h">Symbols (IEC 60617)</div><div class="key-grid">${sym.map(([s, t]) => `<div class="krow">${s}<span>${t}</span></div>`).join("")}</div>
     <div class="pop-h">Colour convention</div><div class="key-grid">${col.map(([c, d, t]) => `<div class="krow"><svg viewBox="0 0 34 22" width="34" height="22" class="ksym"><path d="M3,11H31" stroke="${c}" stroke-width="3" ${d === "dash" ? 'stroke-dasharray="5 4"' : ""}/></svg><span>${t}</span></div>`).join("")}</div>
-    <div class="pop-note">Breakers follow the SCADA convention: red is closed and green is open. All other equipment is drawn in neutral colours and changes colour only when its state changes during the simulation.</div>`;
+    <div class="pop-note">Breakers follow the SCADA convention: red is closed and green is open. All other equipment is drawn in neutral colours and changes colour only when its state changes during the simulation.</div>
+    <div class="pop-h">Communication (layer Communication network)</div><div class="key-grid">${Object.values(PROTO).map(p => `<div class="krow"><svg viewBox="0 0 34 22" width="34" height="22" class="ksym"><path d="M2,11H32" stroke="${p.color}" stroke-width="2.2" ${p.dash ? `stroke-dasharray="${p.dash}"` : ""}/></svg><span>${p.label}</span></div>`).join("")}
+      <div class="krow"><svg viewBox="0 0 34 22" width="34" height="22" class="ksym"><path d="M17,2V20" stroke="#1e293b" stroke-width="2.6"/><path d="M2,11H13A4,4 0 0 1 21,11H32" fill="none" stroke="#2563eb" stroke-width="2"/></svg><span>Hop: the link crosses a conductor or another link without a connection</span></div>
+      <div class="krow"><svg viewBox="0 0 34 22" width="34" height="22" class="ksym"><path d="M2,11H32M17,11V20" stroke="#2563eb" stroke-width="2"/><circle cx="17" cy="11" r="2.8" fill="#2563eb"/></svg><span>Junction: links of the same protocol share one path from here</span></div>
+      <div class="krow"><svg viewBox="0 0 34 22" width="34" height="22" class="ksym">${WIFI(17, 11, "#1e293b")}</svg><span>Wireless link (4G, private 5G, cellular, AMI radio) or Oracle bus: no cable is drawn. Coloured by protocol when the node has one protocol</span></div>
+      ${[["DCC", "Distribution control centre (Tier II)"], ["ADMS", "ADMS (Tier III)"], ["GW", "Substation gateway (RTU) at the GI"], ["RTU", "Site RTU at a recloser"], ["M", "AMI aggregate meter (DCU)"]].map(([b, t]) => `<div class="krow"><svg viewBox="0 0 34 22" width="34" height="22" class="ksym"><rect x="2" y="4" width="30" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.3"/><text x="17" y="14.2" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">${b}</text></svg><span>${t}</span></div>`).join("")}</div>
+    <div class="pop-note">Lines are cables (fibre, substation or site LAN, process bus). With Sampled Values the CT and VT circuits of each relay take the Sampled Values colour. Click a line or a wireless icon for its links.</div>`;
 }
 
 function esc(s) { return String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }

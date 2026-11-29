@@ -1,0 +1,4362 @@
+{
+ "source": "campaigns\\PoU-TA-Proteksi-Adaptif\\results.jsonl",
+ "n": 150,
+ "quota": {
+  "F-1": 25,
+  "F-2": 35,
+  "F-3": 20,
+  "NT": 20,
+  "F-6": 10,
+  "OK": 25,
+  "A0": 15
+ },
+ "cases": [
+  {
+   "poc_id": "PoC-001",
+   "stratum": "F-1",
+   "pou_run": "PoU-3435",
+   "pou_key": "3c5b7a0b7c43",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@806",
+   "tech": "IBR-GFL",
+   "site": "806",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ],
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-002",
+   "stratum": "F-1",
+   "pou_run": "PoU-3369",
+   "pou_key": "f8b353ea4b8d",
+   "campaign": "H1",
+   "fleet": "SG@806",
+   "tech": "SG",
+   "site": "806",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ],
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-003",
+   "stratum": "F-1",
+   "pou_run": "PoU-1732",
+   "pou_key": "7ecfeb16f828",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ],
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-004",
+   "stratum": "F-1",
+   "pou_run": "PoU-1864",
+   "pou_key": "39c468d994ca",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ],
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-005",
+   "stratum": "F-1",
+   "pou_run": "PoU-1005",
+   "pou_key": "cbd9520f89ac",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ],
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-006",
+   "stratum": "F-1",
+   "pou_run": "PoU-1137",
+   "pou_key": "e0b81bba3552",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ],
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-007",
+   "stratum": "F-1",
+   "pou_run": "PoU-5116",
+   "pou_key": "7eafb2d0031f",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-008",
+   "stratum": "F-1",
+   "pou_run": "PoU-5127",
+   "pou_key": "063cac9b4098",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-009",
+   "stratum": "F-1",
+   "pou_run": "PoU-5138",
+   "pou_key": "8409a1ba16c7",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-010",
+   "stratum": "F-1",
+   "pou_run": "PoU-5121",
+   "pou_key": "8f4de8555770",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A3"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-011",
+   "stratum": "F-1",
+   "pou_run": "PoU-5132",
+   "pou_key": "536e985c9f12",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A3"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-012",
+   "stratum": "F-1",
+   "pou_run": "PoU-5143",
+   "pou_key": "152bccd680f5",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A3"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-013",
+   "stratum": "F-1",
+   "pou_run": "PoU-5119",
+   "pou_key": "ae7246ddceb9",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-014",
+   "stratum": "F-1",
+   "pou_run": "PoU-5130",
+   "pou_key": "9bf696caecbf",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-015",
+   "stratum": "F-1",
+   "pou_run": "PoU-5141",
+   "pou_key": "658414e5e60a",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-016",
+   "stratum": "F-1",
+   "pou_run": "PoU-4025",
+   "pou_key": "532b4635232d",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "B04",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "B1"
+    ],
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-017",
+   "stratum": "F-1",
+   "pou_run": "PoU-3570",
+   "pou_key": "82f1cfed03b3",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 50,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-018",
+   "stratum": "F-1",
+   "pou_run": "PoU-5071",
+   "pou_key": "2a6b4c7ff0b9",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "B1"
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-019",
+   "stratum": "F-1",
+   "pou_run": "PoU-5082",
+   "pou_key": "ce841e333e3b",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "B1"
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-020",
+   "stratum": "F-1",
+   "pou_run": "PoU-3959",
+   "pou_key": "97e0015ab363",
+   "campaign": "H2",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "B04",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "B1"
+    ],
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-021",
+   "stratum": "F-1",
+   "pou_run": "PoU-5058",
+   "pou_key": "e81d17160f1a",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "L1"
+    ]
+   ],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-022",
+   "stratum": "F-1",
+   "pou_run": "PoU-5080",
+   "pou_key": "7b81442a8358",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "L1"
+    ]
+   ],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-023",
+   "stratum": "F-1",
+   "pou_run": "PoU-1455",
+   "pou_key": "5339a10174a1",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@806",
+   "tech": "IBR-GFL",
+   "site": "806",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ],
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-024",
+   "stratum": "F-1",
+   "pou_run": "PoU-1389",
+   "pou_key": "a257d7b228f6",
+   "campaign": "H1",
+   "fleet": "SG@806",
+   "tech": "SG",
+   "site": "806",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-1",
+     "A1"
+    ],
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-025",
+   "stratum": "F-1",
+   "pou_run": "PoU-1071",
+   "pou_key": "b8b928e865c5",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-1",
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ],
+    [
+     "F-1",
+     "A2"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-026",
+   "stratum": "F-2",
+   "pou_run": "PoU-3771",
+   "pou_key": "a34c0d3b8de6",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-027",
+   "stratum": "F-2",
+   "pou_run": "PoU-3639",
+   "pou_key": "cc7e402e5a61",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-028",
+   "stratum": "F-2",
+   "pou_run": "PoU-3699",
+   "pou_key": "7956c52d24cc",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-029",
+   "stratum": "F-2",
+   "pou_run": "PoU-3831",
+   "pou_key": "f3165c40ea46",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-030",
+   "stratum": "F-2",
+   "pou_run": "PoU-3965",
+   "pou_key": "147907fc55cc",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-031",
+   "stratum": "F-2",
+   "pou_run": "PoU-3899",
+   "pou_key": "2ed8cf93ed88",
+   "campaign": "H2",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-032",
+   "stratum": "F-2",
+   "pou_run": "PoU-3633",
+   "pou_key": "ef0cfc1bbfeb",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-033",
+   "stratum": "F-2",
+   "pou_run": "PoU-3765",
+   "pou_key": "02b3f2c8ef9f",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-034",
+   "stratum": "F-2",
+   "pou_run": "PoU-5059",
+   "pou_key": "5a8ad62bb04d",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ],
+    [
+     "F-2",
+     "L1"
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.5
+  },
+  {
+   "poc_id": "PoC-035",
+   "stratum": "F-2",
+   "pou_run": "PoU-3697",
+   "pou_key": "fd8c404df694",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-036",
+   "stratum": "F-2",
+   "pou_run": "PoU-5070",
+   "pou_key": "c91d8ddbddb8",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ],
+    [
+     "F-2",
+     "L1"
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.5
+  },
+  {
+   "poc_id": "PoC-037",
+   "stratum": "F-2",
+   "pou_run": "PoU-3829",
+   "pou_key": "dcf704e2861c",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-038",
+   "stratum": "F-2",
+   "pou_run": "PoU-5081",
+   "pou_key": "1a062045e709",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ],
+    [
+     "F-2",
+     "L1"
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.5
+  },
+  {
+   "poc_id": "PoC-039",
+   "stratum": "F-2",
+   "pou_run": "PoU-1785",
+   "pou_key": "d2232b9143e1",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-040",
+   "stratum": "F-2",
+   "pou_run": "PoU-1653",
+   "pou_key": "c8ba0fc9456d",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-041",
+   "stratum": "F-2",
+   "pou_run": "PoU-1731",
+   "pou_key": "49eca3dbae3b",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-042",
+   "stratum": "F-2",
+   "pou_run": "PoU-1863",
+   "pou_key": "7454bf5d8e14",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-043",
+   "stratum": "F-2",
+   "pou_run": "PoU-1984",
+   "pou_key": "b14396b3e486",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-044",
+   "stratum": "F-2",
+   "pou_run": "PoU-1919",
+   "pou_key": "bfc97acef820",
+   "campaign": "H2",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-045",
+   "stratum": "F-2",
+   "pou_run": "PoU-2973",
+   "pou_key": "c3cd0f41d7b6",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-046",
+   "stratum": "F-2",
+   "pou_run": "PoU-3105",
+   "pou_key": "3a338feac8cc",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-047",
+   "stratum": "F-2",
+   "pou_run": "PoU-3111",
+   "pou_key": "2af0aec111aa",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-048",
+   "stratum": "F-2",
+   "pou_run": "PoU-2979",
+   "pou_key": "f974b80e5e89",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-049",
+   "stratum": "F-2",
+   "pou_run": "PoU-3039",
+   "pou_key": "9f5629f6663e",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-050",
+   "stratum": "F-2",
+   "pou_run": "PoU-3171",
+   "pou_key": "2e795f3bbfdc",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-051",
+   "stratum": "F-2",
+   "pou_run": "PoU-3305",
+   "pou_key": "c2d7ec4396d2",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-052",
+   "stratum": "F-2",
+   "pou_run": "PoU-3239",
+   "pou_key": "340de67da6e9",
+   "campaign": "H2",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-053",
+   "stratum": "F-2",
+   "pou_run": "PoU-2313",
+   "pou_key": "8bab270d0fc0",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 80,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-054",
+   "stratum": "F-2",
+   "pou_run": "PoU-2445",
+   "pou_key": "8f44216c2420",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 80,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A2"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-055",
+   "stratum": "F-2",
+   "pou_run": "PoU-1125",
+   "pou_key": "e95db3de9155",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-056",
+   "stratum": "F-2",
+   "pou_run": "PoU-0993",
+   "pou_key": "ac58146c1567",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2",
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ],
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-057",
+   "stratum": "F-2",
+   "pou_run": "PoU-1060",
+   "pou_key": "ed22f8d67bc4",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-058",
+   "stratum": "F-2",
+   "pou_run": "PoU-1192",
+   "pou_key": "bab301df85bb",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "A3"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-059",
+   "stratum": "F-2",
+   "pou_run": "PoU-1324",
+   "pou_key": "70633d2911d3",
+   "campaign": "H2",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-060",
+   "stratum": "F-2",
+   "pou_run": "PoU-1259",
+   "pou_key": "dab7bbf177d9",
+   "campaign": "H2",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 20,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-2"
+   ],
+   "baseline_findings": [
+    [
+     "F-2",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 0.75
+  },
+  {
+   "poc_id": "PoC-061",
+   "stratum": "F-3",
+   "pou_run": "PoU-3525",
+   "pou_key": "9920519eb2cd",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-062",
+   "stratum": "F-3",
+   "pou_run": "PoU-3591",
+   "pou_key": "80a7f94beb80",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-063",
+   "stratum": "F-3",
+   "pou_run": "PoU-3391",
+   "pou_key": "8b3c21d13c46",
+   "campaign": "H1",
+   "fleet": "SG@806",
+   "tech": "SG",
+   "site": "806",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-064",
+   "stratum": "F-3",
+   "pou_run": "PoU-1545",
+   "pou_key": "def5b4fdc6ef",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-065",
+   "stratum": "F-3",
+   "pou_run": "PoU-1611",
+   "pou_key": "923d3001bd85",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-066",
+   "stratum": "F-3",
+   "pou_run": "PoU-2865",
+   "pou_key": "3b6f2ef3cb13",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-067",
+   "stratum": "F-3",
+   "pou_run": "PoU-2931",
+   "pou_key": "9a5b200cd228",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-068",
+   "stratum": "F-3",
+   "pou_run": "PoU-0885",
+   "pou_key": "d9a4ed6727ba",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-069",
+   "stratum": "F-3",
+   "pou_run": "PoU-0951",
+   "pou_key": "637e9184edd5",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-070",
+   "stratum": "F-3",
+   "pou_run": "PoU-2205",
+   "pou_key": "7daae04df580",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 80,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-071",
+   "stratum": "F-3",
+   "pou_run": "PoU-2271",
+   "pou_key": "adf6a631d21c",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 80,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-072",
+   "stratum": "F-3",
+   "pou_run": "PoU-0225",
+   "pou_key": "e81510f8c73a",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 20,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-073",
+   "stratum": "F-3",
+   "pou_run": "PoU-0290",
+   "pou_key": "1f660feb0401",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 20,
+   "load": "menengah",
+   "load_pct": 70,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-074",
+   "stratum": "F-3",
+   "pou_run": "PoU-3531",
+   "pou_key": "3f1f95cd1d0a",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-075",
+   "stratum": "F-3",
+   "pou_run": "PoU-3603",
+   "pou_key": "4d0a41a3e891",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-076",
+   "stratum": "F-3",
+   "pou_run": "PoU-1557",
+   "pou_key": "46ba7570a39e",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-077",
+   "stratum": "F-3",
+   "pou_run": "PoU-1623",
+   "pou_key": "a1ffc4c0fb1c",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-078",
+   "stratum": "F-3",
+   "pou_run": "PoU-2871",
+   "pou_key": "a410ffbd1689",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-079",
+   "stratum": "F-3",
+   "pou_run": "PoU-2943",
+   "pou_key": "21d482c24cbd",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-080",
+   "stratum": "F-3",
+   "pou_run": "PoU-0897",
+   "pou_key": "ab9d9267e6de",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 40,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-3"
+   ],
+   "baseline_findings": [
+    [
+     "F-3",
+     "A2"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.5,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-081",
+   "stratum": "NT",
+   "pou_run": "PoU-3963",
+   "pou_key": "d049cea52a9f",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-082",
+   "stratum": "NT",
+   "pou_run": "PoU-3909",
+   "pou_key": "83c46c8a59f1",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-083",
+   "stratum": "NT",
+   "pou_run": "PoU-3327",
+   "pou_key": "34f5f5d3cf95",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-084",
+   "stratum": "NT",
+   "pou_run": "PoU-3260",
+   "pou_key": "1817521e3237",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 100,
+   "load": "menengah",
+   "load_pct": 70,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-085",
+   "stratum": "NT",
+   "pou_run": "PoU-3969",
+   "pou_key": "761561e2dad2",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-086",
+   "stratum": "NT",
+   "pou_run": "PoU-3915",
+   "pou_key": "282b79bb94b6",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-087",
+   "stratum": "NT",
+   "pou_run": "PoU-3333",
+   "pou_key": "27387095ab11",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-088",
+   "stratum": "NT",
+   "pou_run": "PoU-3272",
+   "pou_key": "30bd30af317d",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 100,
+   "load": "menengah",
+   "load_pct": 70,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-089",
+   "stratum": "NT",
+   "pou_run": "PoU-3975",
+   "pou_key": "8f3fa34d61c6",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-090",
+   "stratum": "NT",
+   "pou_run": "PoU-3921",
+   "pou_key": "761acf8a3b28",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-091",
+   "stratum": "NT",
+   "pou_run": "PoU-3339",
+   "pou_key": "42d96a55b17d",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-092",
+   "stratum": "NT",
+   "pou_run": "PoU-3284",
+   "pou_key": "2b85e77873be",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 100,
+   "load": "menengah",
+   "load_pct": 70,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-093",
+   "stratum": "NT",
+   "pou_run": "PoU-3981",
+   "pou_key": "021c6c44728d",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-094",
+   "stratum": "NT",
+   "pou_run": "PoU-3927",
+   "pou_key": "431f1dd992be",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-095",
+   "stratum": "NT",
+   "pou_run": "PoU-3345",
+   "pou_key": "e5ddffadce89",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-096",
+   "stratum": "NT",
+   "pou_run": "PoU-3235",
+   "pou_key": "8bd6290a024d",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 100,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-097",
+   "stratum": "NT",
+   "pou_run": "PoU-3987",
+   "pou_key": "ae7d52bb889d",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-098",
+   "stratum": "NT",
+   "pou_run": "PoU-3933",
+   "pou_key": "22b95ef1dfb4",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-099",
+   "stratum": "NT",
+   "pou_run": "PoU-3351",
+   "pou_key": "a0e4e77ed640",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-100",
+   "stratum": "NT",
+   "pou_run": "PoU-3241",
+   "pou_key": "0def60a5a324",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 100,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "NT"
+   ],
+   "baseline_findings": [
+    [
+     "NT",
+     "B1"
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-101",
+   "stratum": "F-6",
+   "pou_run": "PoU-3705",
+   "pou_key": "f6243c51da3d",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-102",
+   "stratum": "F-6",
+   "pou_run": "PoU-3837",
+   "pou_key": "6c1fecc0b6ac",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-103",
+   "stratum": "F-6",
+   "pou_run": "PoU-3657",
+   "pou_key": "a03926f8cb09",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-104",
+   "stratum": "F-6",
+   "pou_run": "PoU-3789",
+   "pou_key": "6a4eb88d6a63",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-105",
+   "stratum": "F-6",
+   "pou_run": "PoU-3951",
+   "pou_key": "35068795902b",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-106",
+   "stratum": "F-6",
+   "pou_run": "PoU-4017",
+   "pou_key": "27159cb304a5",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-107",
+   "stratum": "F-6",
+   "pou_run": "PoU-3501",
+   "pou_key": "47341bb2b1cc",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-108",
+   "stratum": "F-6",
+   "pou_run": "PoU-3567",
+   "pou_key": "f6d60d2ac968",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-109",
+   "stratum": "F-6",
+   "pou_run": "PoU-3441",
+   "pou_key": "79ddbb4b0021",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@806",
+   "tech": "IBR-GFL",
+   "site": "806",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-110",
+   "stratum": "F-6",
+   "pou_run": "PoU-3375",
+   "pou_key": "046473a81a91",
+   "campaign": "H1",
+   "fleet": "SG@806",
+   "tech": "SG",
+   "site": "806",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [
+    "F-6"
+   ],
+   "baseline_findings": [
+    [
+     "F-6",
+     null
+    ]
+   ],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-111",
+   "stratum": "OK",
+   "pou_run": "PoU-3447",
+   "pou_key": "c69ef55a42c4",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@806",
+   "tech": "IBR-GFL",
+   "site": "806",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-112",
+   "stratum": "OK",
+   "pou_run": "PoU-3381",
+   "pou_key": "c5e5dc9cba86",
+   "campaign": "H1",
+   "fleet": "SG@806",
+   "tech": "SG",
+   "site": "806",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-113",
+   "stratum": "OK",
+   "pou_run": "PoU-3579",
+   "pou_key": "60ae144168fc",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-114",
+   "stratum": "OK",
+   "pou_run": "PoU-3513",
+   "pou_key": "90b4ab433a63",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-115",
+   "stratum": "OK",
+   "pou_run": "PoU-3897",
+   "pou_key": "e8add45c5620",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-116",
+   "stratum": "OK",
+   "pou_run": "PoU-1983",
+   "pou_key": "cf06433f804c",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-117",
+   "stratum": "OK",
+   "pou_run": "PoU-3885",
+   "pou_key": "ef6e8888d67b",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-118",
+   "stratum": "OK",
+   "pou_run": "PoU-3753",
+   "pou_key": "e7cde20c7472",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-119",
+   "stratum": "OK",
+   "pou_run": "PoU-3687",
+   "pou_key": "a40307e1b017",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-120",
+   "stratum": "OK",
+   "pou_run": "PoU-3819",
+   "pou_key": "4a6d3c38a49f",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 120,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-121",
+   "stratum": "OK",
+   "pou_run": "PoU-5118",
+   "pou_key": "475b63ce1855",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-122",
+   "stratum": "OK",
+   "pou_run": "PoU-5129",
+   "pou_key": "1e047e8669ac",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-123",
+   "stratum": "OK",
+   "pou_run": "PoU-5140",
+   "pou_key": "71f4ca0071b3",
+   "campaign": "I",
+   "fleet": "ISL@848",
+   "tech": "ISL",
+   "site": "848",
+   "pen": 120,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-124",
+   "stratum": "OK",
+   "pou_run": "PoU-1467",
+   "pou_key": "47efb6ea9a99",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@806",
+   "tech": "IBR-GFL",
+   "site": "806",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-125",
+   "stratum": "OK",
+   "pou_run": "PoU-1401",
+   "pou_key": "54a72a41a740",
+   "campaign": "H1",
+   "fleet": "SG@806",
+   "tech": "SG",
+   "site": "806",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-126",
+   "stratum": "OK",
+   "pou_run": "PoU-1599",
+   "pou_key": "6ab985336c5e",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@828",
+   "tech": "IBR-GFL",
+   "site": "828",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-127",
+   "stratum": "OK",
+   "pou_run": "PoU-1533",
+   "pou_key": "8b35b2b366b1",
+   "campaign": "H1",
+   "fleet": "SG@828",
+   "tech": "SG",
+   "site": "828",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-128",
+   "stratum": "OK",
+   "pou_run": "PoU-1917",
+   "pou_key": "d0bf80bb3ea0",
+   "campaign": "H1",
+   "fleet": "SG@B03",
+   "tech": "SG",
+   "site": "B03",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-129",
+   "stratum": "OK",
+   "pou_run": "PoU-3303",
+   "pou_key": "683a4441bdaf",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@B03",
+   "tech": "IBR-GFL",
+   "site": "B03",
+   "pen": 100,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-130",
+   "stratum": "OK",
+   "pou_run": "PoU-1899",
+   "pou_key": "7a6f7f480055",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@848",
+   "tech": "IBR-GFL",
+   "site": "848",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-131",
+   "stratum": "OK",
+   "pou_run": "PoU-1767",
+   "pou_key": "1d8f0a479ec9",
+   "campaign": "H1",
+   "fleet": "IBR-GFL@840",
+   "tech": "IBR-GFL",
+   "site": "840",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-132",
+   "stratum": "OK",
+   "pou_run": "PoU-1701",
+   "pou_key": "68eb58b37a80",
+   "campaign": "H1",
+   "fleet": "SG@840",
+   "tech": "SG",
+   "site": "840",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-133",
+   "stratum": "OK",
+   "pou_run": "PoU-1833",
+   "pou_key": "9ec3a88718fb",
+   "campaign": "H1",
+   "fleet": "SG@848",
+   "tech": "SG",
+   "site": "848",
+   "pen": 60,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-134",
+   "stratum": "OK",
+   "pou_run": "PoU-5054",
+   "pou_key": "71463d0ebd40",
+   "campaign": "I",
+   "fleet": "ISL@806",
+   "tech": "ISL",
+   "site": "806",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-135",
+   "stratum": "OK",
+   "pou_run": "PoU-5065",
+   "pou_key": "c5febcd35ac1",
+   "campaign": "I",
+   "fleet": "ISL@840",
+   "tech": "ISL",
+   "site": "840",
+   "pen": 60,
+   "load": "min_siang",
+   "load_pct": 40,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 0.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-136",
+   "stratum": "A0",
+   "pou_run": "PoU-0003",
+   "pou_key": "59c6c5f2566a",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-137",
+   "stratum": "A0",
+   "pou_run": "PoU-0009",
+   "pou_key": "cf4182f71492",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-138",
+   "stratum": "A0",
+   "pou_run": "PoU-0015",
+   "pou_key": "742e690dec46",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-139",
+   "stratum": "A0",
+   "pou_run": "PoU-0021",
+   "pou_key": "ae5978f2ff93",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-140",
+   "stratum": "A0",
+   "pou_run": "PoU-0027",
+   "pou_key": "2c491214c2c2",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-141",
+   "stratum": "A0",
+   "pou_run": "PoU-0033",
+   "pou_key": "d6c11843f706",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "834",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-142",
+   "stratum": "A0",
+   "pou_run": "PoU-0039",
+   "pou_key": "f43b7904879e",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-143",
+   "stratum": "A0",
+   "pou_run": "PoU-0045",
+   "pou_key": "2411fa9548c0",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "848",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A3",
+   "backup": "A2",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-144",
+   "stratum": "A0",
+   "pou_run": "PoU-0051",
+   "pou_key": "2d79b298f5bb",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "822",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "L1",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-145",
+   "stratum": "A0",
+   "pou_run": "PoU-0057",
+   "pou_key": "6d68197e9a1f",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-146",
+   "stratum": "A0",
+   "pou_run": "PoU-0063",
+   "pou_key": "6ab21d2fbd01",
+   "campaign": "H1",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 0,
+   "bus": "B04",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "B1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-147",
+   "stratum": "A0",
+   "pou_run": "PoU-0004",
+   "pou_key": "6155cc8eba9d",
+   "campaign": "H2",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "812",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-148",
+   "stratum": "A0",
+   "pou_run": "PoU-0010",
+   "pou_key": "27ee2b2e969d",
+   "campaign": "H2",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "812",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A1",
+   "backup": null,
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-149",
+   "stratum": "A0",
+   "pou_run": "PoU-0016",
+   "pou_key": "3f6d6a93d828",
+   "campaign": "H2",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "830",
+   "ftype": "SLG",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  },
+  {
+   "poc_id": "PoC-150",
+   "stratum": "A0",
+   "pou_run": "PoU-0022",
+   "pou_key": "20fad10ae952",
+   "campaign": "H2",
+   "fleet": "none",
+   "tech": "none",
+   "site": "none",
+   "pen": 0,
+   "load": "puncak_malam",
+   "load_pct": 100,
+   "rf": 5,
+   "bus": "830",
+   "ftype": "3PH",
+   "cls": "OCR",
+   "baseline_codes": [],
+   "baseline_findings": [],
+   "primary": "A2",
+   "backup": "A1",
+   "baseline_dependability": 1.0,
+   "baseline_security": 1.0
+  }
+ ]
+}

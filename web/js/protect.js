@@ -1,5 +1,6 @@
 // SCADA alarm annunciator (tile grid) and relay characteristic plots (TCC, R-X, 87L).
 import { bisect } from "./scope.js";
+import { commModel, fmtDelay } from "./comm.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) || !Number.isFinite(v)) ? "N/A" : Number(v).toFixed(d);
@@ -42,10 +43,10 @@ export class AlarmTiles {
     const busA = T.buses.filter(b => !b.virtual && b.feeder === "A").map(b => b.id);
     const busB = T.buses.filter(b => !b.virtual && b.feeder === "B").map(b => b.id);
     this.groups = [
-      ["Protection", [["CB-GI", "sub", "SUB"], ...T.ieds.map(m => [m.id, "ied", m.id])]],
+      ["Protection", [["CB-GI", "sub", "SUB"], ...T.ieds.map(m => ["IED-" + m.id, "ied", m.id])]],
       ...(run.der.length ? [["DER", run.der.map(d => [d.id, "der", d.id])]] : []),
-      ["Feeder A buses", ["800", ...busA].map(b => [b, "bus", b])],
-      ["Feeder B buses", busB.map(b => [b, "bus", b])],
+      ["Feeder A", ["800", ...busA].map(b => [b, "bus", b])],
+      ["Feeder B", busB.map(b => [b, "bus", b])],
     ];
     const host = this.app.q("#ann");
     host.innerHTML = this.groups.map(([g, tiles]) => `<div class="ann-g"><div class="ann-gt">${g}</div><div class="ann-tiles">${tiles.map(([lab, kind, id]) => `<button class="tile" data-kind="${kind}" data-id="${id}"><b>${esc(lab)}</b><span></span><i class="veil"></i></button>`).join("")}</div></div>`).join("");
@@ -53,7 +54,7 @@ export class AlarmTiles {
       b.onclick = () => { const k = b.dataset.kind; this.app.inspect(k === "sub" ? "cb" : k === "ied" ? "ied" : k, b.dataset.id, null); };
       b.onmouseenter = () => { b.title = `${b.querySelector("b").textContent}: ${this.txt[i] || ""}`; };
     });
-    this.sig = null; this.shown = null; this.sumHTML = null;
+    this.sig = null; this.shown = null; this.sumHTML = null; this.vkey = null;
   }
   state(kind, id, run, k, iedState) {
     if (kind === "bus") {
@@ -97,22 +98,43 @@ export class AlarmTiles {
   // playback is paused, stepped or sought (hold = false) the true state is shown at once.
   update(run, k, iedState, hold = false) {
     const host = this.app.q("#ann"); if (!host || !this.groups) return;
-    const fkey = `${run.id}|${k}|${JSON.stringify(iedState)}|${hold}`;
+    const app = this.app, tier = app.tier || "ORACLE", view = app.view || "ORACLE";
+    const fkey = `${run.id}|${k}|${JSON.stringify(iedState)}|${hold}|${tier}|${view}`;
     if (fkey === this.fkey && !this.pending) return;
     this.fkey = fkey;
-    const out = [];
-    for (const [, tiles] of this.groups) for (const [, kind, id] of tiles) out.push(this.state(kind, id, run, k, iedState));
+    // What the selected viewpoint knows: points it does not receive are hidden, delayed points show
+    // the state at (time minus latency); a latency longer than the elapsed run gives the pre-run state.
+    const out = [], aged = [], seen = [], model = commModel(tier, run);
+    const tNow = run.t[k];
+    for (const [, tiles] of this.groups) for (const [, kind, id] of tiles) {
+      // the state the viewpoint holds: the newest delivery up to the playback time (MATLAB handlers)
+      const vis = model.visibleAt(view, kind, id, tNow);
+      seen.push(vis.seen);
+      if (!vis.seen) { out.push(["", "", ""]); aged.push(false); continue; }
+      const age = tNow - vis.tsrc;
+      if (age < 1e-6) { out.push(this.state(kind, id, run, k, iedState)); aged.push(false); continue; }
+      const t1 = vis.tsrc, k1 = Math.max(0, app.frameAt(Math.max(t1, run.t[0])));
+      const s = this.state(kind, id, run, k1, app.iedStateAt(t1));
+      out.push([s[0], s[1], `${s[2]}; ${vis.via}; ${isFinite(age) ? fmtDelay(age) : "no data"}${t1 < run.t[0] ? "; pre-run" : ""}`]);
+      aged.push(age >= 0.02);
+    }
+    const vkey = `${run.id}|${tier}|${view}`;
+    if (vkey !== this.vkey) {                       // show only the points this viewpoint receives
+      this.vkey = vkey;
+      host.querySelectorAll(".tile").forEach((b, i) => { b.hidden = !seen[i]; });
+      host.querySelectorAll(".ann-g").forEach(gr => { gr.hidden = ![...gr.querySelectorAll(".tile")].some(b => !b.hidden); });
+    }
     this.txt = out.map(s => s[2]);
     const now = performance.now(), tiles = [...host.querySelectorAll(".tile")];
     if (!this.shown || this.shown.length !== tiles.length || this.shownRun !== run.id) { this.shown = tiles.map(() => ({ s: null, at: 0 })); this.shownRun = run.id; }
     let wait = Infinity;
     tiles.forEach((b, i) => {
-      const [c, code] = out[i], cur = this.shown[i], key = c + "|" + code;
+      const [c, code] = out[i], cur = this.shown[i], key = c + "|" + code + "|" + aged[i];
       if (key === cur.s) return;
       const left = this.HOLD_MS - (now - cur.at);
       if (hold && cur.s !== null && left > 0) { wait = Math.min(wait, left); return; }
       const blink = ANN_KEY.some(x => x[0] === c && x[3]);
-      b.className = "tile" + (c ? " " + c : "") + (blink ? " flash" : "");   // not "blink": that class name has its own fast animation (SLD)
+      b.className = "tile" + (c ? " " + c : "") + (blink ? " flash" : "") + (aged[i] ? " aged" : "");   // not "blink": that class name has its own fast animation (SLD)
       this.blink(b, blink);
       b.querySelector("span").textContent = code;
       cur.s = key; cur.at = now;
@@ -123,7 +145,7 @@ export class AlarmTiles {
     if (this.pending) this.timer = setTimeout(() => this.update(this.app.run, this.app.kOp, this.app.iedStateAt(this.app.run.t[this.app.kOp]), true), wait + 5);
     let nA = 0, nW = 0;
     for (const x of this.shown) { const c = (x.s || "").split("|")[0]; if (ALARM.has(c)) nA++; else if (WARN.has(c)) nW++; }
-    const sum = (nA ? `<span class="st bad">${nA} alarm${nA > 1 ? "s" : ""}</span>` : "") + (nW ? `<span class="st warn">${nW} warning${nW > 1 ? "s" : ""}</span>` : "") + (!nA && !nW ? `<span class="st ok">No active alarm</span>` : "");
+    const sum = (nA ? `<span class="st bad">${nA} alarm${nA > 1 ? "s" : ""}</span>` : "") + (nW ? `<span class="st warn">${nW} warning${nW > 1 ? "s" : ""}</span>` : "") + (!nA && !nW ? `<span class="st ok">0 alarms</span>` : "");
     if (sum !== this.sumHTML) { this.sumHTML = sum; this.app.q("#al-sum").innerHTML = sum; }
   }
 }
@@ -138,7 +160,7 @@ export class RelayChart {
     // each run opens on the relay that should clear its fault
     const hf = run.hunter.faults[0];
     this.sel = hf && hf.primary && ids.includes(hf.primary) ? hf.primary : ids[0];
-    s.innerHTML = run.ied.map(d => `<option value="${d.id}">${d.id}, ${d.cls} ${FN[d.cls] || ""}</option>`).join("");
+    s.innerHTML = run.ied.map(d => `<option value="${d.id}">IED-${d.id}</option>`).join("");
     s.value = this.sel;
     s.onchange = () => { this.sel = s.value; this.sig = null; this.load(); };
     this.sig = null;
@@ -166,7 +188,9 @@ export class RelayChart {
     // kOp may still hold the frame of the previous, longer run while a new run is being set up
     const id = this.sel, k = Math.min(this.app.kOp ?? 0, run.t.length - 1);
     const cls0 = run.ied[this.app.iedIdx[id]].cls;
-    const ssig = `${run.id}|${id}|${cls0}|${!!(this.cache[run.id] || {})[`ied:${id}:I`]}`;
+    // the static layer (curves) follows the setting group active at the cursor of every relay
+    const grp = run.ied.map(x => this.setIdx(x, k)).join(",");
+    const ssig = `${run.id}|${id}|${cls0}|${!!(this.cache[run.id] || {})[`ied:${id}:I`]}|${grp}`;
     const sig = `${ssig}|${k}`;
     if (sig === this.sig) return;
     this.sig = sig;
@@ -178,9 +202,16 @@ export class RelayChart {
       this.full = true;
     } else this.full = false;
     this.gD.innerHTML = "";
-    const d = run.ied[this.app.iedIdx[id]], s = this.app.init.settings[id], m = run.topology.ieds.find(x => x.id === id);
+    const d = run.ied[this.app.iedIdx[id]], s = this.setAt(id, k), m = run.topology.ieds.find(x => x.id === id);
     const cls = d.cls;
     const info = this.app.q("#rc-info");
+    if (!FN[cls]) {          // SimRELAY 2 device under test: no fixed characteristic to draw
+      const dv = (this.app.init.devices || {})[cls] || {};
+      const pr = d.dut && d.dut.params ? Object.entries(d.dut.params).map(([a, b]) => `${a} ${b}`).join(", ") : "";
+      info.innerHTML = "";
+      this.gS.innerHTML = ""; this.gD.innerHTML = "";
+      return;
+    }
     // settings as a table, same style as the phasor table
     const tab = (head, rows) => `<table class="pht2 rc-tab"><thead><tr>${head.map((h, j) => `<th${j ? ' class="r"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, j) => `<td${j ? ' class="r"' : ' class="ch"'}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     // One row per measured quantity: phase (50/51P) and neutral (50/51N). Pickup lists the
@@ -189,8 +220,9 @@ export class RelayChart {
     // operating-point line on the curve: same colour (relay state) and same line style.
     if (cls === "OCR" || cls === "DOCR") {
       const col = this.opColor(id, k);
+      const grpRow = s.group ? `<div class="rc-grp"><span>Group</span><b>${s.group}</b><span>t</span><b>${fmt(s.t ?? 0, 3)} s</b></div>` : "";
       const sw = (dash, w, c) => `<svg class="rc-sw" width="20" height="8" viewBox="0 0 20 8"><line x1="1" y1="4" x2="19" y2="4" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/></svg>`;
-      info.innerHTML = tab(["Element", "Pickup", "TMS", "Meas.", "Timer", ...(cls === "DOCR" ? ["Direction"] : [])],
+      info.innerHTML = grpRow + tab(["Element", "Pickup", "TMS", "Meas.", "Timer", ...(cls === "DOCR" ? ["Direction"] : [])],
         this.units(id, k).map(u => [`${sw(u.dash, u.w, "#1e293b")}${u.name}`, u.inst ? `${u.inst} / ${u.pu} A` : `${u.pu} A`, u.tms,
           `${sw(u.mdash, 1.4, col)}${fmt(u.I, 1)} A`, u.I > (u.inst || Infinity) ? "Inst." : u.I > u.pu ? `${fmt(u.top, 3)} s` : "N/A",
           ...(cls === "DOCR" ? ["Forward"] : [])]));
@@ -202,9 +234,22 @@ export class RelayChart {
     else this.tcc(d, s, m, k, cls);
   }
 
+  // Settings of relay id active at sample k: the run carries the settings timeline of each device
+  // under test (setting group, scheme result, local adaptation); otherwise the app settings.
+  setIdx(d, k) {
+    const tl = d && d.settings; if (!tl || !tl.length) return -1;
+    const t = this.app.run.t[k]; let i = 0;
+    for (let j = 0; j < tl.length; j++) if (tl[j].t <= t + 1e-9) i = j;
+    return i;
+  }
+  setAt(id, k) {
+    const d = this.app.run.ied[this.app.iedIdx[id]], i = this.setIdx(d, k);
+    return i >= 0 ? d.settings[i] : (this.app.init.settings[id] || {});
+  }
+
   // Phase and neutral units of an overcurrent relay at sample k, with the curve time at the measured current.
   units(id, k) {
-    const run = this.app.run, d = run.ied[this.app.iedIdx[id]], s = this.app.init.settings[id];
+    const run = this.app.run, d = run.ied[this.app.iedIdx[id]], s = this.setAt(id, k);
     const Iph = Math.max(0, ...d.I[k].filter(x => x !== null)), I0 = d.I0x3[k] || 0;
     const out = [];
     for (const [el, I, dash, w, mdash] of [["P", Iph, "", 2, ""], ["N", I0, "5 3", 1.4, "4 3"]]) {
@@ -248,7 +293,8 @@ export class RelayChart {
     // other relays on the same feeder, faint
     for (const o of this.app.run.topology.ieds) {
       if (o.id === m.id || o.feeder !== m.feeder) continue;
-      const so = this.app.init.settings[o.id];
+      const so = this.setAt(o.id, k);
+      if (!so["51P_pu"]) continue;
       curve(so["51P_pu"], so["51P_tms"], so["50P_pu"], "c-other");
       const lab = so["51P_pu"] * 6; const to = tOp(so.curve, so["51P_tms"], 6);
       if (to > y0 && to < y1) el("text", { x: X(lab) + 3, y: Y(to) - 3, class: "c-otl" }, o.id);

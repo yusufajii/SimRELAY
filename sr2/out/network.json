@@ -1,0 +1,1706 @@
+{
+  "name": "IEEE 34 Node Test Feeder, SimRELAY 2 (20 kV, 50 Hz, PLN pattern)",
+  "f0": 50,
+  "kv": 20,
+  "buses": [
+    {
+      "name": "800",
+      "kv": 20,
+      "x": 130,
+      "y": 300,
+      "feeder": "SUB",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "802",
+      "kv": 20,
+      "x": 230,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "806",
+      "kv": 20,
+      "x": 306,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "808",
+      "kv": 20,
+      "x": 382,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "810",
+      "kv": 20,
+      "x": 382,
+      "y": 395,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "b"
+    },
+    {
+      "name": "812",
+      "kv": 20,
+      "x": 458,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "814",
+      "kv": 20,
+      "x": 534,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "850",
+      "kv": 20,
+      "x": 646,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "816",
+      "kv": 20,
+      "x": 722,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "818",
+      "kv": 20,
+      "x": 722,
+      "y": 205,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "a"
+    },
+    {
+      "name": "820",
+      "kv": 20,
+      "x": 722,
+      "y": 110,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "a"
+    },
+    {
+      "name": "822",
+      "kv": 20,
+      "x": 798,
+      "y": 110,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "a"
+    },
+    {
+      "name": "824",
+      "kv": 20,
+      "x": 798,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "826",
+      "kv": 20,
+      "x": 798,
+      "y": 395,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "b"
+    },
+    {
+      "name": "828",
+      "kv": 20,
+      "x": 874,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "830",
+      "kv": 20,
+      "x": 1004,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "854",
+      "kv": 20,
+      "x": 1080,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "856",
+      "kv": 20,
+      "x": 1080,
+      "y": 395,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "b"
+    },
+    {
+      "name": "852",
+      "kv": 20,
+      "x": 1156,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "832",
+      "kv": 20,
+      "x": 1268,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "888",
+      "kv": 4.16,
+      "x": 1268,
+      "y": 395,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "890",
+      "kv": 4.16,
+      "x": 1268,
+      "y": 490,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "858",
+      "kv": 20,
+      "x": 1344,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "864",
+      "kv": 20,
+      "x": 1344,
+      "y": 205,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "a"
+    },
+    {
+      "name": "834",
+      "kv": 20,
+      "x": 1509,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "842",
+      "kv": 20,
+      "x": 1509,
+      "y": 205,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "844",
+      "kv": 20,
+      "x": 1509,
+      "y": 110,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "846",
+      "kv": 20,
+      "x": 1585,
+      "y": 110,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "848",
+      "kv": 20,
+      "x": 1661,
+      "y": 110,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "860",
+      "kv": 20,
+      "x": 1585,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "836",
+      "kv": 20,
+      "x": 1661,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "840",
+      "kv": 20,
+      "x": 1737,
+      "y": 300,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "862",
+      "kv": 20,
+      "x": 1661,
+      "y": 395,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "838",
+      "kv": 20,
+      "x": 1661,
+      "y": 490,
+      "feeder": "A",
+      "phases": "abc",
+      "orig_phases": "b"
+    },
+    {
+      "name": "B01",
+      "kv": 20,
+      "x": 290,
+      "y": 515,
+      "feeder": "B",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "B02",
+      "kv": 20,
+      "x": 390,
+      "y": 515,
+      "feeder": "B",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "B03",
+      "kv": 20,
+      "x": 490,
+      "y": 515,
+      "feeder": "B",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "B04",
+      "kv": 20,
+      "x": 590,
+      "y": 515,
+      "feeder": "B",
+      "phases": "abc",
+      "orig_phases": "abc"
+    },
+    {
+      "name": "B05",
+      "kv": 20,
+      "x": 490,
+      "y": 425,
+      "feeder": "B",
+      "phases": "abc",
+      "orig_phases": "abc"
+    }
+  ],
+  "branches": [
+    {
+      "id": "L800-802",
+      "kind": "line",
+      "from": "800",
+      "to": "802",
+      "len_km": 0.786384,
+      "cfg": "300",
+      "z1": [
+        0.54727272727272724,
+        0.33934987600424193
+      ],
+      "z0": [
+        0.66369242910206339,
+        1.3131846523284358
+      ],
+      "note": "IEEE 34 configuration 300, 1/0 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L802-806",
+      "kind": "line",
+      "from": "802",
+      "to": "806",
+      "len_km": 0.527304,
+      "cfg": "300",
+      "z1": [
+        0.36696969696969695,
+        0.22754856026641035
+      ],
+      "z0": [
+        0.445034070676965,
+        0.880546297879145
+      ],
+      "note": "IEEE 34 configuration 300, 1/0 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L806-808",
+      "kind": "line",
+      "from": "806",
+      "to": "808",
+      "len_km": 9.823704,
+      "cfg": "300",
+      "z1": [
+        6.836666666666666,
+        4.2392428308591921
+      ],
+      "z0": [
+        8.2910104612246123,
+        16.404628428118407
+      ],
+      "note": "IEEE 34 configuration 300, 1/0 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L808-810",
+      "kind": "line",
+      "from": "808",
+      "to": "810",
+      "len_km": 1.7690592,
+      "cfg": "303",
+      "z1": [
+        2.8030681818181806,
+        0.76192032084222228
+      ],
+      "z0": [
+        3.0649673870187493,
+        2.9526711122319975
+      ],
+      "note": "IEEE 34 configuration 303 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L808-812",
+      "kind": "line",
+      "from": "808",
+      "to": "812",
+      "len_km": 11.43,
+      "cfg": "300",
+      "z1": [
+        7.9545454545454533,
+        4.93241098843375
+      ],
+      "z0": [
+        9.6466922834602222,
+        19.08698622570401
+      ],
+      "note": "IEEE 34 configuration 300, 1/0 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L812-814",
+      "kind": "line",
+      "from": "812",
+      "to": "814",
+      "len_km": 9.0617039999999989,
+      "cfg": "300",
+      "z1": [
+        6.3063636363636366,
+        3.9104154316302773
+      ],
+      "z0": [
+        7.6478976423272647,
+        15.132162679738139
+      ],
+      "note": "IEEE 34 configuration 300, 1/0 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L850-816",
+      "kind": "line",
+      "from": "850",
+      "to": "816",
+      "len_km": 0.094488,
+      "cfg": "301",
+      "z1": [
+        0.099223484848484839,
+        0.04115952924720815
+      ],
+      "z0": [
+        0.11321189863418026,
+        0.15817068454197564
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L816-818",
+      "kind": "line",
+      "from": "816",
+      "to": "818",
+      "len_km": 0.521208,
+      "cfg": "302",
+      "z1": [
+        0.82585227272727257,
+        0.22448031506550656
+      ],
+      "z0": [
+        0.903014168125786,
+        0.86992894588503056
+      ],
+      "note": "IEEE 34 configuration 302 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L818-820",
+      "kind": "line",
+      "from": "818",
+      "to": "820",
+      "len_km": 14.676120000000001,
+      "cfg": "302",
+      "z1": [
+        23.254261363636356,
+        6.3208930821076841
+      ],
+      "z0": [
+        25.42697789196292,
+        24.495367686762698
+      ],
+      "note": "IEEE 34 configuration 302 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L820-822",
+      "kind": "line",
+      "from": "820",
+      "to": "822",
+      "len_km": 4.187952,
+      "cfg": "302",
+      "z1": [
+        6.6357954545454536,
+        1.803719022807053
+      ],
+      "z0": [
+        7.2557980526598236,
+        6.9899553897428763
+      ],
+      "note": "IEEE 34 configuration 302 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L816-824",
+      "kind": "line",
+      "from": "816",
+      "to": "824",
+      "len_km": 3.1120080000000003,
+      "cfg": "301",
+      "z1": [
+        3.267973484848484,
+        1.3556090116580488
+      ],
+      "z0": [
+        3.7286886614676789,
+        5.2094280295921642
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L824-826",
+      "kind": "line",
+      "from": "824",
+      "to": "826",
+      "len_km": 0.92354400000000014,
+      "cfg": "303",
+      "z1": [
+        1.4633522727272723,
+        0.39776336529151146
+      ],
+      "z0": [
+        1.6000777365035859,
+        1.5414530444629486
+      ],
+      "note": "IEEE 34 configuration 303 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L824-828",
+      "kind": "line",
+      "from": "824",
+      "to": "828",
+      "len_km": 0.25603200000000004,
+      "cfg": "301",
+      "z1": [
+        0.26886363636363636,
+        0.11152904699243497
+      ],
+      "z0": [
+        0.30676772533132718,
+        0.42859153230728875
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L828-830",
+      "kind": "line",
+      "from": "828",
+      "to": "830",
+      "len_km": 6.230112,
+      "cfg": "301",
+      "z1": [
+        6.5423484848484836,
+        2.713873476815917
+      ],
+      "z0": [
+        7.4646813163956267,
+        10.429060619477362
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L830-854",
+      "kind": "line",
+      "from": "830",
+      "to": "854",
+      "len_km": 0.158496,
+      "cfg": "301",
+      "z1": [
+        0.16643939393939389,
+        0.069041790995316862
+      ],
+      "z0": [
+        0.189903829967012,
+        0.26531856761879785
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L854-856",
+      "kind": "line",
+      "from": "854",
+      "to": "856",
+      "len_km": 7.110984,
+      "cfg": "303",
+      "z1": [
+        11.267329545454542,
+        3.062646637706588
+      ],
+      "z0": [
+        12.320070492616718,
+        11.868679711986992
+      ],
+      "note": "IEEE 34 configuration 303 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L854-852",
+      "kind": "line",
+      "from": "854",
+      "to": "852",
+      "len_km": 11.225784,
+      "cfg": "301",
+      "z1": [
+        11.788390151515152,
+        4.890017619918309
+      ],
+      "z0": [
+        13.450303957086639,
+        18.791697779616008
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L832-858",
+      "kind": "line",
+      "from": "832",
+      "to": "858",
+      "len_km": 1.49352,
+      "cfg": "301",
+      "z1": [
+        1.5683712121212117,
+        0.65058610745587064
+      ],
+      "z0": [
+        1.7894783977660746,
+        2.5001172717925177
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L858-864",
+      "kind": "line",
+      "from": "858",
+      "to": "864",
+      "len_km": 0.493776,
+      "cfg": "302",
+      "z1": [
+        0.7823863636363636,
+        0.2126655616410062
+      ],
+      "z0": [
+        0.85548710664548167,
+        0.82414321189108153
+      ],
+      "note": "IEEE 34 configuration 302 (single phase) rebuilt as three-phase three-wire on spacing 500 with #4 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L858-834",
+      "kind": "line",
+      "from": "858",
+      "to": "834",
+      "len_km": 1.7769840000000001,
+      "cfg": "301",
+      "z1": [
+        1.8660416666666664,
+        0.774064695197495
+      ],
+      "z0": [
+        2.1291140936686159,
+        2.9746293254184457
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L834-842",
+      "kind": "line",
+      "from": "834",
+      "to": "842",
+      "len_km": 0.085344,
+      "cfg": "301",
+      "z1": [
+        0.089621212121212115,
+        0.03717634899747832
+      ],
+      "z0": [
+        0.10225590844377572,
+        0.14286384410242958
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L842-844",
+      "kind": "line",
+      "from": "842",
+      "to": "844",
+      "len_km": 0.41148,
+      "cfg": "301",
+      "z1": [
+        0.43210227272727264,
+        0.17924311123784187
+      ],
+      "z0": [
+        0.49301955856820434,
+        0.68880781977957128
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L844-846",
+      "kind": "line",
+      "from": "844",
+      "to": "846",
+      "len_km": 1.109472,
+      "cfg": "301",
+      "z1": [
+        1.1650757575757573,
+        0.48329253696721824
+      ],
+      "z0": [
+        1.3293268097690842,
+        1.8572299733315851
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L846-848",
+      "kind": "line",
+      "from": "846",
+      "to": "848",
+      "len_km": 0.16154400000000002,
+      "cfg": "301",
+      "z1": [
+        0.16964015151515149,
+        0.070369517745226817
+      ],
+      "z0": [
+        0.19355582669714685,
+        0.27042084776531317
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L834-860",
+      "kind": "line",
+      "from": "834",
+      "to": "860",
+      "len_km": 0.615696,
+      "cfg": "301",
+      "z1": [
+        0.64655303030303013,
+        0.268200803481808
+      ],
+      "z0": [
+        0.7377033394872391,
+        1.0306605895960994
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L860-836",
+      "kind": "line",
+      "from": "860",
+      "to": "836",
+      "len_km": 0.816864,
+      "cfg": "301",
+      "z1": [
+        0.85780303030303007,
+        0.35583076897586396
+      ],
+      "z0": [
+        0.978735123676139,
+        1.3674110792661118
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L836-840",
+      "kind": "line",
+      "from": "836",
+      "to": "840",
+      "len_km": 0.26212799999999997,
+      "cfg": "301",
+      "z1": [
+        0.27526515151515146,
+        0.11418450049225484
+      ],
+      "z0": [
+        0.31407171879159684,
+        0.43879609260031949
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L836-862",
+      "kind": "line",
+      "from": "836",
+      "to": "862",
+      "len_km": 0.085344,
+      "cfg": "301",
+      "z1": [
+        0.089621212121212115,
+        0.03717634899747832
+      ],
+      "z0": [
+        0.10225590844377572,
+        0.14286384410242958
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L862-838",
+      "kind": "line",
+      "from": "862",
+      "to": "838",
+      "len_km": 1.481328,
+      "cfg": "304",
+      "z1": [
+        1.5555681818181815,
+        0.6452752004562311
+      ],
+      "z0": [
+        1.7748704108455355,
+        2.4797081512064567
+      ],
+      "note": "IEEE 34 configuration 304 (single phase) rebuilt as three-phase three-wire on spacing 500 with #2 6/1 ACSR",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L888-890",
+      "kind": "line",
+      "from": "888",
+      "to": "890",
+      "len_km": 3.218688,
+      "cfg": "300",
+      "z1": [
+        2.24,
+        1.3889669343429436
+      ],
+      "z0": [
+        2.7165085470223986,
+        5.3748953211582489
+      ],
+      "note": "IEEE 34 configuration 300, 1/0 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "L800-B01",
+      "kind": "line",
+      "from": "800",
+      "to": "B01",
+      "len_km": 1.609344,
+      "cfg": "301",
+      "z1": [
+        1.69,
+        0.70103972395244862
+      ],
+      "z0": [
+        1.9282542735111994,
+        2.6940039173601011
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "LB01-B02",
+      "kind": "line",
+      "from": "B01",
+      "to": "B02",
+      "len_km": 3.218688,
+      "cfg": "301",
+      "z1": [
+        3.38,
+        1.4020794479048972
+      ],
+      "z0": [
+        3.8565085470223988,
+        5.3880078347202023
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "LB02-B03",
+      "kind": "line",
+      "from": "B02",
+      "to": "B03",
+      "len_km": 3.218688,
+      "cfg": "301",
+      "z1": [
+        3.38,
+        1.4020794479048972
+      ],
+      "z0": [
+        3.8565085470223988,
+        5.3880078347202023
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "LB03-B04",
+      "kind": "line",
+      "from": "B03",
+      "to": "B04",
+      "len_km": 2.414016,
+      "cfg": "301",
+      "z1": [
+        2.5349999999999997,
+        1.0515595859286728
+      ],
+      "z0": [
+        2.8923814102667986,
+        4.0410058760401526
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "LB03-B05",
+      "kind": "line",
+      "from": "B03",
+      "to": "B05",
+      "len_km": 1.609344,
+      "cfg": "301",
+      "z1": [
+        1.69,
+        0.70103972395244862
+      ],
+      "z0": [
+        1.9282542735111994,
+        2.6940039173601011
+      ],
+      "note": "IEEE 34 configuration 301, #2 6/1 ACSR, recomputed at 50 Hz without neutral",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "REG1",
+      "kind": "reg",
+      "from": "814",
+      "to": "850",
+      "len_km": 0,
+      "cfg": "",
+      "z1": [
+        0,
+        0
+      ],
+      "z0": [
+        0,
+        0
+      ],
+      "note": "Three single-phase step regulators, ratio 1 + 0.00625 x tap, series impedance 0.01 + j0.05 ohm",
+      "taps": [
+        16,
+        10,
+        14
+      ]
+    },
+    {
+      "id": "REG2",
+      "kind": "reg",
+      "from": "852",
+      "to": "832",
+      "len_km": 0,
+      "cfg": "",
+      "z1": [
+        0,
+        0
+      ],
+      "z0": [
+        0,
+        0
+      ],
+      "note": "Three single-phase step regulators, ratio 1 + 0.00625 x tap, series impedance 0.01 + j0.05 ohm",
+      "taps": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "XFM1",
+      "kind": "xfmr",
+      "from": "832",
+      "to": "888",
+      "len_km": 0,
+      "cfg": "",
+      "z1": [
+        0,
+        0
+      ],
+      "z0": [
+        0,
+        0
+      ],
+      "note": "500 kVA, 20 / 4.16 kV, Dyn1, R = 1.90 %, X = 4.08 %",
+      "taps": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "bus": "860",
+      "p_kw": 174,
+      "q_kvar": 106,
+      "conn": "D",
+      "source": "spot (IEEE 34: Y, PQ); distributed 834-860 (IEEE 34: D, Z); distributed 860-836 (IEEE 34: D, PQ)"
+    },
+    {
+      "bus": "840",
+      "p_kw": 47,
+      "q_kvar": 31,
+      "conn": "D",
+      "source": "spot (IEEE 34: Y, I); distributed 836-840 (IEEE 34: D, I)"
+    },
+    {
+      "bus": "844",
+      "p_kw": 432,
+      "q_kvar": 329,
+      "conn": "D",
+      "source": "spot (IEEE 34: Y, Z); distributed 842-844 (IEEE 34: Y, PQ); distributed 844-846 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "848",
+      "p_kw": 71.5,
+      "q_kvar": 53.5,
+      "conn": "D",
+      "source": "spot (IEEE 34: D, PQ); distributed 846-848 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "890",
+      "p_kw": 450,
+      "q_kvar": 225,
+      "conn": "D",
+      "source": "spot (IEEE 34: D, I)"
+    },
+    {
+      "bus": "830",
+      "p_kw": 48.5,
+      "q_kvar": 21.5,
+      "conn": "D",
+      "source": "spot (IEEE 34: D, Z); distributed 828-830 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "802",
+      "p_kw": 27.5,
+      "q_kvar": 14.5,
+      "conn": "D",
+      "source": "distributed 802-806 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "806",
+      "p_kw": 27.5,
+      "q_kvar": 14.5,
+      "conn": "D",
+      "source": "distributed 802-806 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "808",
+      "p_kw": 8,
+      "q_kvar": 4,
+      "conn": "D",
+      "source": "distributed 808-810 (IEEE 34: Y, I)"
+    },
+    {
+      "bus": "810",
+      "p_kw": 8,
+      "q_kvar": 4,
+      "conn": "D",
+      "source": "distributed 808-810 (IEEE 34: Y, I)"
+    },
+    {
+      "bus": "818",
+      "p_kw": 17,
+      "q_kvar": 8.5,
+      "conn": "D",
+      "source": "distributed 818-820 (IEEE 34: Y, Z)"
+    },
+    {
+      "bus": "820",
+      "p_kw": 84.5,
+      "q_kvar": 43.5,
+      "conn": "D",
+      "source": "distributed 818-820 (IEEE 34: Y, Z); distributed 820-822 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "822",
+      "p_kw": 67.5,
+      "q_kvar": 35,
+      "conn": "D",
+      "source": "distributed 820-822 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "816",
+      "p_kw": 2.5,
+      "q_kvar": 1,
+      "conn": "D",
+      "source": "distributed 816-824 (IEEE 34: D, I)"
+    },
+    {
+      "bus": "824",
+      "p_kw": 24.5,
+      "q_kvar": 12,
+      "conn": "D",
+      "source": "distributed 816-824 (IEEE 34: D, I); distributed 824-826 (IEEE 34: Y, I); distributed 824-828 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "826",
+      "p_kw": 20,
+      "q_kvar": 10,
+      "conn": "D",
+      "source": "distributed 824-826 (IEEE 34: Y, I)"
+    },
+    {
+      "bus": "828",
+      "p_kw": 5.5,
+      "q_kvar": 2.5,
+      "conn": "D",
+      "source": "distributed 824-828 (IEEE 34: Y, PQ); distributed 828-830 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "854",
+      "p_kw": 2,
+      "q_kvar": 1,
+      "conn": "D",
+      "source": "distributed 854-856 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "856",
+      "p_kw": 2,
+      "q_kvar": 1,
+      "conn": "D",
+      "source": "distributed 854-856 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "832",
+      "p_kw": 7.5,
+      "q_kvar": 3.5,
+      "conn": "D",
+      "source": "distributed 832-858 (IEEE 34: D, Z)"
+    },
+    {
+      "bus": "858",
+      "p_kw": 24.5,
+      "q_kvar": 12.5,
+      "conn": "D",
+      "source": "distributed 832-858 (IEEE 34: D, Z); distributed 858-864 (IEEE 34: Y, PQ); distributed 858-834 (IEEE 34: D, PQ)"
+    },
+    {
+      "bus": "864",
+      "p_kw": 1,
+      "q_kvar": 0.5,
+      "conn": "D",
+      "source": "distributed 858-864 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "834",
+      "p_kw": 89,
+      "q_kvar": 45,
+      "conn": "D",
+      "source": "distributed 858-834 (IEEE 34: D, PQ); distributed 834-860 (IEEE 34: D, Z)"
+    },
+    {
+      "bus": "836",
+      "p_kw": 61,
+      "q_kvar": 31.5,
+      "conn": "D",
+      "source": "distributed 860-836 (IEEE 34: D, PQ); distributed 836-840 (IEEE 34: D, I)"
+    },
+    {
+      "bus": "862",
+      "p_kw": 14,
+      "q_kvar": 7,
+      "conn": "D",
+      "source": "distributed 862-838 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "838",
+      "p_kw": 14,
+      "q_kvar": 7,
+      "conn": "D",
+      "source": "distributed 862-838 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "842",
+      "p_kw": 4.5,
+      "q_kvar": 2.5,
+      "conn": "D",
+      "source": "distributed 842-844 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "846",
+      "p_kw": 34,
+      "q_kvar": 17,
+      "conn": "D",
+      "source": "distributed 844-846 (IEEE 34: Y, PQ); distributed 846-848 (IEEE 34: Y, PQ)"
+    },
+    {
+      "bus": "B02",
+      "p_kw": 150,
+      "q_kvar": 66,
+      "conn": "D",
+      "source": "Feeder B (IEEE 34: Y, Z)"
+    },
+    {
+      "bus": "B03",
+      "p_kw": 120,
+      "q_kvar": 54,
+      "conn": "D",
+      "source": "Feeder B (IEEE 34: Y, Z)"
+    },
+    {
+      "bus": "B04",
+      "p_kw": 105,
+      "q_kvar": 45,
+      "conn": "D",
+      "source": "Feeder B (IEEE 34: Y, Z)"
+    },
+    {
+      "bus": "B05",
+      "p_kw": 90,
+      "q_kvar": 39,
+      "conn": "D",
+      "source": "Feeder B (IEEE 34: Y, Z)"
+    }
+  ],
+  "caps": [
+    {
+      "id": "C844",
+      "bus": "844",
+      "kvar": 300,
+      "conn": "D"
+    },
+    {
+      "id": "C848",
+      "bus": "848",
+      "kvar": 450,
+      "conn": "D"
+    }
+  ],
+  "substation": {
+    "mva": 30,
+    "kv_hv": 150,
+    "kv_lv": 20,
+    "uk_pct": 12.5,
+    "conn": "YNyn0(d)",
+    "ngr_ohm": 40,
+    "v_pu": 1.05,
+    "isc3_ka": 6.6818306826639766,
+    "isc1_a": 287.98436757797288,
+    "isc_hv_ka": 25
+  },
+  "ieds": [
+    {
+      "id": "A1",
+      "name": "CB-A (Feeder A Head)",
+      "kind": "CB",
+      "from": "800",
+      "to": "802",
+      "feeder": "A",
+      "partner": "A2",
+      "mu": "MU-A1"
+    },
+    {
+      "id": "A2",
+      "name": "REC-A2 (Midline Recloser)",
+      "kind": "REC",
+      "from": "828",
+      "to": "830",
+      "feeder": "A",
+      "partner": "A3",
+      "mu": "MU-A2"
+    },
+    {
+      "id": "A3",
+      "name": "REC-A3 (Downstream Recloser)",
+      "kind": "REC",
+      "from": "858",
+      "to": "834",
+      "feeder": "A",
+      "partner": "",
+      "mu": "MU-A3"
+    },
+    {
+      "id": "L1",
+      "name": "REC-L1 (Lateral 818)",
+      "kind": "REC",
+      "from": "816",
+      "to": "818",
+      "feeder": "A",
+      "partner": "",
+      "mu": "MU-L1"
+    },
+    {
+      "id": "B1",
+      "name": "CB-B (Feeder B Head)",
+      "kind": "CB",
+      "from": "800",
+      "to": "B01",
+      "feeder": "B",
+      "partner": "",
+      "mu": "MU-B1"
+    }
+  ],
+  "links": [
+    {
+      "id": "PB-A1",
+      "kind": "process",
+      "from": "MU-A1",
+      "to": "IED-A1",
+      "protocol": "IEC 61850-9-2 LE Sampled Values",
+      "latency_ms": 0.25,
+      "jitter_ms": 0.05
+    },
+    {
+      "id": "GO-A1",
+      "kind": "goose",
+      "from": "IED-A1",
+      "to": "CB-A1",
+      "protocol": "IEC 61850-8-1 GOOSE",
+      "latency_ms": 1,
+      "jitter_ms": 0.2
+    },
+    {
+      "id": "WAN-A1",
+      "kind": "wan",
+      "from": "IED-A1",
+      "to": "CU-GI",
+      "protocol": "IEC 61850-8-1 GOOSE and MMS (wide area)",
+      "latency_ms": 5,
+      "jitter_ms": 1
+    },
+    {
+      "id": "PB-A2",
+      "kind": "process",
+      "from": "MU-A2",
+      "to": "IED-A2",
+      "protocol": "IEC 61850-9-2 LE Sampled Values",
+      "latency_ms": 0.25,
+      "jitter_ms": 0.05
+    },
+    {
+      "id": "GO-A2",
+      "kind": "goose",
+      "from": "IED-A2",
+      "to": "CB-A2",
+      "protocol": "IEC 61850-8-1 GOOSE",
+      "latency_ms": 1,
+      "jitter_ms": 0.2
+    },
+    {
+      "id": "WAN-A2",
+      "kind": "wan",
+      "from": "IED-A2",
+      "to": "CU-GI",
+      "protocol": "IEC 61850-8-1 GOOSE and MMS (wide area)",
+      "latency_ms": 5,
+      "jitter_ms": 1
+    },
+    {
+      "id": "PB-A3",
+      "kind": "process",
+      "from": "MU-A3",
+      "to": "IED-A3",
+      "protocol": "IEC 61850-9-2 LE Sampled Values",
+      "latency_ms": 0.25,
+      "jitter_ms": 0.05
+    },
+    {
+      "id": "GO-A3",
+      "kind": "goose",
+      "from": "IED-A3",
+      "to": "CB-A3",
+      "protocol": "IEC 61850-8-1 GOOSE",
+      "latency_ms": 1,
+      "jitter_ms": 0.2
+    },
+    {
+      "id": "WAN-A3",
+      "kind": "wan",
+      "from": "IED-A3",
+      "to": "CU-GI",
+      "protocol": "IEC 61850-8-1 GOOSE and MMS (wide area)",
+      "latency_ms": 5,
+      "jitter_ms": 1
+    },
+    {
+      "id": "PB-L1",
+      "kind": "process",
+      "from": "MU-L1",
+      "to": "IED-L1",
+      "protocol": "IEC 61850-9-2 LE Sampled Values",
+      "latency_ms": 0.25,
+      "jitter_ms": 0.05
+    },
+    {
+      "id": "GO-L1",
+      "kind": "goose",
+      "from": "IED-L1",
+      "to": "CB-L1",
+      "protocol": "IEC 61850-8-1 GOOSE",
+      "latency_ms": 1,
+      "jitter_ms": 0.2
+    },
+    {
+      "id": "WAN-L1",
+      "kind": "wan",
+      "from": "IED-L1",
+      "to": "CU-GI",
+      "protocol": "IEC 61850-8-1 GOOSE and MMS (wide area)",
+      "latency_ms": 5,
+      "jitter_ms": 1
+    },
+    {
+      "id": "PB-B1",
+      "kind": "process",
+      "from": "MU-B1",
+      "to": "IED-B1",
+      "protocol": "IEC 61850-9-2 LE Sampled Values",
+      "latency_ms": 0.25,
+      "jitter_ms": 0.05
+    },
+    {
+      "id": "GO-B1",
+      "kind": "goose",
+      "from": "IED-B1",
+      "to": "CB-B1",
+      "protocol": "IEC 61850-8-1 GOOSE",
+      "latency_ms": 1,
+      "jitter_ms": 0.2
+    },
+    {
+      "id": "WAN-B1",
+      "kind": "wan",
+      "from": "IED-B1",
+      "to": "CU-GI",
+      "protocol": "IEC 61850-8-1 GOOSE and MMS (wide area)",
+      "latency_ms": 5,
+      "jitter_ms": 1
+    }
+  ],
+  "central_unit": {
+    "id": "CU-GI",
+    "bus": "800",
+    "role": "Central unit at the substation for the global schemes (DS-1, AI-1, AI-3, AI-4)"
+  },
+  "der_sites": [
+    "806",
+    "828",
+    "840",
+    "848",
+    "B03"
+  ],
+  "model_card": [
+    {
+      "topic": "Voltage",
+      "text": "Medium voltage buses at 20 kV line to line (IEEE 34: 24.9 kV); 888 and 890 stay at 4.16 kV",
+      "basis": "DP-2"
+    },
+    {
+      "topic": "Frequency",
+      "text": "50 Hz (IEEE 34: 60 Hz)",
+      "basis": "DP-2"
+    },
+    {
+      "topic": "Lines",
+      "text": "Series impedance from conductor GMR, resistance and pole spacing with the modified Carson equations at 50 Hz, earth resistivity 100 ohm m, three wires, no neutral; shunt capacitance neglected",
+      "basis": "Kersting, IEEE 34 conductor data"
+    },
+    {
+      "topic": "Laterals",
+      "text": "Single-phase laterals (configurations 302, 303, 304) rebuilt as three-phase three-wire laterals with the same phase conductor on spacing 500",
+      "basis": "PLN 20 kV three-wire practice"
+    },
+    {
+      "topic": "XFM-1",
+      "text": "Dyn1 instead of Yg-Yg, so the 4.16 kV section adds no zero-sequence path to the 20 kV network",
+      "basis": "PLN distribution transformer practice"
+    },
+    {
+      "topic": "Loads",
+      "text": "Every load keeps its kW and kvar (1,769 kW at peak on Feeder A) and is modelled as a delta-connected constant impedance at the nominal voltage; the share of phase k (wye in IEEE 34) is connected between phases k and k+1; distributed loads are split half and half to the segment ends",
+      "basis": "Three-wire network, no phase-to-neutral load"
+    },
+    {
+      "topic": "Capacitors",
+      "text": "C844 and C848 keep their kvar at nominal voltage, connected in delta (ungrounded)",
+      "basis": "Three-wire network"
+    },
+    {
+      "topic": "Substation",
+      "text": "30 MVA, 150/20 kV, YNyn0(d), uk 12.5 %, 25 kA at the 150 kV busbar (X/R 10 grid, 30 transformer); positive-sequence source impedance 0.062 + j1.727 ohm, three-phase fault at bus 800 about 6.68 kA",
+      "basis": "User design GI 150/20 kV 30 MVA (EP4081)"
+    },
+    {
+      "topic": "Neutral grounding",
+      "text": "Transformer neutral grounded through 40 ohm; single line to ground fault at bus 800 about 288 A. Zero-sequence impedance of the transformer taken equal to its positive-sequence impedance (delta tertiary); the 150 kV grid adds no zero-sequence path",
+      "basis": "PLN pattern, SPLN 52-3, user design NGR 40 ohm"
+    },
+    {
+      "topic": "Busbar voltage",
+      "text": "On-load tap changer holds the 20 kV busbar at 1.050 pu",
+      "basis": "Assumption"
+    },
+    {
+      "topic": "Regulators",
+      "text": "Taps retuned at the puncak_malam load to keep the regulated bus in 1.00 to 1.03 pu: REG1 taps [16 10 14] (bus 850 at [1.006 1.002 1.006] pu); REG2 taps [16 16 16] (bus 832 at [1.008 1.015 1] pu)",
+      "basis": "sr2_tune_taps (independent nodal solution)"
+    }
+  ]
+}
