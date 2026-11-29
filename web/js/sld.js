@@ -1,8 +1,10 @@
 // SCADA single-line diagram (SVG): IEEE 34 with equivalent Feeder B.
 // Symbols follow IEC 60617 (breakers are kept as SCADA squares). Equipment is drawn in a neutral
 // ink by default; colour is used only to report a state change during the simulation.
+import { commModel, PROTO } from "./comm.js";
+import { Grid, hopPath, segments } from "./route.js";
 const NS = "http://www.w3.org/2000/svg";
-const VB = { x: 0, y: 4, w: 1817, h: 568 };
+const VB ={ x: 0, y: 4, w: 1817, h: 568 };
 const BUSBAR = { x: 130, y1: 268, y2: 538 };
 const SRC_Y = 410;
 const LH = 15;                       // text line height
@@ -18,43 +20,42 @@ export const C = {
 export const VCOL = { good: C.ink, warn: C.warn, crit: C.crit, dead: C.dead, nodata: C.dead };
 
 // Relay function: IEC 60617 qualifying symbol and ANSI/IEEE C37.2 device number.
-export const FUNC = { OCR: ["I>", "50/51"], DOCR: ["I>→", "67"], DIST: ["Z<", "21"], DIFF: ["ΔI", "87L"] };
+export const FUNC = { OCR: ["I>", "50/51"], DOCR: ["I>→", "67"], DIST: ["Z<", "21"], DIFF: ["ΔI", "87L"], PROBE: ["DUT", "Probe"], NONE: ["SV", "No DUT"] };
 
 export const LAYERS = {
   comp: [
-    { id: "net", label: "Power system: lines, buses, transformers and breakers", locked: true },
-    { id: "shunt", label: "Loads and shunt capacitors" },
-    { id: "der", label: "Distributed energy resources" },
-    { id: "inst", label: "Instrument transformers (CT and VT)" },
-    { id: "prot", label: "Protection relays and trip circuits" },
-    { id: "flow", label: "Power flow direction" },
-    { id: "god", label: "Ground truth: fault location, fault current and its path" },
+    { id: "net", label: "Network", locked: true },
+    { id: "shunt", label: "Loads, capacitors" },
+    { id: "der", label: "DER" },
+    { id: "inst", label: "CT, VT" },
+    { id: "prot", label: "Relays" },
+    { id: "flow", label: "Power flow" },
+    { id: "god", label: "Ground truth" },
+    { id: "comm", label: "Communication" },
   ],
   text: [
-    { id: "id", label: "Equipment identifiers" },
-    { id: "rate", label: "Nameplate ratings" },
-    { id: "in", label: "Inputs: measured quantities" },
-    { id: "out", label: "Outputs: device status" },
+    { id: "id", label: "ID" },
+    { id: "rate", label: "Rating" },
+    { id: "in", label: "Input" },
+    { id: "out", label: "Output" },
   ],
 };
 
 // Quantities that each kind of element can display on the diagram: [id, label, text layer, default].
 export const QTY = {
-  bus: [["id", "Bus identifier", "id", 1], ["vmin", "Lowest phase voltage (pu)", "in", 1], ["vabc", "Phase voltages A, B, C (pu)", "in", 0],
-    ["vkv", "Lowest phase voltage (kV, line to neutral)", "in", 0], ["st", "Supply status", "out", 0]],
-  line: [["id", "Line identifier", "id", 0], ["iabc", "Phase currents A, B, C (A)", "in", 0], ["pq", "Active and reactive power", "in", 0]],
-  xfmr: [["id", "Transformer identifier", "id", 1], ["rate", "Rating (kVA)", "rate", 1], ["iabc", "Primary phase currents (A)", "in", 0], ["pq", "Active and reactive power", "in", 0]],
-  reg: [["id", "Regulator identifier", "id", 1], ["rate", "Tap positions A, B, C", "rate", 0], ["iabc", "Phase currents (A)", "in", 0], ["pq", "Active and reactive power", "in", 0]],
-  src: [["rate", "Source and transformer ratings", "rate", 1], ["pq", "Power supplied by the grid", "in", 0], ["f", "Frequency (Hz)", "in", 0]],
-  load: [["rate", "Nominal demand (kW)", "rate", 1], ["st", "Supply status", "out", 0]],
-  cap: [["id", "Capacitor identifier", "id", 1], ["rate", "Rating (kvar per phase)", "rate", 0], ["st", "Supply status", "out", 0]],
-  der: [["id", "DER identifier", "id", 1], ["rate", "Technology and rating", "rate", 1], ["pq", "Active and reactive power", "in", 1],
-    ["iabc", "Output currents A, B, C (A)", "in", 0], ["irr", "Irradiance (W/m²)", "in", 0], ["st", "Operating status", "out", 1]],
-  ct: [["id", "CT identifier", "id", 0], ["iabc", "Phase currents A, B, C (A)", "in", 1], ["i0", "Residual current 3I0 (A)", "in", 0]],
-  vt: [["id", "VT identifier", "id", 0], ["vabc", "Phase voltages A, B, C (pu)", "in", 0]],
-  relay: [["id", "Relay identifier and function", "id", 1], ["st", "Relay status (normal, pickup, trip)", "out", 1], ["prog", "51P and 51N timer progress", "out", 0]],
-  cb: [["id", "Breaker identifier", "id", 1], ["st", "Breaker position", "out", 0]],
-  fault: [["id", "Fault identifier and type", "id", 1], ["if", "Fault current (A)", "in", 1], ["st", "Fault status", "out", 1]],
+  bus: [["id", "ID", "id", 1], ["vmin", "Vmin", "in", 1], ["vabc", "Vabc", "in", 0], ["vkv", "Vmin kV", "in", 0], ["st", "Status", "out", 0]],
+  line: [["id", "ID", "id", 0], ["iabc", "Iabc", "in", 0], ["pq", "P, Q", "in", 0]],
+  xfmr: [["id", "ID", "id", 1], ["rate", "S", "rate", 1], ["iabc", "Iabc", "in", 0], ["pq", "P, Q", "in", 0]],
+  reg: [["id", "ID", "id", 1], ["rate", "Tap", "rate", 0], ["iabc", "Iabc", "in", 0], ["pq", "P, Q", "in", 0]],
+  src: [["rate", "Rating", "rate", 1], ["pq", "P", "in", 0], ["f", "f", "in", 0]],
+  load: [["rate", "P", "rate", 1], ["st", "Status", "out", 0]],
+  cap: [["id", "ID", "id", 1], ["rate", "Q", "rate", 0], ["st", "Status", "out", 0]],
+  der: [["id", "ID", "id", 1], ["rate", "Type, S", "rate", 1], ["pq", "P, Q", "in", 1], ["iabc", "Iabc", "in", 0], ["irr", "G", "in", 0], ["st", "Status", "out", 1]],
+  ct: [["id", "ID", "id", 0], ["iabc", "Iabc", "in", 1], ["i0", "3I0", "in", 0]],
+  vt: [["id", "ID", "id", 0], ["vabc", "Vabc", "in", 0]],
+  relay: [["id", "ID", "id", 1], ["st", "Status", "out", 1], ["prog", "Timer", "out", 0]],
+  cb: [["id", "ID", "id", 1], ["st", "Position", "out", 0]],
+  fault: [["id", "ID", "id", 1], ["if", "If", "in", 1], ["st", "Status", "out", 1]],
 };
 
 const STORE = "sr34-sld-view";
@@ -104,7 +105,7 @@ export class SLD {
 
   // view settings
   _save() { try { localStorage.setItem(STORE, JSON.stringify({ layers: this.layers, disp: this.disp })); } catch (e) { /* storage unavailable */ } }
-  setLayer(id, on) { if (id === "net") return; this.layers[id] = on; this._save(); this._applyLayers(); this._dirty(); this._needPlace = true; }
+  setLayer(id, on) { if (id === "net") return; this.layers[id] = on; this._save(); this._applyLayers(); this._dirty(); this._needPlace = true; this._commDirty = true; }
   isOn(key, q) {
     const o = this.disp[key];
     if (o && q in o) return o[q];
@@ -112,7 +113,7 @@ export class SLD {
     const d = (QTY[kind] || []).find(x => x[0] === q);
     return d ? !!d[3] : true;
   }
-  setOn(key, q, on) { (this.disp[key] = this.disp[key] || {})[q] = on; this._save(); this._dirty(); }
+  setOn(key, q, on) { (this.disp[key] = this.disp[key] || {})[q] = on; this._save(); this._dirty(); this._commDirty = true; }
   _dirty() { for (const b of this.blocks || []) b.sig = null; }
   _applyLayers() {
     if (!this.root) return;
@@ -143,7 +144,8 @@ export class SLD {
     this.root = el("g", {}, s);
     this.blocks = [];
     const mk = n => el("g", { "data-layer": n }, this.root);
-    this.G = { net: mk("net"), flow: mk("flow"), shunt: mk("shunt"), der: mk("der"), prot: mk("prot"), inst: mk("inst"), top: mk("net"), god: mk("god") };
+    this.G = { net: mk("net"), flow: mk("flow"), shunt: mk("shunt"), der: mk("der"), prot: mk("prot"), inst: mk("inst"), top: mk("net"), god: mk("god"), comm: mk("comm") };
+    this.regPos = {};
     this.T = {};
     for (const n of ["net", "shunt", "der", "inst", "prot", "god"]) this.T[n] = el("g", { "data-layer": n, class: "lbl-layer" }, this.root);
     this._dirs();
@@ -161,6 +163,7 @@ export class SLD {
     this._caps();
     for (const id of Object.keys(this.barSlots)) this._drawBar(id);   // every busbar is drawn once
     this._god(run);
+    this._commDirty = true;
     this._applyLayers();
     this._needPlace = true;
     const atFull = !this.full || (this.vb.x === this.full.x && this.vb.y === this.full.y && this.vb.w === this.full.w && this.vb.h === this.full.h);
@@ -377,11 +380,10 @@ export class SLD {
 
   _captions() {
     const cap = (x, y, t) => this._block("net", x, y, "start", "down", [{ cat: "id", cls: "cap", fn: () => t }]);
-    cap(186, 92, "Feeder A: IEEE 34-node test feeder, 24.9 kV");
+    cap(186, 92, "Feeder A");
     const bx = Math.max(...Object.values(this.bus).filter(b => b.feeder === "B").map(b => b.x));
-    cap(bx + 60, 520, "Feeder B: equivalent feeder for F-2 testing, 24.9 kV");
-    cap(10, 478, "Substation");
-    cap(10, 495, "69/24.9 kV");
+    cap(bx + 60, 520, "Feeder B");
+    cap(10, 478, "GI");
   }
 
   _lines() {
@@ -446,6 +448,7 @@ export class SLD {
   // IEC 60617: transformer with variable ratio (oblique arrow) for the step-voltage regulator.
   _regSym(m, br, a, c, e) {
     const vert = a.x === c.x;
+    this.regPos[br.id] = { x: m.x, y: m.y, r: 16 };
     const g = el("g", { class: "clickable sym", transform: `translate(${m.x},${m.y})` }, this.G.top);
     const dx = vert ? 0 : 7, dy = vert ? 7 : 0;
     e.syms.push(el("circle", { cx: -dx, cy: -dy, r: 10.5, fill: "#fff", "stroke-width": 1.6 }, g), el("circle", { cx: dx, cy: dy, r: 10.5, fill: "none", "stroke-width": 1.6 }, g));
@@ -491,7 +494,7 @@ export class SLD {
     tx.addEventListener("click", ev => this.app.inspect("sub", "SUB", ev));
     const S = () => this.S;
     this._block("net", 30, y + 34, "middle", "down", [
-      { key: "src:SUB", q: "rate", cat: "rate", cls: "r", fn: () => "69 kV" },
+      { key: "src:SUB", q: "rate", cat: "rate", cls: "r", fn: () => "150 kV" },
       { key: "src:SUB", q: "pq", cat: "in", fn: () => { if (!S()) return null; const a = this.app.brIdx[this.app.brForIED("A1")], b = this.app.brIdx[this.app.brForIED("B1")]; const P = (S().run.Pbr[S().k][a]?.[0] || 0) + (S().run.Pbr[S().k][b]?.[0] || 0); return `P ${fmt(P, 0)} kW`; } },
       { key: "src:SUB", q: "f", cat: "in", fn: () => S() ? `${fmt(S().run.freq[S().k], 2)} Hz` : null },
     ]);
@@ -499,7 +502,7 @@ export class SLD {
       { key: "cb:SUB", q: "id", cat: "id", cls: "id", fn: () => "CB-GI" },
       { key: "cb:SUB", q: "st", cat: "out", fn: () => S() ? (S().run.sub[S().k] ? "Closed" : { t: "Open", c: C.warn }) : null },
     ]);
-    this._block("net", 92, y + 34, "middle", "down", [{ key: "src:SUB", q: "rate", cat: "rate", cls: "r", fn: () => `${this.topo.substation?.kva ?? 2500} kVA` }]);
+    this._block("net", 92, y + 34, "middle", "down", [{ key: "src:SUB", q: "rate", cat: "rate", cls: "r", fn: () => `${(this.topo.substation?.kva ?? 30000) / 1000} MVA, NGR ${this.topo.substation?.ngr_ohm ?? 40} ohm` }]);
   }
 
   _buses() {
@@ -593,7 +596,7 @@ export class SLD {
         { key, q: "st", cat: "out", fn: () => !c.on ? { t: "Out of service", c: C.mute } : this.S ? (this.S.run.energized[this.S.k][this.app.busIdx[c.bus]] ? "In service" : { t: "De-energized", c: C.mute }) : null },
       ]);
       if (T.conn) parts.push(T.conn);
-      this.capEls[c.id] = { parts, c };
+      this.capEls[c.id] = { parts, c, pos: { x: X + ox, y: Y + oy, r: 11 } };
     }
   }
 
@@ -634,7 +637,7 @@ export class SLD {
       const key = "der:" + d.id;
       const j = () => this.app.derIdx[d.id];
       const R = () => this.S ? this.S.run.der[j()] : null;
-      const tech = d.type === "SG" ? "SG" : d.type === "IBR-GFM" ? "GFM" : "PV, GFL";
+      const tech = d.type;
       this._block("der", lx, ly, left ? "end" : "start", "mid", [
         { key, q: "id", cat: "id", cls: "id", fn: () => d.id },
         { key, q: "rate", cat: "rate", cls: "r", fn: () => `${tech}, ${Math.round(d.kva)} kVA` },
@@ -650,7 +653,7 @@ export class SLD {
       const along = dir === "U" ? [[0, -26, "middle", "up"]] : dir === "D" ? [[0, 34, "middle", "down"]] : [];
       blk.cands = left ? [side[1], side[0], ...along, ...side.slice(2)] : [side[0], side[1], ...along, ...side.slice(2)];
       if (T.conn) parts.push(T.conn);
-      this.derEls[d.id] = { parts, d };
+      this.derEls[d.id] = { parts, d, pos: { x: X + bx, y: Y + by, r: 16 } };
     }
   }
 
@@ -712,7 +715,7 @@ export class SLD {
       const lp = P(RS, RN + hn + 8);
       const st = () => this.S ? (this.S.iedState[m.id] || {}) : null;
       this._block("prot", lp.x, lp.y, vert ? "end" : "middle", vert ? "mid" : "up", [
-        { key: "relay:" + m.id, q: "id", cat: "id", cls: "id", fn: () => `${m.id} (${fn[1]})` },
+        { key: "relay:" + m.id, q: "id", cat: "id", cls: "id", fn: () => `IED-${m.id}` },
         { key: "relay:" + m.id, q: "st", cat: "out", fn: () => { const s = st(); if (!s) return null; return s.trip ? { t: "Trip", c: C.crit } : s.pick ? { t: "Pickup " + compactPicks(s.picks), c: C.pick } : { t: "Normal", c: C.ink2 }; } },
         { key: "relay:" + m.id, q: "prog", cat: "out", fn: () => R() ? `51P ${fmt(R().prog[this.S.k][0] * 100, 0)}%, 51N ${fmt(R().prog[this.S.k][1] * 100, 0)}%` : null },
         { key: "ct:" + m.id, q: "id", cat: "id", layer: "inst", cls: "v", fn: () => `CT-${m.id}` },
@@ -721,7 +724,7 @@ export class SLD {
         { key: "vt:" + m.id, q: "id", cat: "id", layer: "inst", cls: "v", fn: () => `VT-${m.id}` },
         { key: "vt:" + m.id, q: "vabc", cat: "in", layer: "inst", fn: () => R() ? `V ${tri(R().Vpu[this.S.k], 3)} pu` : null },
       ]);
-      this.iedEls[m.id] = { box, ft, ctW, vtW, tripW, arrow, cb, ctc, vtg, rg, cls, stub };
+      this.iedEls[m.id] = { box, ft, ctW, vtW, tripW, arrow, cb, ctc, vtg, rg, cls, stub, rc: { x: rc.x, y: rc.y, r: RH }, ctp: { x: ctp.x, y: ctp.y, r: 8 }, vert };
     }
     // Line differential (87L): pilot channel between partner relays
     for (const m of this.topo.ieds) {
@@ -730,7 +733,7 @@ export class SLD {
       const p = this.iedGeo[m.id].P(RS + RH, RN), q = this.iedGeo[m.partner].P(RS - RH, RN);
       const pl = el("path", { d: `M${p.x},${p.y} L${q.x},${q.y}`, class: "pilot" });
       this.G.prot.insertBefore(pl, this.G.prot.firstChild);
-      this._block("prot", (p.x + q.x) / 2, p.y - 5, "middle", "up", [{ cat: "id", cls: "v", fn: () => "87L communication channel" }]);
+      this._block("prot", (p.x + q.x) / 2, p.y - 5, "middle", "up", [{ cat: "id", cls: "v", fn: () => "87L" }]);
     }
   }
 
@@ -752,7 +755,7 @@ export class SLD {
       const blk = this._block("god", b.x + 14, b.y - 30, "start", "down", [
         { key, q: "id", cat: "id", cls: "fid", fn: () => `${f.id} ${ty}, Rf ${f.rf} Ω` },
         { key, q: "if", cat: "in", fn: () => ge.on ? `If ${tri(f.I[this.S.kGod] || [], 0)} A` : null },
-        { key, q: "st", cat: "out", fn: () => ge.on ? { t: "Fault active", c: C.crit } : ge.past ? { t: "Cleared or isolated", c: C.ink2 } : null },
+        { key, q: "st", cat: "out", fn: () => ge.on ? { t: "Fault active", c: C.crit } : ge.past ? { t: "Cleared", c: C.ink2 } : null },
       ]);
       ge.blk = blk;
       blk.base = { x: b.x, y: b.y };
@@ -770,12 +773,173 @@ export class SLD {
     }
   }
 
+  // Communication network of the selected tier. Drawn after the labels are placed: every symbol,
+  // busbar and label is an obstacle, conductors are crossed at a right angle with a hop, and links
+  // of different protocols never share a track (see route.js). Nothing is written on the canvas;
+  // a click on a link opens its information box and the protocols are explained in the Key.
+  _routeComm() {
+    const g = this.G.comm, run = this.run;
+    g.innerHTML = "";
+    this.commLinks = [];
+    for (const e of Object.values(this.iedEls || {})) for (const w of [e.ctW, e.vtW]) { w.style.stroke = ""; w.style.strokeWidth = ""; w.style.strokeDasharray = ""; }
+    if (!run || !this.layers.comm) return;
+    const tier = this.app.tier || "ORACLE";
+    const M = commModel(tier, run), links = M.links;
+    if (!links.length) return;
+    const PIDX = Object.fromEntries(Object.keys(PROTO).map((p, i) => [p, i]));
+    const bb = this.root.getBBox();
+    const grid = new Grid(bb.x - 40, bb.y - 120, bb.x + bb.width + 40, bb.y + bb.height + 24, 6);
+    const inv = this.root.getScreenCTM().inverse();
+    const user = elm => {
+      const r = elm.getBoundingClientRect(); if (r.width + r.height === 0) return null;
+      const a = new DOMPoint(r.left, r.top).matrixTransform(inv), b = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
+      return { x0: Math.min(a.x, b.x), y0: Math.min(a.y, b.y), x1: Math.max(a.x, b.x), y1: Math.max(a.y, b.y) };
+    };
+    const skip = e => e.closest("[data-layer=comm], [data-layer=god], [data-layer=flow]");
+    const visible = e => { const r = e.getBoundingClientRect(); return r.width + r.height > 0; };
+    // obstacles: labels, symbols, breakers, busbars
+    // Labels with live values change width during playback: keep room for them to grow on the side
+    // they grow from their anchor.
+    const dyn = new Set(this.blocks.filter(b => b.items.some(it => it.cat === "in" || it.cat === "out")).map(b => b.t));
+    for (const e of this.root.querySelectorAll("text, g.sym, g.clickable, rect")) {
+      if (skip(e)) continue;
+      const r = user(e); if (!r || (e.tagName !== "text" && r.x1 - r.x0 > 400)) continue;
+      if (e.tagName === "text") {
+        if (dyn.has(e)) {
+          const w = Math.max(10, 0.35 * (r.x1 - r.x0)), a = e.getAttribute("text-anchor") || "start";
+          if (a === "start") r.x1 += w; else if (a === "end") r.x0 -= w; else { r.x0 -= w / 2; r.x1 += w / 2; }
+        }
+        grid.rect(r.x0, r.y0, r.x1, r.y1, 1, 2);
+      } else grid.rect(r.x0, r.y0, r.x1, r.y1, 3, 1);
+    }
+    const nums = s => (s.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+    for (const e of this.root.querySelectorAll("line")) {
+      if (skip(e) || !visible(e) || e.closest("g.sym")) continue;
+      const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map(a => +e.getAttribute(a));
+      if (+e.getAttribute("stroke-width") >= 5) grid.rect(Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2), 4);
+      else grid.seg(x1, y1, x2, y2);
+    }
+    for (const e of this.root.querySelectorAll("path.sld-line, polyline")) {
+      if (skip(e) || !visible(e)) continue;
+      const v = nums(e.getAttribute(e.tagName === "polyline" ? "points" : "d"));
+      for (let k = 2; k + 1 < v.length; k += 2) grid.seg(v[k - 2], v[k - 1], v[k], v[k + 1]);
+    }
+    // nodes: equipment rectangles, then the communication boxes placed in free space
+    const R = {};
+    const around = (p, w, hgt) => ({ x0: p.x - w, y0: p.y - hgt, x1: p.x + w, y1: p.y + hgt });
+    for (const [id, e] of Object.entries(this.iedEls)) R[id] = user(e.box) || around(e.rc, RH, RH);
+    for (const [id, e] of Object.entries(this.derEls)) R["D-" + id] = around(e.pos, 16, 16);
+    for (const [id, p] of Object.entries(this.regPos)) R[id] = around(p, 13, 13);
+    for (const [id, e] of Object.entries(this.capEls)) R[id] = around(e.pos, 11, 11);
+    const boxes = [];
+    const place = (id, label, ax, ay, w, hgt, title) => {
+      if (!links.some(l => l.from === id || l.to === id)) return;
+      let best = null;
+      for (let rad = 0; rad <= 150 && !best; rad += 6) {
+        const nk = Math.max(1, Math.round(rad / 3));
+        for (let k = 0; k < nk; k++) {
+          const a = 2 * Math.PI * k / nk, x = Math.round((ax + rad * Math.cos(a)) / 6) * 6, y = Math.round((ay + rad * Math.sin(a)) / 6) * 6;
+          if (grid.isFree(x - w / 2, y - hgt / 2, x + w / 2, y + hgt / 2, 7)) { best = { x, y }; break; }
+        }
+      }
+      if (!best) best = { x: ax, y: ay };
+      R[id] = { x0: best.x - w / 2, y0: best.y - hgt / 2, x1: best.x + w / 2, y1: best.y + hgt / 2 };
+      grid.rect(R[id].x0, R[id].y0, R[id].x1, R[id].y1, 3);
+      boxes.push({ id, label, r: R[id], title });
+    };
+    const hub = tier === "ORACLE" ? "ORACLE" : "P";
+    place(hub, M.name(hub), bb.x + 50, bb.y - 64, 58, 28, M.name(hub));
+    place("GW", "GW", 70, 330, 26, 16, "GW");
+    for (const [id, e] of Object.entries(this.iedEls)) place("RTU-" + id, "RTU", e.rc.x + 40, e.rc.y - 6, 30, 16, "RTU-" + id);
+    for (const b of ["820", "844", "860", "890", "B02"]) if (this.bus[b]) place("M" + b, "M", this.bus[b].x - 30, this.bus[b].y - 26, 18, 16, "M" + b);
+    // routing order: short local links, then links to the hub (farthest first), then relay and DER links
+    const cen = r => ({ x: (r.x0 + r.x1) / 2, y: (r.y0 + r.y1) / 2 });
+    const dist = l => { const a = R[l.from], b = R[l.to]; return a && b ? Math.abs(cen(a).x - cen(b).x) + Math.abs(cen(a).y - cen(b).y) : 0; };
+    const rank = l => l.proto === "SV" ? -1 : (l.to === hub ? 1 : l.proto === "RGOOSE" ? 2 : 0);
+    const order = links.map((l, i) => i).sort((a, b) => rank(links[a]) - rank(links[b]) || (rank(links[a]) === 1 ? dist(links[b]) - dist(links[a]) : dist(links[a]) - dist(links[b])));
+    const drawn = [];
+    const ownKey = id => id.startsWith("D-") ? "der:" + id.slice(2) : /^C\d/.test(id) ? "cap:" + id : id.startsWith("REG") ? "reg:" + id : this.iedEls[id] ? "relay:" + id : null;
+    const withLabel = (id, r) => {
+      const key = ownKey(id); if (!key) return r;
+      const out = { ...r };
+      for (const b of this.blocks) if (b.items.some(it => it.key === key)) { const t = user(b.t); if (t) { out.x0 = Math.min(out.x0, t.x0); out.y0 = Math.min(out.y0, t.y0); out.x1 = Math.max(out.x1, t.x1); out.y1 = Math.max(out.y1, t.y1); } }
+      return out;
+    };
+    const edge = (r, pt) => {                       // straight stub from the first cell to the node edge
+      const [x, y] = pt;
+      if (x < r.x0) return [r.x0, y]; if (x > r.x1) return [r.x1, y];
+      if (y < r.y0) return [x, r.y0]; return [x, r.y1];
+    };
+    for (const i of order) {
+      const l = links[i], p = PIDX[l.proto];
+      l.idx = i;
+      this.commLinks[i] = l;
+      if (!l.wired) continue;                      // wireless and virtual links: an icon at each end, no cable
+      if (l.proto === "SV") {                      // process bus: the CT and VT circuits carry Sampled Values
+        const e = this.iedEls[l.to];
+        for (const w of [e.ctW, e.vtW]) { w.style.stroke = PROTO.SV.color; w.style.strokeWidth = "1.8"; w.style.strokeDasharray = "none"; }
+        this.commLinks[i] = l;
+        continue;
+      }
+      let a = R[l.from], b = R[l.to]; if (!a || !b) continue;
+      const ring = (r, relax) => grid.ring(r.x0, r.y0, r.x1, r.y1, 1, relax);
+      let cells = grid.route(ring(a), ring(b), p);
+      if (!cells) {                                 // a node boxed in by its own label: leave from the label side
+        const a2 = withLabel(l.from, a), b2 = withLabel(l.to, b);
+        cells = grid.route(ring(a2), ring(b2), p);
+        if (cells) { a = a2; b = b2; }
+      }
+      if (!cells) cells = grid.route(ring(a, true), ring(b, true), p, true);   // last resort, still never over a symbol
+      if (!cells) { console.warn("No route for", l.code, l.from, l.to); continue; }
+      let join = -1;
+      for (let k = 1; k < cells.length - 1; k++) { const n = cells[k]; if (grid.cH[n] === p || grid.cV[n] === p) { join = n; break; } }
+      grid.commit(cells, p);
+      const pts = grid.points(cells);
+      pts.unshift(edge(a, pts[0])); pts.push(edge(b, pts[pts.length - 1]));
+      const cross = [...grid.power, ...drawn.filter(s => s.p !== p).map(s => s.s)];
+      const d = hopPath(pts, cross);
+      for (const s of segments(pts)) drawn.push({ p, s });
+      const lg = el("g", { class: "comm-l", "data-i": i }, g);
+      el("path", { d, fill: "none", stroke: PROTO[l.proto].color, "stroke-width": 1.8, "stroke-dasharray": PROTO[l.proto].dash || null, "stroke-linejoin": "round", class: "comm-ln" }, lg);
+      el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 10, class: "comm-hit" }, lg);
+      if (join >= 0) el("circle", { cx: grid.X(join % grid.W), cy: grid.Y((join / grid.W) | 0), r: 2.8, fill: PROTO[l.proto].color }, lg);
+      lg.addEventListener("click", ev => this.app.inspect("link", i, ev));
+      this.commLinks[i] = l;
+    }
+    for (const bx of boxes) {
+      const bg = el("g", { class: "comm-box" }, g);
+      el("rect", { x: bx.r.x0, y: bx.r.y0, width: bx.r.x1 - bx.r.x0, height: bx.r.y1 - bx.r.y0, fill: "#fff", stroke: C.ink, "stroke-width": 1.3 }, bg);
+      const t = el("text", { x: (bx.r.x0 + bx.r.x1) / 2, y: (bx.r.y0 + bx.r.y1) / 2 + 3.6, "text-anchor": "middle", class: bx.id === hub ? "comm-hub" : "comm-node" }, bg);
+      t.textContent = bx.label;
+      el("title", {}, bg).textContent = bx.title;
+    }
+    // wireless icon beside every node that has a wireless (or virtual) link; a click lists its links
+    this.wireless = {};
+    for (const l of links) if (!l.wired) for (const id of [l.from, l.to]) (this.wireless[id] = this.wireless[id] || []).push(l);
+    for (const [id, ls] of Object.entries(this.wireless)) {
+      const r = R[id]; if (!r) continue;
+      const S = 16, cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
+      const cands = [[r.x1 + 11, r.y0 + 4], [r.x0 - 11, r.y0 + 4], [cx, r.y0 - 11], [r.x1 + 11, r.y1 - 4], [r.x0 - 11, r.y1 - 4], [cx, r.y1 + 11]];
+      for (let rad = 18; rad <= 60; rad += 6) for (let k = 0; k < 12; k++) cands.push([cx + (rad + (r.x1 - r.x0) / 2) * Math.cos(k * Math.PI / 6), cy + (rad + (r.y1 - r.y0) / 2) * Math.sin(k * Math.PI / 6)]);
+      const at = cands.find(([x, y]) => grid.isFree(x - S / 2, y - S / 2, x + S / 2, y + S / 2, 1)) || cands[0];
+      const [x, y] = at;
+      grid.rect(x - S / 2, y - S / 2, x + S / 2, y + S / 2, 1);
+      const protos = [...new Set(ls.map(l => l.proto))];
+      const col = protos.length === 1 ? PROTO[protos[0]].color : C.ink;
+      const wg = el("g", { class: "comm-w", transform: `translate(${x},${y})` }, g);
+      el("rect", { x: -S / 2, y: -S / 2, width: S, height: S, fill: "#fff", stroke: "none" }, wg);
+      el("path", { d: "M-6.5,-1.5 A9,9 0 0 1 6.5,-1.5 M-3.8,1.6 A5.2,5.2 0 0 1 3.8,1.6", fill: "none", stroke: col, "stroke-width": 1.7, "stroke-linecap": "round" }, wg);
+      el("circle", { cx: 0, cy: 4.6, r: 1.7, fill: col }, wg);
+      wg.addEventListener("click", ev => this.app.inspect("wnode", id, ev));
+    }
+  }
+
   // Movable labels (DER and fault): try each candidate position and keep the one that covers
   // the least of the other labels and symbols.
   _placeMovable() {
     for (const b of this.blocks.filter(x => x.cands)) {
       const obs = [...this.root.querySelectorAll("text, .sym, rect, circle")]
-        .filter(e => e !== b.t && !(b.owner && b.owner.contains(e)) && !e.closest("[data-layer=god]"))
+        .filter(e => e !== b.t && !(b.owner && b.owner.contains(e)) && !e.closest("[data-layer=god], [data-layer=comm]"))
         .map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.width < 400);
       if (b.pre) b.pre();
       let best = null;
@@ -928,8 +1092,10 @@ export class SLD {
       ge.tail.setAttribute("opacity", op);
     }
     for (const b of this.blocks) this._renderBlock(b);
-    if (this._needPlace) {
-      this._needPlace = false; this._placeMovable(); for (const b of this.blocks) this._renderBlock(b);
+    if (this._needPlace || this._commDirty) {
+      if (this._needPlace) { this._placeMovable(); for (const b of this.blocks) this._renderBlock(b); }
+      this._needPlace = false; this._commDirty = false;
+      this._routeComm();          // after the labels: they are obstacles for the links
       // the full view always contains everything that is drawn
       const was = this.vb.x === this.full.x && this.vb.y === this.full.y && this.vb.w === this.full.w && this.vb.h === this.full.h;
       const bb = this.root.getBBox();

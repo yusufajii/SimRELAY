@@ -2,7 +2,7 @@
 const PH = ["#e8590c", "#2f9e44", "#1c7ed6"];
 const PHL = ["A", "B", "C"];
 const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? "N/A" : Number(v).toFixed(d);
-export const MODES = [["inst", "Electromagnetic transient"], ["rms", "RMS"], ["seq", "Sequence 1/2/0"]];
+export const MODES = [["inst", "Inst"], ["rms", "RMS"], ["seq", "Seq 1/2/0"]];
 
 export class Scope {
   constructor(host, app) {
@@ -14,12 +14,12 @@ export class Scope {
   catalog(run) {
     const g = [];
     const ieds = run.ied.map(d => d.id);
-    g.push({ label: "Instrument transformers (relay inputs)", items: ieds.flatMap(i => [[`ied:${i}:I`, `CT-${i}: phase currents`], [`ied:${i}:V`, `VT-${i}: phase voltages`]]) });
-    if (run.faults.length) g.push({ label: "Fault (ground truth only)", items: run.faults.map(f => [`fault:${f.id}:I`, `${f.id}: fault point current (${f.node})`]) });
-    if (run.der.length) g.push({ label: "DER", items: run.der.flatMap(d => [[`der:${d.id}:I`, `${d.id}: output current`], [`tl:derpq:${d.id}`, `${d.id}: P and Q (kW, kvar)`]].concat(d.irr ? [[`tl:irr:${d.id}`, `${d.id}: irradiance (W/m²)`]] : [])) });
-    g.push({ label: "System", items: [["tl:freq", "Frequency (Hz)"]].concat(ieds.map(i => [`tl:prog:${i}`, `${i}: 51P and 51N integrator progress`])) });
-    g.push({ label: "Simulator probe: bus voltage", items: run.buses.filter(b => !b.startsWith("F")).map(b => [`bus:${b}:V`, `Bus ${b}`]) });
-    g.push({ label: "Simulator probe: branch current", items: run.branches.map(b => [`br:${b}:I`, b]) });
+    g.push({ label: "CT, VT", items: ieds.flatMap(i => [[`ied:${i}:I`, `CT-${i} I`], [`ied:${i}:V`, `VT-${i} V`]]) });
+    if (run.faults.length) g.push({ label: "Fault", items: run.faults.map(f => [`fault:${f.id}:I`, `${f.id} If`]) });
+    if (run.der.length) g.push({ label: "DER", items: run.der.flatMap(d => [[`der:${d.id}:I`, `${d.id} I`], [`tl:derpq:${d.id}`, `${d.id} P, Q`]].concat(d.irr ? [[`tl:irr:${d.id}`, `${d.id} G`]] : [])) });
+    g.push({ label: "System", items: [["tl:freq", "f"]].concat(ieds.map(i => [`tl:prog:${i}`, `IED-${i} prog`])) });
+    g.push({ label: "Bus V", items: run.buses.filter(b => !b.startsWith("F")).map(b => [`bus:${b}:V`, `${b} V`]) });
+    g.push({ label: "Branch I", items: run.branches.map(b => [`br:${b}:I`, `${b} I`]) });
     return g;
   }
   label(sig) {
@@ -176,7 +176,7 @@ export class Scope {
     const pw = W - L - R, ph = H - T - B;
     const d = row.data;
     g.font = "10px 'IBM Plex Mono', Consolas, monospace";
-    if (!d) { g.fillStyle = "#94a3b8"; g.fillText("Loading waveform", L + 8, H / 2); return; }
+    if (!d) return;
     if (d.err) { g.fillStyle = "#b91c1c"; g.fillText(d.err, L + 8, H / 2); return; }
     const [t0, t1] = this.range();
     const X = t => L + (t - t0) / (t1 - t0) * pw;

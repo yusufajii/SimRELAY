@@ -1,8 +1,8 @@
-# SimRELAY 2: catatan diskusi (BELUM dikerjakan)
+# SimRELAY 2: catatan diskusi dan keputusan
 
-Ditulis 28 November 2026. **Status: catatan untuk diskusi. Jangan mulai implementasi sebelum pengguna
-memutuskan butir-butir di bagian 7.** Pengguna secara eksplisit meminta "keep it note dulu, jangan dikerjakan".
-
+Ditulis 28 November 2026. **Status: tahap 1 (lingkungan simulasi dan UI) sudah dibangun di branch
+`v2/phasor-sil` atas permintaan pengguna; lihat `SIMRELAY2_STAGE1.md`.** Bagian di bawah adalah catatan diskusi dan
+keputusan yang menjadi dasarnya.
 ## 1. Konteks
 
 - **Tahap 1 selesai (SimRELAY 1, fasor):** Proof of Urgency. Relai konvensional dengan setelan beku

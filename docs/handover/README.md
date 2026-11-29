@@ -5,7 +5,13 @@ Baca berurutan:
 1. `docs/HANDOVER.md` untuk arsitektur SimRELAY 1, cara menjalankan, validasi, dan jebakan teknis.
 2. `docs/CAMPAIGN_PoU.md` untuk desain dan pelaksanaan campaign 5.247 kasus.
 3. `docs/handover/PAPER_IEEE.md` untuk paper, cara membuatnya ulang, dan design rule.
-4. `docs/handover/NEXT_SimRELAY2.md` untuk rencana tahap berikutnya (**masih diskusi, belum dikerjakan**).
+4. `docs/handover/NEXT_SimRELAY2.md` untuk keputusan SimRELAY 2.
+5. `docs/handover/SIMRELAY2_STAGE1.md` untuk tahap 1 SimRELAY 2 (lingkungan simulasi dan UI, branch `v2/phasor-sil`).
+6. `docs/handover/PROPOSAL_KOMUNIKASI_RESILIEN.md` untuk usulan skema komunikasi per tier dan mekanisme
+   resiliensi (Della, 28 November 2026). UI tier dan handler protokol MATLAB sudah dibuat (lihat
+   `SIMRELAY2_STAGE1.md` bagian 6 dan 7).
+7. `docs/handover/POC.md` untuk milestone PoC (150 kasus pilot dari PoU, rencana uji algoritma adaptif, 29 November 2026).
+8. `docs/handover/CAMPAIGN_SR2.md` untuk pemetaan campaign ke kriteria DP-2 dan rencana uji adaptability (catatan, belum dibangun).
 
 ## Progres terakhir
 
@@ -15,6 +21,8 @@ Baca berurutan:
 | 22 Nov 2026 | Sinkronisasi antar komputer (`sync.py`, `Ekspor Hasil.bat`, `Impor Hasil.bat`); paket view 3,72 GB di `sync/` |
 | 22 sampai 26 Nov 2026 | Paper IEEE 10 halaman selesai dan direvisi tiga kali sesuai arahan pengguna |
 | 28 Nov 2026 | Hasil, cara membuat, dan design rule paper disimpan; catatan SimRELAY 2 ditulis |
+| 28 Nov 2026 | Legasi dikunci (tag `v1.0-phasor`, PR #9); SimRELAY 2 tahap 1 dibangun di `v2/phasor-sil`: jaringan 20 kV 50 Hz, SV, GOOSE, antarmuka CB, UI baru, validasi lolos |
+| 29 Nov 2026 | PoC di SimRELAY 2: 150 kasus PoU statis, BASE, DS-1, DS-2, LUT-1, LUT-2 (759 run); gagal turun dari 64 % ke 36 % (DS-1) dan 37 % (LUT-2); F-2 butuh elemen directional (`POC.md` bagian 6) |
 
 ## Lokasi data penting (tidak ada di git)
 

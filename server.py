@@ -1,30 +1,25 @@
 #!/usr/bin/env python3
 """
-SimRELAY: Software-in-the-Loop Proof-of-Urgency Test Bench
-Local server (requires only Python 3.9+ and numpy).
+SimRELAY 2: Software-in-the-Loop test bench for adaptive protection.
+Local web server for the SimRELAY workspace (single-line diagram, alarms, relay records,
+waveforms, playback). Every simulation runs in MATLAB (Simscape Electrical phasor model of the
+IEEE 34 feeder at 20 kV, 50 Hz, with the SIL environment of sr2/matlab); this server only
+starts the runs, stores their results and serves them to the browser. The Python engine of
+SimRELAY 1 is retired (kept at the git tag v1.0-phasor).
 
     python server.py                 open http://127.0.0.1:8034
-    python server.py --port 9000
-    python server.py --precompute    simulate every preset into ./cache and exit
-
-Every simulated scenario is stored in ./cache/runs/<key>/ (result.json, wave.npz,
-wave.json). The key is a hash of the scenario, so a scenario that has already been
-simulated is served straight from disk and never re-run. All presets are
-precomputed in the background on startup if they are not already cached.
+    python server.py --port 9000 --no-browser
 """
 from __future__ import annotations
 import os
-# The engine works on small matrices; multithreaded BLAS only adds overhead (about 7x slower)
-# and stalls when several simulations run in parallel. Must be set before numpy is imported.
 for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 import argparse
 import copy
-import glob
 import hashlib
 import json
-import os
-import pickle
+import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -34,24 +29,261 @@ from collections import OrderedDict
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
+import numpy as np
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, ROOT)
-
-from engine.settings import compute_settings, settings_public          # noqa: E402
-from engine.sim import Simulator, Model                                 # noqa: E402
-from engine.hunter import analyze, CODES                                # noqa: E402
-from engine.results import pack, waveform, save_run, topology, WaveSource  # noqa: E402
-from engine.scenarios import PRESETS, DER_BUSES, FAULT_BUSES, LINES_FOR_FAULT  # noqa: E402
-from engine.relays import CURVE_LABEL, CLASS_LABEL                      # noqa: E402
-
+SR2_M = os.path.join(ROOT, "sr2", "matlab")
+SR2_OUT = os.path.join(ROOT, "sr2", "out")
+TOPO_P = os.path.join(SR2_OUT, "topology.json")
+DUT_P = os.path.join(SR2_M, "dut", "dut_catalog.json")
 CACHE = os.path.join(ROOT, "cache")
-RUN_CACHE = os.path.join(CACHE, "runs")
+RUN_CACHE = os.path.join(CACHE, "sr2runs")
+SCADA_DT = 0.01
+LOAD_LABEL = {"min_siang": "40%", "menengah": "70%", "puncak_malam": "100%"}
 
 
-import campaign                                                         # noqa: E402
+def matlab_fingerprint():
+    """Hash of every SimRELAY 2 MATLAB file: a change invalidates the stored runs."""
+    h = hashlib.sha1()
+    for d, _, files in sorted(os.walk(SR2_M)):
+        for f in sorted(files):
+            if f.endswith(".m"):
+                with open(os.path.join(d, f), "rb") as fh:
+                    h.update(f.encode() + fh.read())
+    return h.hexdigest()[:12]
 
-FINGERPRINT = campaign.engine_fingerprint()
-MATLAB_FP = campaign.matlab_fingerprint(FINGERPRINT)
+
+FP = matlab_fingerprint()
+
+# ------------------------------------------------------------------ presets (SimRELAY 2 network, 20 kV)
+def _sc(der=None, load=None, grid=None, faults=None, relays="PROBE", classes=None, events=None, dur=1.0, tier=None):
+    sc = {"der": {"units": der or []}, "load": load or {"level": "puncak_malam"}, "grid": grid or {"mode": "grid"},
+          "faults": faults or [], "relays": {"default": relays, "classes": classes or {}},
+          "events": events or [], "sim": {"duration": dur, "t_cb": 0.06}}
+    if tier and tier != "ORACLE":             # no tier means Oracle (every run made before the tiers)
+        sc["comm"] = {"tier": tier}
+    return sc
+
+
+# Communication tier showcase (docs/handover/PROPOSAL_KOMUNIKASI_RESILIEN.md): one network with a DER at
+# every candidate site of the proposal, so every relay-DER pair of Tier III exists. Only the tier changes;
+# the simulation of this stage is the same for every tier.
+_COMM_DER = [{"id": "DER1", "bus": "806", "type": "IBR-GFL", "kva": 300, "xfmr": "YgD", "frt": "Q"},
+             {"id": "DER2", "bus": "828", "type": "IBR-GFL", "kva": 300, "xfmr": "YgD", "frt": "Q"},
+             {"id": "DER3", "bus": "840", "type": "SG", "kva": 400, "xfmr": "YgD"},
+             {"id": "DER4", "bus": "848", "type": "IBR-GFL", "kva": 500, "xfmr": "YgD", "frt": "Q"},
+             {"id": "DER5", "bus": "B03", "type": "SG", "kva": 400, "xfmr": "YgD"}]
+_COMM_FAULT = [{"bus": "834", "type": "SLG", "phases": "a", "rf": 0, "t_on": 0.2}]
+_COMM_DESC = "Five DERs at the candidate sites of the communication proposal (806, 828, 840, 848, B03), LG fault on phase a at 834. "
+
+
+PRESETS = [
+    {"id": "E0", "code": "ENV", "name": "E0 No DER, LG 834",
+     "desc": "LG fault on phase a at bus 834, no DER. The ground fault current is limited by the 40 ohm NGR; the environment test probes see it through Sampled Values and trip by GOOSE.",
+     "scenario": _sc(faults=[{"bus": "834", "type": "SLG", "phases": "a", "rf": 0, "t_on": 0.2}])},
+    {"id": "E1", "code": "ENV", "name": "E1 SG 840, LG 840",
+     "desc": "600 kVA synchronous generator at 840 behind a YgD interface transformer. LG fault at 840: the zero-sequence path of the DER transformer carries a large share of the fault current.",
+     "scenario": _sc(der=[{"id": "DER1", "bus": "840", "type": "SG", "kva": 600, "xfmr": "YgD"}],
+                     faults=[{"bus": "840", "type": "SLG", "phases": "a", "rf": 0, "t_on": 0.2}])},
+    {"id": "E2", "code": "ENV", "name": "E2 IBR-GFL 848, LLLG 834",
+     "desc": "1 MVA grid-following PV inverter at 848 (current limited to 1.2 pu). Three-phase fault to ground at 834.",
+     "scenario": _sc(der=[{"id": "DER1", "bus": "848", "type": "IBR-GFL", "kva": 1000, "xfmr": "YgD", "frt": "Q"}],
+                     faults=[{"bus": "834", "type": "3PH", "phases": "abc", "rf": 0, "t_on": 0.2}])},
+    {"id": "E3", "code": "ENV", "name": "E3 SG B03, LG 824",
+     "desc": "800 kVA SG with YgD at B03. LG fault at 824 on Feeder A: the DER feeds zero-sequence current back through busbar 800 into Feeder A.",
+     "scenario": _sc(der=[{"id": "DER1", "bus": "B03", "type": "SG", "kva": 800, "xfmr": "YgD"}],
+                     faults=[{"bus": "824", "type": "SLG", "phases": "a", "rf": 0, "t_on": 0.2}])},
+    {"id": "C1", "code": "COMM", "name": "C1 Tier I",
+     "desc": _COMM_DESC + "Tier I: no communication; every IED sees only its own CT, VT and breaker.",
+     "scenario": _sc(der=_COMM_DER, faults=_COMM_FAULT, tier="I")},
+    {"id": "C2", "code": "COMM", "name": "C2 Tier II",
+     "desc": _COMM_DESC + "Tier II: MMS to the gateway or site RTU, IEC 60870-5-104 to the control centre, state vector back to the relays after up to 18 s.",
+     "scenario": _sc(der=_COMM_DER, faults=_COMM_FAULT, tier="II")},
+    {"id": "C3", "code": "COMM", "name": "C3 Tier III",
+     "desc": _COMM_DESC + "Tier III: Sampled Values, GOOSE, R-GOOSE between relays and DERs, MMS to the control centre, DLMS/COSEM from AMI meters.",
+     "scenario": _sc(der=_COMM_DER, faults=_COMM_FAULT, tier="III")},
+    {"id": "C4", "code": "COMM", "name": "C4 Oracle",
+     "desc": _COMM_DESC + "Oracle: every viewpoint sees the true state of every point with zero latency.",
+     "scenario": _sc(der=_COMM_DER, faults=_COMM_FAULT, tier="ORACLE")},
+]
+
+
+# ------------------------------------------------------------------ PoC schemes (poc/cases.json, sr2/matlab/poc)
+# Every scheme runs the same relay core (OCR, sr2_dut_ocr); the scheme sets its settings and needs its tier.
+SCHEMES = [{"id": "BASE", "tier": "I"}, {"id": "DS-1", "tier": "III"}, {"id": "DS-2", "tier": "III"},
+           {"id": "LUT-1", "tier": "II"}, {"id": "LUT-2", "tier": "III"}]
+_TIER_OF = {s["id"]: s["tier"] for s in SCHEMES}
+POC_P = os.path.join(ROOT, "poc", "cases.json")
+_POC = None
+
+
+def poc_cases():
+    """The 150 static cases of the PoC milestone (poc/cases.json), each with its app scenario
+    (scheme BASE); the editor loads one and sets the scheme."""
+    global _POC
+    if _POC is None:
+        _POC = []
+        if os.path.exists(POC_P):
+            with open(POC_P, encoding="utf-8") as f:
+                cases = json.load(f)["cases"]
+            keep = ("poc_id", "stratum", "fleet", "pen", "load", "rf", "bus", "ftype")
+            for c in cases:
+                if str(c.get("poc_id", "")).startswith("PoC"):
+                    x = {k: c.get(k) for k in keep}
+                    x["scenario"] = poc_scenario(x, "BASE")
+                    _POC.append(x)
+    return _POC
+
+
+def poc_scenario(c, scheme):
+    """App scenario of one PoC case, the same operating state as sr2/matlab/poc/poc_scenario.m:
+    one DER sized as a share of the Feeder A peak load (1,769 kW), SG or GFL behind YgD at the
+    candidate bus; ISL@bus is a GFM at 824 (60 %) plus a GFL at the bus (40 %, DYg), islanded from
+    t = 0. Fault at 0.2 s (SLG as LG on phase a, 3PH as LLL), run 1.5 s."""
+    pen, fleet = c["pen"], c["fleet"]
+    der = []
+    if pen > 0 and fleet != "none":
+        kva = 1769 * pen / 100
+        tech, bus = fleet.split("@")
+        if tech == "ISL":
+            der = [{"id": "DER1", "bus": "824", "type": "IBR-GFM", "kva": round(kva * 0.6), "xfmr": "YgD"},
+                   {"id": "DER2", "bus": bus, "type": "IBR-GFL", "kva": round(kva * 0.4), "xfmr": "DYg"}]
+        else:
+            der = [{"id": "DER1", "bus": bus, "type": "SG" if tech == "SG" else "IBR-GFL", "kva": round(kva), "xfmr": "YgD"}]
+    if c["ftype"] == "3PH":
+        flt = {"bus": c["bus"], "type": "LLL", "phases": "abc", "rf": c["rf"], "t_on": 0.2}
+    else:
+        flt = {"bus": c["bus"], "type": "SLG", "phases": "a", "rf": c["rf"], "t_on": 0.2}
+    grid = {"mode": "island", "t_island": 0} if fleet.startswith("ISL") else {"mode": "grid"}
+    sc = _sc(der=der, load={"level": c["load"]}, grid=grid, faults=[flt], relays="OCR", dur=1.5, tier=_TIER_OF[scheme])
+    sc["relays"]["scheme"] = scheme
+    sc["relays"]["case"] = c["poc_id"]
+    return sc
+
+
+def _poc_preset(pid, case_id, scheme, desc):
+    c = next(x for x in poc_cases() if x["poc_id"] == case_id)
+    return {"id": pid, "code": "PoC", "name": f"{pid} {case_id} {scheme}", "desc": desc, "scenario": poc_scenario(c, scheme)}
+
+
+_D061 = "PoC-061: SG 120 % at 828, peak load, LG at 834. "
+_D103 = "PoC-103: SG 120 % at 840, peak load, LG at 834. "
+_D043 = "PoC-043: IBR-GFL 60 % at B03, peak load, LG at 812 with Rf 5 ohm. "
+if os.path.exists(os.path.join(ROOT, "poc", "cases.json")):
+    PRESETS += [
+        _poc_preset("P1", "PoC-061", "BASE", _D061 + "Frozen settings: the backup relay trips before the primary (F-3)."),
+        _poc_preset("P2", "PoC-061", "DS-1", _D061 + "Central study of the present state, Tier III: coordination restored."),
+        _poc_preset("P3", "PoC-061", "LUT-1", _D061 + "Setting group chosen from the Tier II state vector."),
+        _poc_preset("P4", "PoC-061", "LUT-2", _D061 + "Settings interpolated by the central unit, Tier III."),
+        _poc_preset("P5", "PoC-103", "BASE", _D103 + "The DER keeps feeding the fault after the breaker opens (F-6)."),
+        _poc_preset("P6", "PoC-103", "DS-1", _D103 + "Transfer trip to the DER over R-GOOSE ends the backfeed."),
+        _poc_preset("P7", "PoC-043", "BASE", _D043 + "Frozen settings."),
+        _poc_preset("P8", "PoC-043", "DS-1", _D043 + "Raised settings of a non-directional relay: sympathetic trip by the DER zero-sequence current (F-2)."),
+    ]
+
+
+def preset_scenario(pid):
+    p = next(x for x in PRESETS if x["id"] == pid)
+    sc = copy.deepcopy(p["scenario"])
+    sc["name"] = p["name"]
+    return sc
+
+
+def scenario_key(sc):
+    s = {k: v for k, v in sc.items() if k not in ("name", "engine")}
+    s["sim"] = {k: v for k, v in (s.get("sim") or {}).items() if k != "save"}
+    s["_fp"] = FP
+    return hashlib.sha1(json.dumps(s, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------ MATLAB sessions
+class Matlab:
+    """Headless MATLAB engine for the runs (one at a time)."""
+    def __init__(self):
+        self.eng = None
+        self.lock = threading.Lock()
+
+    def start(self):
+        if self.eng is None:
+            import matlab.engine
+            print("[SimRELAY 2] Starting MATLAB for the runs...")
+            self.eng = matlab.engine.start_matlab("-nodesktop -nosplash")
+            self.eng.cd(SR2_M, nargout=0)
+            self.eng.sr2_setup(nargout=1)
+            wd = os.path.join(CACHE, "matlab_work")
+            os.makedirs(wd, exist_ok=True)
+            self.eng.eval(f"Simulink.fileGenControl('set','CacheFolder','{wd}','CodeGenFolder','{wd}','createDir',true);", nargout=0)
+        return self.eng
+
+
+RUNNER = Matlab()
+
+
+class Desktop:
+    """The user's MATLAB desktop, shared under the name SimRELAY, for Open code and Simulink."""
+    NAME = "SimRELAY"
+
+    def __init__(self):
+        self.eng = None
+        self.state = "idle"
+        self.lock = threading.Lock()
+
+    def connect(self):
+        import matlab.engine
+        if self.eng is not None:
+            try:
+                self.eng.eval("1;", nargout=0)
+                return self.eng
+            except Exception:
+                self.eng = None
+        if self.NAME in matlab.engine.find_matlab():
+            self.eng = matlab.engine.connect_matlab(self.NAME)
+            return self.eng
+        return None
+
+    def run(self, fn):
+        """Run fn(engine) in the desktop session, starting MATLAB desktop first when needed."""
+        def work():
+            with self.lock:
+                try:
+                    eng = self.connect()
+                    if eng is None:
+                        self.state = "starting"
+                        exe = matlab_exe()
+                        cmd = f"matlab.engine.shareEngine('{self.NAME}'); cd('{SR2_M}'); sr2_setup();"
+                        subprocess.Popen([exe, "-r", cmd], cwd=ROOT)
+                        for _ in range(240):
+                            time.sleep(1)
+                            eng = self.connect()
+                            if eng is not None:
+                                break
+                    if eng is None:
+                        self.state = "failed"
+                        return
+                    self.state = "busy"
+                    eng.eval(f"cd('{SR2_M}'); sr2_setup();", nargout=0)
+                    fn(eng)
+                    self.state = "idle"
+                except Exception:
+                    traceback.print_exc()
+                    self.state = "failed"
+        threading.Thread(target=work, daemon=True).start()
+
+
+DESKTOP = Desktop()
+
+
+def matlab_exe():
+    exe = shutil.which("matlab")
+    if exe:
+        return exe
+    for v in ("R2024b", "R2024a"):
+        p = rf"C:\Program Files\MATLAB\{v}\bin\matlab.exe"
+        if os.path.exists(p):
+            return p
+    return "matlab"
+
+
 try:
     import importlib.util
     MATLAB_AVAILABLE = importlib.util.find_spec("matlab.engine") is not None
@@ -59,51 +291,21 @@ except Exception:
     MATLAB_AVAILABLE = False
 
 
-def _load_settings():
-    """Baseline relay settings, cached on disk until the engine source changes."""
-    os.makedirs(CACHE, exist_ok=True)
-    meta_p = os.path.join(CACHE, "engine.json")
-    set_p = os.path.join(CACHE, "settings.pkl")
-    meta = {}
-    if os.path.exists(meta_p):
-        with open(meta_p) as f:
-            meta = json.load(f)
-    if meta.get("fingerprint") == FINGERPRINT and os.path.exists(set_p):
-        with open(set_p, "rb") as f:
-            print("[SimRELAY] Baseline relay settings loaded from cache.")
-            return pickle.load(f)
-    # Engine changed: every cached run is stale.
-    if os.path.isdir(RUN_CACHE):
-        import shutil
-        shutil.rmtree(RUN_CACHE, ignore_errors=True)
-    print("[SimRELAY] Computing baseline relay settings (0% DER, peak load)...")
-    out = compute_settings()
-    with open(set_p, "wb") as f:
-        pickle.dump(out, f)
-    with open(meta_p, "w") as f:
-        json.dump({"fingerprint": FINGERPRINT}, f)
-    return out
+def ensure_topology():
+    if os.path.exists(TOPO_P):
+        return
+    print("[SimRELAY 2] Writing the network description with MATLAB (first start)...")
+    subprocess.run([matlab_exe(), "-batch", f"cd('{SR2_M}'); sr2_setup(); sr2_export_app();"], cwd=ROOT, check=True)
 
 
-SETTINGS, COORD_LOG = _load_settings()
-print("[SimRELAY] Settings frozen.")
+def read_json(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
 
-WAVES: "OrderedDict[str, WaveSource]" = OrderedDict()
-WAVE_LOCK = threading.Lock()
+
+# ------------------------------------------------------------------ runs
 KEY_LOCKS: "dict[str, threading.Lock]" = {}
 KEY_LOCKS_LOCK = threading.Lock()
-MAX_WAVES = 16
-
-
-def scenario_key(sc):
-    s = {k: v for k, v in sc.items() if k != "name"}
-    s["sim"] = {k: v for k, v in (s.get("sim") or {}).items() if k != "save"}
-    if s.get("engine", "python") == "python":
-        s.pop("engine", None)
-    else:
-        s["_engine_fp"] = MATLAB_FP
-    blob = json.dumps(s, sort_keys=True, separators=(",", ":"), default=str)
-    return hashlib.sha1(blob.encode()).hexdigest()[:16]
 
 
 def _key_lock(key):
@@ -111,156 +313,107 @@ def _key_lock(key):
         return KEY_LOCKS.setdefault(key, threading.Lock())
 
 
-def _remember_wave(key, src):
-    with WAVE_LOCK:
-        WAVES[key] = src
-        WAVES.move_to_end(key)
-        while len(WAVES) > MAX_WAVES:
-            WAVES.popitem(last=False)
-
-
-def get_result(sc, save_log=False):
-    """Return the result.json bytes for a scenario, simulating only on a cache miss."""
+def get_result(sc):
+    """result.json bytes of a scenario; MATLAB runs it only when it is not stored yet."""
     key = scenario_key(sc)
     folder = os.path.join(RUN_CACHE, key)
     res_p = os.path.join(folder, "result.json")
     with _key_lock(key):
         if not os.path.exists(res_p):
+            if not MATLAB_AVAILABLE:
+                raise RuntimeError("The MATLAB Engine API for Python is not installed in this Python environment.")
+            os.makedirs(folder, exist_ok=True)
+            scp = os.path.join(folder, "scenario.json")
+            with open(scp, "w", encoding="utf-8") as f:
+                json.dump(sc, f)
             t0 = time.time()
-            eng = sc.get("engine", "python")
-            if eng == "matlab":
-                if not MATLAB_AVAILABLE:
-                    raise RuntimeError("MATLAB Engine API for Python is not installed.")
-                from engine.matlab_bridge import SESSION
-                sim = SESSION.run(copy.deepcopy(sc), SETTINGS)
-            else:
-                sim = Simulator(copy.deepcopy(sc), SETTINGS).run()
-            hunt = analyze(sim)
-            payload = pack(sim, hunt, key)
-            payload["engine"] = eng
-            payload["engine_label"] = ("MATLAB Simulink (Simscape Electrical, phasor)" if eng == "matlab"
-                                       else "Python phasor engine")
-            src = WaveSource.from_sim(sim)
-            src.save(folder)
-            tmp = res_p + ".tmp"
-            with open(tmp, "w") as f:
-                json.dump(payload, f, allow_nan=False, default=str)
-            os.replace(tmp, res_p)
-            _remember_wave(key, src)
-            print(f"[SimRELAY] Simulated {sc.get('name') or key} with the {eng} engine in {time.time() - t0:.1f} s (cached as {key}).")
-            if save_log:
-                try:
-                    rid = time.strftime("%Y%m%d-%H%M%S-") + key[:4]
-                    save_run(sim, payload, os.path.join(ROOT, "runs", rid))
-                except Exception:
-                    traceback.print_exc()
+            with RUNNER.lock:
+                eng = RUNNER.start()
+                eng.sr2_app_run(scp, folder, key, nargout=1)
+            j = read_json(res_p)
+            j["events_scada"] = scada_alarms(j)
+            j["scenario"] = sc
+            with open(res_p + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(j, f, allow_nan=False)
+            os.replace(res_p + ".tmp", res_p)
+            print(f"[SimRELAY 2] Simulated {sc.get('name') or key} in MATLAB in {time.time() - t0:.1f} s ({key}).")
         with open(res_p, "rb") as f:
             return f.read()
 
 
-SIMULINK_DIR = os.path.join(CACHE, "simulink")
-SIMULINK_MODELS = os.path.join(SIMULINK_DIR, "models")      # one .slx per topology for runs outside a campaign
-SIMULINK_LAST = {"key": None, "run_id": None, "t": 0.0}     # last run made from the Simulink Editor
-SERVER_URL = "http://127.0.0.1:8034"
-
-
-def run_dir(key):
-    """Folder of a stored run: a campaign run folder, or cache/runs/<key>."""
-    return campaign.STORE.folder(key) or os.path.join(RUN_CACHE, key)
-
-
 def read_result(key):
-    """result.json bytes of a stored run, or None."""
-    d = run_dir(key)
-    p = os.path.join(d, "result.json")
+    p = os.path.join(RUN_CACHE, key, "result.json")
     if os.path.exists(p):
         with open(p, "rb") as f:
             return f.read()
-    p += ".gz"
-    if os.path.exists(p):                  # campaign run: the stored payload carries the case key
-        j = campaign.read_json(p)
-        j["id"] = key                      # the app asks for waveforms with the campaign run key
-        return json.dumps(j, allow_nan=False, default=str).encode()
     return None
 
 
-def open_in_simulink(sc, key=None):
-    """Open the Simulink model of one scenario in the Simulink Editor.
-
-    Every network topology is kept as one .slx file: models/T###.slx of a campaign for campaign
-    runs, cache/simulink/models/sr34_<structure key>.slx for any other scenario. A stored model is
-    opened directly and only receives the values of this scenario; a topology that has no file yet
-    is built once (same netlist export and builder as the MATLAB engine) and then stored. The
-    configuration and scenario are kept in cache/simulink so that a run started from the editor
-    can be processed by import_simulink_run. Kept here rather than in the bridge so that the
-    MATLAB result cache fingerprint is not affected. Returns (path of the .slx file, built).
-    """
-    from engine.matlab_bridge import SESSION, export_config
-    rd = campaign.STORE.folder(key) if key else None
-    if rd:                                         # campaign run: its own scenario and configuration
-        sc = campaign.read_json(os.path.join(rd, "scenario.json"))
-        cfg = campaign.read_json(os.path.join(rd, "cfg.json.gz"))
-        cfg.pop("slx_file", None)
-        _, stored = campaign.topology_of(rd)
-        sc["name"] = cfg["name"] = os.path.basename(rd)
-    else:
-        cfg, _ = export_config(copy.deepcopy(sc), SETTINGS)
-        cfg["name"] = str(sc.get("name") or "custom scenario")
-        stored = os.path.join(SIMULINK_MODELS, f"sr34_{cfg['structure_key']}.slx")
-    mdl = os.path.splitext(os.path.basename(stored))[0]
-    built = not os.path.exists(stored)
-    os.makedirs(SIMULINK_DIR, exist_ok=True)
-    _write_json(os.path.join(SIMULINK_DIR, f"{mdl}_scenario.json"), sc)
-    with SESSION.lock:
-        eng = SESSION.start()
-        cf = os.path.join(SESSION.tmp, f"cfg_open_{os.getpid()}.json")
-        with open(cf, "w") as f:
-            json.dump(cfg, f)
-        return eng.sr34_open(cf, SIMULINK_DIR, SERVER_URL, mdl, stored, nargout=1), built
+def preset_ready(pid):
+    return os.path.exists(os.path.join(RUN_CACHE, scenario_key(preset_scenario(pid)), "result.json"))
 
 
-def import_simulink_run(mat_path, cfg_path=None):
-    """Process a run made with the Run button of the Simulink Editor exactly like an engine run.
+def scada_alarms(j):
+    """Alarms that reach the operator screen: relay records and bus voltage states (SimRELAY 1 rules)."""
+    al = []
+    for e in j.get("events_relay") or []:
+        if e["type"] in ("TRIP", "52B", "DTT"):
+            al.append({"t": e["t"], "id": e["id"], "sev": "hi", "text": e["text"]})
+        elif e["type"] == "PICKUP":
+            al.append({"t": e["t"], "id": e["id"], "sev": "lo", "text": e["text"]})
+        elif e["type"] == "ALARM":
+            al.append({"t": e["t"], "id": e["id"], "sev": "mid", "text": e["text"]})
+    t = j["t"]
+    for i, b in enumerate(j["buses"]):
+        state = None
+        for k in range(len(t)):
+            vals = [v for v in j["Vpu"][k][i] if v is not None]
+            vv = min(vals) if vals else 1.0
+            s = "dead" if vv < 0.05 else "uv" if vv < 0.90 else "ov" if vv > 1.10 else None
+            if s != state:
+                if s == "uv":
+                    al.append({"t": t[k], "id": b, "sev": "mid", "text": f"Bus {b} UNDERVOLTAGE {vv:.2f} pu"})
+                elif s == "dead":
+                    al.append({"t": t[k], "id": b, "sev": "mid", "text": f"Bus {b} LOSS OF VOLTAGE"})
+                elif s == "ov":
+                    al.append({"t": t[k], "id": b, "sev": "mid", "text": f"Bus {b} OVERVOLTAGE {vv:.2f} pu"})
+                elif state in ("uv", "dead", "ov"):
+                    al.append({"t": t[k], "id": b, "sev": "ok", "text": f"Bus {b} voltage restored to normal"})
+                state = s
+    for e in j.get("events_sim") or []:
+        if e["type"] == "DER_TRIP":
+            al.append({"t": e["t"], "id": e["id"], "sev": "mid", "text": f"{e['id']} OFFLINE (DER communication status)"})
+    return sorted(al, key=lambda e: e["t"])
 
-    The measured phasors and controller log go through the same load_results, Fault Hunter and
-    packing as a MATLAB engine run, and the result is stored in the run cache as a new run.
-    CFG_PATH is the configuration the editor ran (<model>_cfg.json in cache/simulink); the
-    scenario was saved next to it as <model>_scenario.json when the model was opened.
-    """
-    import scipy.io
-    from engine.matlab_bridge import load_results
-    if not cfg_path:
-        cfg_path = os.path.join(SIMULINK_DIR, "sr34_model_cfg.json")
-    base = os.path.realpath(SIMULINK_DIR)
-    cfg_path = os.path.realpath(cfg_path)
-    if not cfg_path.startswith(base + os.sep) or not cfg_path.endswith("_cfg.json"):
-        raise ValueError("The configuration of the Simulink Editor run is not in cache/simulink.")
-    sc_path = cfg_path[:-len("_cfg.json")] + "_scenario.json"
-    if not os.path.exists(sc_path):
-        sc_path = os.path.join(SIMULINK_DIR, "scenario.json")      # models opened before this version
-    with open(sc_path) as f:
-        sc = json.load(f)
-    with open(cfg_path) as f:
-        cfg = json.load(f)
-    mat = scipy.io.loadmat(mat_path, squeeze_me=True, struct_as_record=False)
-    sim = load_results(Simulator, copy.deepcopy(sc), SETTINGS, cfg, mat)
-    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
-    key = scenario_key(dict(sc, engine="matlab", origin="simulink-editor", stamp=stamp))
-    folder = os.path.join(RUN_CACHE, key)
-    hunt = analyze(sim)
-    payload = pack(sim, hunt, key)
-    payload["engine"] = "matlab"
-    payload["engine_label"] = "MATLAB Simulink (Simscape Electrical, phasor), run from the Simulink Editor"
-    payload["origin"] = "simulink"
-    src = WaveSource.from_sim(sim)
-    src.save(folder)
-    with open(os.path.join(folder, "result.json"), "w") as f:
-        json.dump(payload, f, allow_nan=False, default=str)
-    _remember_wave(key, src)
-    rid = run_meta(key, _preset_keys())["run_id"]
-    SIMULINK_LAST.update(key=key, run_id=rid, t=time.time())
-    print(f"[SimRELAY] Imported the Simulink Editor run of {sc.get('name') or 'custom scenario'} as {rid} ({key}).")
-    return key, rid
+
+# ------------------------------------------------------------------ waveforms (display only)
+class Wave:
+    """Phasor series of a stored run (written by MATLAB), for the oscilloscope and phasor views."""
+    def __init__(self, folder):
+        import scipy.io
+        m = scipy.io.loadmat(os.path.join(folder, "wave.mat"), squeeze_me=False)
+        meta = read_json(os.path.join(folder, "wave.json"))
+        self.t = np.asarray(m["t"]).ravel()
+        self.V = np.asarray(m["V"])
+        self.Ib = np.asarray(m["Ib"])
+        self.Ider = np.asarray(m["Ider"]).reshape(len(self.t), -1, 3)
+        self.Ifault = np.asarray(m["Ifault"]).reshape(len(self.t), -1, 3)
+        self.relay_Vmeas = np.asarray(m["relay_Vmeas"]).reshape(len(self.t), -1, 3)
+        self.freq_t = np.asarray(m["freq_t"]).ravel()
+        self.bus_sel = np.asarray(m["bus_sel"]).astype(int)
+        self.dt, self.f0 = float(meta["dt"]), float(meta["f0"])
+        tau = meta.get("tau_dc", [0.01])
+        self.tau_dc = tau if isinstance(tau, list) else [tau]
+        lst = lambda x: x if isinstance(x, list) else [x]
+        self.bus_index = {b: i for i, b in enumerate(lst(meta["bus_ids"]))}
+        self.br_index = {b: i for i, b in enumerate(lst(meta["br_ids"]))}
+        self.ied_ids = lst(meta["ied_ids"])
+        self.ied_br = [int(x) for x in lst(meta["ied_br"])]
+        self.der_ids = lst(meta.get("der_ids") or [])
+
+
+WAVES: "OrderedDict[str, Wave]" = OrderedDict()
+WAVE_LOCK = threading.Lock()
 
 
 def get_wave(key):
@@ -268,32 +421,18 @@ def get_wave(key):
         if key in WAVES:
             WAVES.move_to_end(key)
             return WAVES[key]
-    folder = run_dir(key)
-    if not os.path.exists(os.path.join(folder, "wave.npz")):
+    folder = os.path.join(RUN_CACHE, key)
+    if not os.path.exists(os.path.join(folder, "wave.mat")):
         return None
-    src = WaveSource.load(folder)
-    _remember_wave(key, src)
-    return src
+    w = Wave(folder)
+    with WAVE_LOCK:
+        WAVES[key] = w
+        while len(WAVES) > 12:
+            WAVES.popitem(last=False)
+    return w
 
 
-def preset_scenario(pid, engine="python"):
-    p = next(x for x in PRESETS if x["id"] == pid)
-    sc = copy.deepcopy(p["scenario"])
-    sc["name"] = p["name"]
-    if engine != "python":
-        sc["engine"] = engine
-    return sc
-
-
-def preset_ready(pid):
-    return os.path.exists(os.path.join(RUN_CACHE, scenario_key(preset_scenario(pid)), "result.json"))
-
-
-# ------------------------------------------------------------------ phasors
-def phasor_series(src, sig):
-    """RMS phasors (fundamental) of a three-phase signal at 5 ms steps, with the angle of the
-    rotating reference so the client can also reconstruct the instantaneous fundamental value."""
-    import numpy as np
+def _series(src, sig):
     kind, ident, q = sig.split(":")
     if kind == "bus":
         i = src.bus_index[ident]
@@ -302,23 +441,66 @@ def phasor_series(src, sig):
             j = src.bus_sel[i, k]
             if j >= 0:
                 P[:, k] = src.V[:, j]
-        unit, scale = "kV", 1e-3
-    elif kind == "br":
+        return P, "kV", 1e-3, False
+    if kind == "br":
         bi = src.br_index[ident]
-        P, unit, scale = src.Ib[:, bi * 3: bi * 3 + 3].astype(complex), "A", 1.0
-    elif kind == "ied":
+        return src.Ib[:, bi * 3: bi * 3 + 3].astype(complex), "A", 1.0, True
+    if kind == "ied":
         j = src.ied_ids.index(ident)
         if q == "V":
-            P, unit, scale = src.relay_Vmeas[:, j].astype(complex), "kV", 1e-3
-        else:
-            br = src.ied_br[j]
-            P, unit, scale = src.Ib[:, br * 3: br * 3 + 3].astype(complex), "A", 1.0
-    elif kind == "der":
-        P, unit, scale = src.Ider[:, src.der_ids.index(ident)].astype(complex), "A", 1.0
-    elif kind == "fault":
-        P, unit, scale = src.Ifault[:, int(ident[1:]) - 1].astype(complex), "A", 1.0
-    else:
-        raise ValueError(sig)
+            return src.relay_Vmeas[:, j].astype(complex), "kV", 1e-3, False
+        br = src.ied_br[j]
+        return src.Ib[:, br * 3: br * 3 + 3].astype(complex), "A", 1.0, True
+    if kind == "der":
+        return src.Ider[:, src.der_ids.index(ident)].astype(complex), "A", 1.0, True
+    if kind == "fault":
+        return src.Ifault[:, int(ident[1:]) - 1].astype(complex), "A", 1.0, True
+    raise ValueError(sig)
+
+
+def _seq(v):
+    a = np.exp(2j * np.pi / 3)
+    return np.array([[1, 1, 1], [1, a, a * a], [1, a * a, a]]) @ v / 3
+
+
+def waveform(src, sig, mode="inst", spc=64):
+    """Instantaneous waveform rebuilt from the phasor series for display (with a current DC offset)."""
+    P, unit, scale, is_i = _series(src, sig)
+    dt = src.dt
+    if mode in ("rms", "seq"):
+        step = max(int(round(SCADA_DT / dt / 2)), 1)
+        ks = np.arange(0, len(src.t), step)
+        if mode == "rms":
+            return {"unit": unit, "mode": "rms", "t": np.round(src.t[ks], 5).tolist(),
+                    "ch": [np.round(np.abs(P[ks, k]) * scale, 3).tolist() for k in range(3)]}
+        S = np.array([_seq(P[k]) for k in ks])
+        return {"unit": unit, "mode": "seq", "t": np.round(src.t[ks], 5).tolist(),
+                "ch": [np.round(np.abs(S[:, k]) * scale, 3).tolist() for k in (1, 2, 0)], "labels": ["1 (pos)", "2 (neg)", "0 (zero)"]}
+    fs = src.f0 * spc
+    ts = np.arange(0, src.t[-1], 1.0 / fs)
+    kidx = np.minimum(((ts - src.t[0]) / dt).astype(int), len(src.t) - 1)
+    theta = 2 * np.pi * np.cumsum(src.freq_t.astype(float)) * dt
+    th = np.interp(ts, src.t, theta)
+    w = np.sqrt(2) * np.exp(1j * th)
+    out = []
+    for k in range(3):
+        y = np.real(P[kidx, k] * w)
+        if is_i:
+            dP = np.diff(P[:, k], prepend=P[0, k])
+            prev = np.abs(np.concatenate([[P[0, k]], P[:-1, k]]))
+            big = np.where((np.abs(dP) > 0.02 * (np.max(np.abs(P[:, k])) + 1e-9)) & (np.abs(P[:, k]) > 1.05 * prev))[0]
+            tau = max([x for x in src.tau_dc if x] or [0.01])
+            for kk in big:
+                t0 = src.t[kk]
+                di = np.real(dP[kk] * np.sqrt(2) * np.exp(1j * theta[kk]))
+                msk = ts >= t0
+                y[msk] -= di * np.exp(-(ts[msk] - t0) / tau)
+        out.append(np.round(y * scale, 3).tolist())
+    return {"unit": unit, "mode": "inst", "fs": fs, "t0": 0.0, "ch": out}
+
+
+def phasor_series(src, sig):
+    P, unit, scale, _ = _series(src, sig)
     step = max(int(round(0.01 / src.dt / 2)), 1)
     ks = np.arange(0, len(src.t), step)
     theta = 2 * np.pi * np.cumsum(src.freq_t.astype(float)) * src.dt
@@ -329,91 +511,64 @@ def phasor_series(src, sig):
             "th": np.round(np.mod(theta[ks], 2 * np.pi), 5).tolist()}
 
 
-# ------------------------------------------------------------------ run catalogue
-LABELS_P = os.path.join(ROOT, "runs", "labels.json")          # first format (labels only), migrated once
-NOTES_P = os.path.join(ROOT, "runs", "annotations.json")     # {key: {"labels": [...], "notes": "..."}}
-INDEX_P = os.path.join(ROOT, "runs", "index.json")           # {key: run number}, assigned once in run order
+# ------------------------------------------------------------------ run catalogue and annotations
+NOTES_P = os.path.join(CACHE, "sr2_annotations.json")
+INDEX_P = os.path.join(CACHE, "sr2_index.json")
 LABELS_LOCK = threading.Lock()
-LOAD_LABEL = {"min_siang": "Minimum (day)", "menengah": "Medium", "puncak_malam": "Peak (night)"}
 
 
 def _preset_keys():
-    out = {}
-    for p in PRESETS:
-        for eng in ("python", "matlab"):
-            out[scenario_key(preset_scenario(p["id"], eng))] = (p, eng)
-    return out
-
-
-def run_id(key, preset=None, engine="python"):
-    if preset:
-        return f"PRE-{preset['id']}" + ("-ML" if engine == "matlab" else "")
-    return "RUN-" + key[:6].upper()
-
-
-def run_meta(key, pkeys):
-    """Small summary of a cached run, kept next to result.json so the catalogue stays fast."""
-    folder = os.path.join(RUN_CACHE, key)
-    meta_p = os.path.join(folder, "meta.json")
-    if os.path.exists(meta_p):
-        with open(meta_p) as f:
-            return json.load(f)
-    with open(os.path.join(folder, "result.json")) as f:
-        j = json.load(f)
-    sc = j.get("scenario") or {}
-    eng = j.get("engine", "python")
-    pre = pkeys.get(key)
-    preset = pre[0] if pre else None
-    H = j.get("hunter") or {}
-    rel = sc.get("relays") or {}
-    meta = {
-        "key": key, "run_id": run_id(key, preset, eng),
-        "source": "preset" if preset else ("simulink" if j.get("origin") == "simulink" else "custom"),
-        "preset": preset["id"] if preset else None, "code": preset["code"] if preset else None,
-        "name": sc.get("name") or (preset["name"] if preset else "Custom scenario"),
-        "desc": preset["desc"] if preset else "",
-        "engine": eng, "created": time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(os.path.join(folder, "result.json")))),
-        "der": [{"type": u.get("type"), "bus": u.get("bus"), "kva": u.get("kva")} for u in (sc.get("der") or {}).get("units", [])],
-        "grid": (sc.get("grid") or {}).get("mode", "grid"),
-        "load": LOAD_LABEL.get((sc.get("load") or {}).get("level"), (sc.get("load") or {}).get("level")),
-        "faults": [{"type": f.get("type"), "phases": f.get("phases"), "at": f.get("bus") or f.get("line"), "rf": f.get("rf", 0)} for f in sc.get("faults", [])],
-        "relay": rel.get("default", "OCR"), "relay_overrides": rel.get("classes") or {},
-        "counts": {c: n for c, n in (H.get("counts") or {}).items() if n},
-        "dependability": H.get("dependability"), "security": H.get("security"),
-    }
-    with open(meta_p, "w") as f:
-        json.dump(meta, f)
-    return meta
+    return {scenario_key(preset_scenario(p["id"])): p for p in PRESETS}
 
 
 def _write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w") as f:
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1)
-    os.replace(tmp, path)
+    os.replace(path + ".tmp", path)
+
+
+def run_meta(key, pkeys):
+    folder = os.path.join(RUN_CACHE, key)
+    meta_p = os.path.join(folder, "meta.json")
+    if os.path.exists(meta_p):
+        return read_json(meta_p)
+    j = read_json(os.path.join(folder, "result.json"))
+    sc = j.get("scenario") or {}
+    pre = pkeys.get(key)
+    rel = sc.get("relays") or {}
+    meta = {
+        "key": key, "source": "preset" if pre else "custom", "preset": pre["id"] if pre else None,
+        "code": pre["code"] if pre else None, "name": sc.get("name") or (pre["name"] if pre else "Custom scenario"),
+        "desc": pre["desc"] if pre else "", "engine": "matlab",
+        "created": time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(os.path.join(folder, "result.json")))),
+        "der": [{"type": u.get("type"), "bus": u.get("bus"), "kva": u.get("kva")} for u in (sc.get("der") or {}).get("units", [])],
+        "grid": (sc.get("grid") or {}).get("mode", "grid"),
+        "load": LOAD_LABEL.get((sc.get("load") or {}).get("level"), (sc.get("load") or {}).get("level")),
+        "faults": [{"type": f.get("type"), "phases": f.get("phases"), "at": f.get("bus") or f.get("line"), "rf": f.get("rf", 0)} for f in sc.get("faults", [])],
+        "relay": rel.get("default", "PROBE"), "relay_overrides": rel.get("classes") or {},
+        "tier": (sc.get("comm") or {}).get("tier", "ORACLE"),
+        "scheme": rel.get("scheme"), "case": rel.get("case"),
+        "counts": {}, "dependability": None, "security": None,
+    }
+    hu = j.get("hunter") or {}                   # Fault Hunter of the OCR runs (poc_hunter)
+    aslist = lambda x: x if isinstance(x, list) else ([x] if x else [])   # MATLAB writes one item without a list
+    for f in aslist(hu.get("findings")):
+        meta["counts"][f["code"]] = meta["counts"].get(f["code"], 0) + 1
+    for c in aslist(hu.get("codes")):
+        meta["counts"].setdefault(c, 1)
+    meta["dependability"], meta["security"] = hu.get("dependability"), hu.get("security")
+    _write_json(meta_p, meta)
+    return meta
 
 
 def load_annotations():
-    """Labels and notes per run key. A preset starts with its identifier as label and its name as note."""
     with LABELS_LOCK:
-        if os.path.exists(NOTES_P):
-            with open(NOTES_P) as f:
-                return json.load(f)
-        ann = {}
-        pk = _preset_keys()
-        old = {}
-        if os.path.exists(LABELS_P):
-            with open(LABELS_P) as f:
-                old = json.load(f)
-        for key, (p, eng) in pk.items():
-            seeded = {"Baseline", f"{p['code']}: {p['name']}"}
-            extra = [x for x in old.get(key, []) if x not in seeded]
-            ann[key] = {"labels": [f"PRE-{p['id']}" + ("-ML" if eng == "matlab" else "")] + extra, "notes": p["name"] if p["code"] == "OK" else f"{p['code']}: {p['name']}"}
-        for key, labs in old.items():
-            if key not in ann:
-                ann[key] = {"labels": labs, "notes": ""}
-        _write_json(NOTES_P, ann)
+        ann = read_json(NOTES_P) if os.path.exists(NOTES_P) else {}
+        new = {k: {"labels": [f"PRE-{p['id']}"], "notes": p["name"]} for k, p in _preset_keys().items() if k not in ann}
+        if new or not os.path.exists(NOTES_P):       # presets added later get their label too
+            ann.update(new)
+            _write_json(NOTES_P, ann)
         return ann
 
 
@@ -435,38 +590,24 @@ def save_annotation(key, labels=None, notes=None):
         return cur
 
 
-def run_numbers(metas):
-    """Native run number: the order in which runs were produced, fixed once assigned."""
-    with LABELS_LOCK:
-        idx = {}
-        if os.path.exists(INDEX_P):
-            with open(INDEX_P) as f:
-                idx = json.load(f)
-        new = [m for m in metas if m["key"] not in idx]
-        if new:
-            order = {p["id"]: i for i, p in enumerate(PRESETS)}
-            new.sort(key=lambda m: (m["created"], m["source"] != "preset", order.get(m["preset"], 99), m["engine"] != "python"))
-            n = max(idx.values(), default=0)
-            for m in new:
-                n += 1
-                idx[m["key"]] = n
-            _write_json(INDEX_P, idx)
-        return idx
-
-
 def catalogue():
     pkeys = _preset_keys()
     ann = load_annotations()
     runs = []
     if os.path.isdir(RUN_CACHE):
         for key in os.listdir(RUN_CACHE):
-            if not os.path.exists(os.path.join(RUN_CACHE, key, "result.json")):
-                continue
-            try:
-                runs.append(dict(run_meta(key, pkeys)))
-            except Exception:
-                traceback.print_exc()
-    idx = run_numbers(runs)
+            if os.path.exists(os.path.join(RUN_CACHE, key, "result.json")):
+                try:
+                    runs.append(dict(run_meta(key, pkeys)))
+                except Exception:
+                    traceback.print_exc()
+    with LABELS_LOCK:
+        idx = read_json(INDEX_P) if os.path.exists(INDEX_P) else {}
+        n = max(idx.values(), default=0)
+        for m in sorted([m for m in runs if m["key"] not in idx], key=lambda m: m["created"]):
+            n += 1
+            idx[m["key"]] = n
+        _write_json(INDEX_P, idx)
     for m in runs:
         a = ann.get(m["key"]) or {}
         m["run_no"] = idx[m["key"]]
@@ -474,42 +615,39 @@ def catalogue():
         m["labels"] = a.get("labels", [])
         m["notes"] = a.get("notes", "")
     runs.sort(key=lambda m: m["run_no"], reverse=True)
-    # Campaign runs keep their own IDs (PoU-0001 ...) and follow the ordinary runs in ID order.
-    camp = campaign.STORE.catalogue_rows()
-    for m in camp:
-        a = ann.get(m["key"]) or {}
-        m["labels"] = a.get("labels", [])
-        m["notes"] = a.get("notes", "")
-    camp.sort(key=lambda m: (m["campaign"] != campaign.NAME, m["campaign"], m["run_id"]))
-    return {"runs": runs + camp}
+    return {"runs": runs}
 
 
 def reveal(key):
-    """Open the folder of a stored run in Windows Explorer (the server runs on the user's PC)."""
-    folder = run_dir(key)
+    folder = os.path.join(RUN_CACHE, key)
     if not os.path.isdir(folder):
         raise FileNotFoundError("The folder of this run does not exist any more.")
-    if sys.platform.startswith("win"):
-        os.startfile(folder)                                   # noqa: S606 (local desktop action)
-    elif sys.platform == "darwin":
-        import subprocess
-        subprocess.Popen(["open", folder])
-    else:
-        import subprocess
-        subprocess.Popen(["xdg-open", folder])
+    os.startfile(folder) if sys.platform.startswith("win") else subprocess.Popen(["xdg-open", folder])
     return folder
+
+
+def init_payload():
+    T = read_json(TOPO_P)
+    duts = read_json(DUT_P)["devices"]
+    settings = {d["id"]: {"vbase": None, "dut": "PROBE"} for d in T["ieds"]}
+    return {"topology": T, "settings": settings, "coord_log": [], "presets": PRESETS,
+            "der_buses": T["der_buses"], "fault_buses": T["fault_buses"], "fault_lines": [],
+            "curves": {}, "classes": {k: v["name"] for k, v in duts.items()}, "devices": duts,
+            "codes": {}, "ready": {p["id"]: preset_ready(p["id"]) for p in PRESETS},
+            "poc_cases": poc_cases(), "schemes": SCHEMES,
+            "matlab_available": MATLAB_AVAILABLE, "version": "SimRELAY 2 (20 kV, 50 Hz)"}
 
 
 def precompute_all():
     for p in PRESETS:
-        if preset_ready(p["id"]):
-            continue
-        try:
-            get_result(preset_scenario(p["id"]))
-        except Exception:
-            traceback.print_exc()
+        if not preset_ready(p["id"]):
+            try:
+                get_result(preset_scenario(p["id"]))
+            except Exception:
+                traceback.print_exc()
 
 
+# ------------------------------------------------------------------ HTTP
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=os.path.join(ROOT, "web"), **kw)
@@ -520,7 +658,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         if not self.path.startswith("/api/"):
-            self.send_header("Cache-Control", "no-store")   # always serve the current UI files
+            self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
     def _bytes(self, body, code=200):
@@ -539,30 +677,18 @@ class Handler(SimpleHTTPRequestHandler):
         q = parse_qs(u.query)
         try:
             if u.path == "/api/init":
-                model = Model({"faults": []})
-                return self._json({
-                    "topology": topology(model, SETTINGS),
-                    "settings": _jsonable(settings_public(SETTINGS)),
-                    "coord_log": _jsonable(COORD_LOG),
-                    "presets": PRESETS, "der_buses": DER_BUSES, "fault_buses": FAULT_BUSES,
-                    "fault_lines": LINES_FOR_FAULT, "curves": CURVE_LABEL, "classes": CLASS_LABEL,
-                    "codes": CODES, "ready": {p["id"]: preset_ready(p["id"]) for p in PRESETS},
-                    "matlab_available": MATLAB_AVAILABLE,
-                })
+                return self._json(init_payload())
             if u.path == "/api/status":
                 return self._json({"ready": {p["id"]: preset_ready(p["id"]) for p in PRESETS},
-                                   "matlab_available": MATLAB_AVAILABLE})
+                                   "matlab_available": MATLAB_AVAILABLE, "desktop": DESKTOP.state})
             if u.path == "/api/preset":
-                eng = q.get("engine", ["python"])[0]
-                return self._bytes(get_result(preset_scenario(q["id"][0], eng)))
+                return self._bytes(get_result(preset_scenario(q["id"][0])))
             if u.path == "/api/wave":
-                rid = q["id"][0]; sig = q["sig"][0]; mode = q.get("mode", ["inst"])[0]
-                src = get_wave(rid)
+                src = get_wave(q["id"][0])
                 if src is None:
-                    return self._json({"error": "Run data not found in cache. Please run the scenario again."}, 404)
+                    return self._json({"error": "Run data not found. Please run the scenario again."}, 404)
+                sig, mode = q["sig"][0], q.get("mode", ["inst"])[0]
                 return self._json(phasor_series(src, sig) if mode == "phasor" else waveform(src, sig, mode))
-            if u.path == "/api/simulink/last":
-                return self._json(SIMULINK_LAST)
             if u.path == "/api/catalog":
                 return self._json(catalogue())
             if u.path == "/api/result":
@@ -570,68 +696,52 @@ class Handler(SimpleHTTPRequestHandler):
                 if not all(c in "0123456789abcdef" for c in key):
                     return self._json({"error": "invalid key"}, 400)
                 body = read_result(key)
-                if body is None:
-                    return self._json({"error": "This run is no longer in the cache."}, 404)
-                return self._bytes(body)
-            if u.path == "/api/runs":
-                d = os.path.join(ROOT, "runs")
-                items = sorted(os.listdir(d)) if os.path.isdir(d) else []
-                return self._json({"runs": items[-50:]})
-            if u.path.startswith("/batch/"):
-                return self._batch_file(u.path[len("/batch/"):])
+                return self._bytes(body) if body else self._json({"error": "This run is no longer stored."}, 404)
+            if u.path == "/api/simulink/last":
+                return self._json({"key": None})
         except Exception as e:
             traceback.print_exc()
-            return self._json({"error": str(e)}, 500)
+            return self._json({"error": f"{type(e).__name__}: {e}"}, 500)
         return super().do_GET()
-
-    BATCH_TYPES = {".png": "image/png", ".pdf": "application/pdf", ".json": "application/json",
-                   ".csv": "text/csv", ".mat": "application/octet-stream"}
-
-    def _batch_file(self, rel):
-        """Serve post-run outputs (figures, tables, .mat) from ./batch."""
-        base = os.path.realpath(os.path.join(ROOT, "batch"))
-        path = os.path.realpath(os.path.join(base, rel))
-        ext = os.path.splitext(path)[1].lower()
-        if not path.startswith(base + os.sep) or ext not in self.BATCH_TYPES or not os.path.isfile(path):
-            return self._json({"error": "not found"}, 404)
-        with open(path, "rb") as f:
-            body = f.read()
-        self.send_response(200)
-        self.send_header("Content-Type", self.BATCH_TYPES[ext])
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
 
     def do_POST(self):
         u = urlparse(self.path)
         n = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(n) or b"{}")
+        local = self.client_address[0] in ("127.0.0.1", "::1")
         try:
             if u.path == "/api/run":
-                save = (body.get("sim") or {}).get("save", True)
-                return self._bytes(get_result(body, save_log=save))
+                body.pop("engine", None)
+                return self._bytes(get_result(body))
+            if u.path == "/api/matlab/edit":
+                if not local:
+                    return self._json({"error": "Code can only be opened from this computer."}, 403)
+                dev = read_json(DUT_P)["devices"].get(str(body.get("device", "")))
+                if not dev or not dev.get("file"):
+                    return self._json({"error": "This device has no code file."}, 404)
+                files = [dev["file"]] + dev.get("uses", [])
+                paths = [os.path.join(ROOT, f) for f in files]
+                DESKTOP.run(lambda eng: [eng.edit(p, nargout=0) for p in reversed(paths)])
+                return self._json({"ok": True, "state": DESKTOP.state, "file": dev["file"]})
             if u.path == "/api/simulink/open":
-                if not MATLAB_AVAILABLE:
-                    return self._json({"error": "MATLAB Engine API for Python is not installed."}, 503)
+                if not local:
+                    return self._json({"error": "Simulink can only be opened from this computer."}, 403)
                 key = body.pop("_run_key", None)
-                if key is not None and not all(c in "0123456789abcdef" for c in str(key)):
-                    return self._json({"error": "invalid key"}, 400)
                 sc = {k: v for k, v in body.items() if k != "engine"}
-                t0 = time.time()
-                slx, built = open_in_simulink(sc, key)
-                print(f"[SimRELAY] Opened {sc.get('name') or key or 'custom scenario'} in Simulink in {time.time() - t0:.1f} s "
-                      f"({'built and stored' if built else 'stored model'}: {slx}).")
-                return self._json({"ok": True, "slx": slx, "built": built})
-            if u.path == "/api/simulink/import":
-                key, rid = import_simulink_run(str(body["mat"]), body.get("cfg"))
-                return self._json({"ok": True, "key": key, "run_id": rid})
+                if key and all(c in "0123456789abcdef" for c in str(key)):
+                    p = os.path.join(RUN_CACHE, key, "scenario.json")
+                    if os.path.exists(p):
+                        sc = read_json(p)
+                os.makedirs(CACHE, exist_ok=True)
+                scp = os.path.join(CACHE, "simulink_scenario.json")
+                with open(scp, "w", encoding="utf-8") as f:
+                    json.dump(sc, f)
+                DESKTOP.run(lambda eng: eng.sr2_app_run(scp, "", "", "open", nargout=1))
+                return self._json({"ok": True, "state": DESKTOP.state, "slx": "sr2_model (built in MATLAB)", "built": True})
             if u.path == "/api/reveal":
                 key = str(body.get("key", ""))
-                if not key or not all(c in "0123456789abcdef" for c in key):
-                    return self._json({"error": "invalid key"}, 400)
-                if self.client_address[0] not in ("127.0.0.1", "::1"):
-                    return self._json({"error": "Folders can only be opened from this computer."}, 403)
+                if not key or not all(c in "0123456789abcdef" for c in key) or not local:
+                    return self._json({"error": "invalid request"}, 400)
                 return self._json({"ok": True, "folder": reveal(key)})
             if u.path == "/api/labels":
                 key = str(body["key"])
@@ -644,38 +754,22 @@ class Handler(SimpleHTTPRequestHandler):
         self._json({"error": "unknown"}, 404)
 
 
-def _jsonable(o):
-    import numpy as np
-    if isinstance(o, dict):
-        return {k: _jsonable(v) for k, v in o.items()}
-    if isinstance(o, (list, tuple)):
-        return [_jsonable(v) for v in o]
-    if isinstance(o, complex):
-        return [o.real, o.imag]
-    if isinstance(o, (np.floating, float)):
-        return float(o) if np.isfinite(o) else None
-    if isinstance(o, np.integer):
-        return int(o)
-    return o
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8034)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
-    ap.add_argument("--precompute", action="store_true", help="simulate all presets into ./cache and exit")
+    ap.add_argument("--precompute", action="store_true", help="simulate every preset in MATLAB and exit")
     a = ap.parse_args()
+    ensure_topology()
     if a.precompute:
         precompute_all()
-        print("[SimRELAY] All presets are cached.")
         return
-    threading.Thread(target=precompute_all, daemon=True).start()
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     url = f"http://{a.host}:{a.port}"
-    global SERVER_URL
-    SERVER_URL = url                     # where a run started from the Simulink Editor reports back
-    print(f"[SimRELAY] Ready at {url}  (Ctrl+C to stop)")
+    print(f"[SimRELAY 2] {url}")
+    if MATLAB_AVAILABLE:
+        threading.Thread(target=precompute_all, daemon=True).start()
     if not a.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

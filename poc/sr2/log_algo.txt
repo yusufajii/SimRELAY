@@ -1,0 +1,778 @@
+[lut1] 20/276
+[lut1] 40/276
+[lut1] 60/276
+[lut1] 80/276
+[lut1] 100/276
+[lut1] 120/276
+[lut1] 140/276
+[lut1] 160/276
+[lut1] 180/276
+[lut1] 200/276
+[lut1] 220/276
+[lut1] 240/276
+[lut1] 260/276
+[chain] lut1 built 391 s
+[lut2] none
+[lut2] SG@806
+[lut2] IBR-GFL@806
+[lut2] SG@828
+[lut2] IBR-GFL@828
+[lut2] SG@840
+[lut2] IBR-GFL@840
+[lut2] SG@848
+[lut2] IBR-GFL@848
+[lut2] SG@B03
+[lut2] IBR-GFL@B03
+[lut2] ISL@806
+[lut2] ISL@840
+[lut2] ISL@848
+[chain] lut2 built 139 s
+[poc] DS-1: 145 cases to run on 2 workers
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 2 workers.
+[poc] DS-1 PoC-002 SG@806       pen 120 812 SLG: PoU F-1,F-6  SR2 OK  (76 s)
+[poc] DS-1 PoC-109 IBR-GFL@806  pen 120 812 3PH: PoU F-6  SR2 OK  (76 s)
+[poc] DS-1 PoC-024 SG@806       pen  60 812 SLG: PoU F-1,F-6  SR2 OK  (29 s)
+[poc] DS-1 PoC-001 IBR-GFL@806  pen 120 812 SLG: PoU F-1,F-6  SR2 OK  (45 s)
+[poc] DS-1 PoC-112 SG@806       pen 120 830 SLG: PoU OK  SR2 OK  (49 s)
+[poc] DS-1 PoC-023 IBR-GFL@806  pen  60 812 SLG: PoU F-1,F-6  SR2 OK  (32 s)
+[poc] DS-1 PoC-125 SG@806       pen  60 830 SLG: PoU OK  SR2 OK  (27 s)
+[poc] DS-1 PoC-111 IBR-GFL@806  pen 120 830 SLG: PoU OK  SR2 OK  (41 s)
+[poc] DS-1 PoC-063 SG@806       pen 120 834 SLG: PoU F-3  SR2 OK  (41 s)
+[poc] DS-1 PoC-124 IBR-GFL@806  pen  60 830 SLG: PoU OK  SR2 OK  (26 s)
+[poc] DS-1 PoC-107 SG@828       pen 120 812 SLG: PoU F-6  SR2 F-6  (40 s)
+[poc] DS-1 PoC-017 IBR-GFL@828  pen 120 812 SLG: PoU F-1  SR2 F-1  (40 s)
+[poc] DS-1 PoC-108 IBR-GFL@828  pen 120 812 SLG: PoU F-6  SR2 F-6  (27 s)
+[poc] DS-1 PoC-114 SG@828       pen 120 830 SLG: PoU OK  SR2 OK  (42 s)
+[poc] DS-1 PoC-127 SG@828       pen  60 830 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-1 PoC-113 IBR-GFL@828  pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-1 PoC-126 IBR-GFL@828  pen  60 830 SLG: PoU OK  SR2 OK  (27 s)
+[poc] DS-1 PoC-074 SG@828       pen 120 834 3PH: PoU F-3  SR2 OK  (41 s)
+[poc] DS-1 PoC-078 SG@828       pen 100 834 3PH: PoU F-3  SR2 OK  (25 s)
+[poc] DS-1 PoC-062 IBR-GFL@828  pen 120 834 SLG: PoU F-3  SR2 OK  (39 s)
+[poc] DS-1 PoC-065 IBR-GFL@828  pen  60 834 SLG: PoU F-3  SR2 OK  (26 s)
+[poc] DS-1 PoC-064 SG@828       pen  60 834 SLG: PoU F-3  SR2 OK  (41 s)
+[poc] DS-1 PoC-067 IBR-GFL@828  pen 100 834 SLG: PoU F-3  SR2 OK  (26 s)
+[poc] DS-1 PoC-066 SG@828       pen 100 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] DS-1 PoC-069 IBR-GFL@828  pen  40 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] DS-1 PoC-068 SG@828       pen  40 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] DS-1 PoC-071 IBR-GFL@828  pen  80 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] DS-1 PoC-070 SG@828       pen  80 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] DS-1 PoC-073 IBR-GFL@828  pen  20 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] DS-1 PoC-072 SG@828       pen  20 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] DS-1 PoC-075 IBR-GFL@828  pen 120 848 SLG: PoU F-3  SR2 OK  (39 s)
+[poc] DS-1 PoC-076 SG@828       pen  60 848 SLG: PoU F-3  SR2 OK  (39 s)
+[poc] DS-1 PoC-077 IBR-GFL@828  pen  60 848 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] DS-1 PoC-080 SG@828       pen  40 848 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] DS-1 PoC-079 IBR-GFL@828  pen 100 848 SLG: PoU F-3  SR2 OK  (26 s)
+[poc] DS-1 PoC-027 SG@840       pen 120 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (42 s)
+[poc] DS-1 PoC-101 IBR-GFL@840  pen 120 812 3PH: PoU F-6  SR2 F-6  (40 s)
+[poc] DS-1 PoC-048 SG@840       pen 100 812 3PH: PoU F-2,F-6  SR2 F-6  (24 s)
+[poc] DS-1 PoC-028 IBR-GFL@840  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (39 s)
+[poc] DS-1 PoC-032 SG@840       pen 120 812 SLG: PoU F-2  SR2 F-2  (39 s)
+[poc] DS-1 PoC-035 IBR-GFL@840  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (24 s)
+[poc] DS-1 PoC-040 SG@840       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (24 s)
+[poc] DS-1 PoC-049 IBR-GFL@840  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] DS-1 PoC-045 SG@840       pen 100 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-1 PoC-057 IBR-GFL@840  pen  40 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-1 PoC-053 SG@840       pen  80 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] DS-1 PoC-056 SG@840       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] DS-1 PoC-131 IBR-GFL@840  pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-132 SG@840       pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-025 IBR-GFL@840  pen  40 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (39 s)
+[poc] DS-1 PoC-005 SG@840       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (38 s)
+[poc] DS-1 PoC-118 IBR-GFL@840  pen 120 B04 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-1 PoC-103 SG@840       pen 120 834 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] DS-1 PoC-102 IBR-GFL@848  pen 120 812 3PH: PoU F-6  SR2 F-6  (39 s)
+[poc] DS-1 PoC-119 SG@840       pen 120 B04 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-1 PoC-029 IBR-GFL@848  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (40 s)
+[poc] DS-1 PoC-037 IBR-GFL@848  pen 120 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-1 PoC-026 SG@848       pen 120 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (39 s)
+[poc] DS-1 PoC-050 IBR-GFL@848  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (27 s)
+[poc] DS-1 PoC-047 SG@848       pen 100 812 3PH: PoU F-2,F-6  SR2 F-6  (26 s)
+[poc] DS-1 PoC-058 IBR-GFL@848  pen  40 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] DS-1 PoC-033 SG@848       pen 120 812 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] DS-1 PoC-130 IBR-GFL@848  pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-039 SG@848       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] DS-1 PoC-046 SG@848       pen 100 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] DS-1 PoC-004 IBR-GFL@848  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (38 s)
+[poc] DS-1 PoC-054 SG@848       pen  80 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] DS-1 PoC-042 IBR-GFL@848  pen  60 830 SLG: PoU F-2  SR2 F-2,F-3  (24 s)
+[poc] DS-1 PoC-055 SG@848       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (31 s)
+[poc] DS-1 PoC-117 IBR-GFL@848  pen 120 B04 SLG: PoU OK  SR2 OK  (47 s)
+[poc] DS-1 PoC-133 SG@848       pen  60 822 SLG: PoU OK  SR2 OK  (42 s)
+[poc] DS-1 PoC-085 IBR-GFL@B03  pen 120 812 3PH: PoU NT  SR2 OK  (40 s)
+[poc] DS-1 PoC-006 SG@848       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (41 s)
+[poc] DS-1 PoC-051 IBR-GFL@B03  pen 100 812 SLG: PoU F-2  SR2 F-2  (41 s)
+[poc] DS-1 PoC-104 SG@848       pen 120 834 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] DS-1 PoC-059 IBR-GFL@B03  pen  40 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-1 PoC-081 IBR-GFL@B03  pen 120 812 SLG: PoU NT  SR2 OK  (24 s)
+[poc] DS-1 PoC-120 SG@848       pen 120 B04 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-116 IBR-GFL@B03  pen  60 812 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-1 PoC-100 SG@B03       pen 100 812 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-1 PoC-129 IBR-GFL@B03  pen 100 812 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-1 PoC-031 SG@B03       pen 120 812 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] DS-1 PoC-099 IBR-GFL@B03  pen 100 822 SLG: PoU NT  SR2 OK  (39 s)
+[poc] DS-1 PoC-044 SG@B03       pen  60 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] DS-1 PoC-093 IBR-GFL@B03  pen 120 830 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-1 PoC-052 SG@B03       pen 100 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-1 PoC-060 SG@B03       pen  40 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] DS-1 PoC-089 IBR-GFL@B03  pen 120 830 SLG: PoU NT  SR2 OK  (38 s)
+[poc] DS-1 PoC-096 SG@B03       pen 100 812 SLG: PoU NT  SR2 OK  (26 s)
+[poc] DS-1 PoC-087 IBR-GFL@B03  pen 100 834 3PH: PoU NT  SR2 OK  (38 s)
+[poc] DS-1 PoC-115 SG@B03       pen 120 812 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-1 PoC-128 SG@B03       pen  60 812 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-1 PoC-083 IBR-GFL@B03  pen 100 834 SLG: PoU NT  SR2 F-2  (38 s)
+[poc] DS-1 PoC-097 IBR-GFL@B03  pen 120 834 SLG: PoU NT  SR2 F-2  (25 s)
+[poc] DS-1 PoC-092 SG@B03       pen 100 822 SLG: PoU NT  SR2 OK  (41 s)
+[poc] DS-1 PoC-095 IBR-GFL@B03  pen 100 848 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-1 PoC-086 SG@B03       pen 120 830 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-1 PoC-091 IBR-GFL@B03  pen 100 848 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] DS-1 PoC-082 SG@B03       pen 120 830 SLG: PoU NT  SR2 OK  (40 s)
+[poc] DS-1 PoC-016 IBR-GFL@B03  pen 120 B04 3PH: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] DS-1 PoC-094 SG@B03       pen 120 834 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-1 PoC-106 IBR-GFL@B03  pen 120 B04 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] DS-1 PoC-084 SG@B03       pen 100 834 SLG: PoU NT  SR2 F-2  (39 s)
+[poc] DS-1 PoC-090 SG@B03       pen 120 834 SLG: PoU NT  SR2 F-2  (25 s)
+[poc] DS-1 PoC-007 ISL@806      pen 120 812 SLG: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-1 PoC-088 SG@B03       pen 100 848 SLG: PoU NT  SR2 F-2  (41 s)
+[poc] DS-1 PoC-021 ISL@806      pen  60 822 SLG: PoU F-1  SR2 OK  (41 s)
+[poc] DS-1 PoC-098 SG@B03       pen 120 848 SLG: PoU NT  SR2 F-2  (25 s)
+[poc] DS-1 PoC-013 ISL@806      pen 120 830 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-1 PoC-020 SG@B03       pen 120 B04 3PH: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] DS-1 PoC-121 ISL@806      pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-1 PoC-105 SG@B03       pen 120 B04 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] DS-1 PoC-010 ISL@806      pen 120 834 3PH: PoU F-1  SR2 F-1  (42 s)
+[poc] DS-1 PoC-137 none         pen   0 812 3PH: PoU OK  SR2 OK  (40 s)
+[poc] DS-1 PoC-134 ISL@806      pen  60 834 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-1 PoC-148 none         pen   0 812 3PH: PoU OK  SR2 OK  (23 s)
+[poc] DS-1 PoC-136 none         pen   0 812 SLG: PoU OK  SR2 OK  (36 s)
+[poc] DS-1 PoC-034 ISL@806      pen  60 B04 SLG: PoU F-2  SR2 OK  (39 s)
+[poc] DS-1 PoC-147 none         pen   0 812 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-1 PoC-008 ISL@840      pen 120 812 SLG: PoU F-1  SR2 F-1  (42 s)
+[poc] DS-1 PoC-144 none         pen   0 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-014 ISL@840      pen 120 830 3PH: PoU F-1  SR2 F-1  (40 s)
+[poc] DS-1 PoC-139 none         pen   0 830 3PH: PoU OK  SR2 OK  (38 s)
+[poc] DS-1 PoC-122 ISL@840      pen 120 830 SLG: PoU OK  SR2 F-2  (42 s)
+[poc] DS-1 PoC-150 none         pen   0 830 3PH: PoU OK  SR2 OK  (25 s)
+[poc] DS-1 PoC-011 ISL@840      pen 120 834 3PH: PoU F-1  SR2 OK  (40 s)
+[poc] DS-1 PoC-138 none         pen   0 830 SLG: PoU OK  SR2 OK  (37 s)
+[poc] DS-1 PoC-149 none         pen   0 830 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-1 PoC-135 ISL@840      pen  60 834 SLG: PoU OK  SR2 OK  (41 s)
+[poc] DS-1 PoC-141 none         pen   0 834 3PH: PoU OK  SR2 OK  (38 s)
+[poc] DS-1 PoC-018 ISL@840      pen  60 B04 3PH: PoU F-1  SR2 F-1  (42 s)
+[poc] DS-1 PoC-140 none         pen   0 834 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-036 ISL@840      pen  60 B04 SLG: PoU F-2  SR2 OK  (40 s)
+[poc] DS-1 PoC-143 none         pen   0 848 3PH: PoU OK  SR2 OK  (39 s)
+[poc] DS-1 PoC-009 ISL@848      pen 120 812 SLG: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-1 PoC-142 none         pen   0 848 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-1 PoC-022 ISL@848      pen  60 822 SLG: PoU F-1  SR2 OK  (40 s)
+[poc] DS-1 PoC-146 none         pen   0 B04 3PH: PoU OK  SR2 OK  (38 s)
+[poc] DS-1 PoC-015 ISL@848      pen 120 830 3PH: PoU F-1  SR2 F-1  (40 s)
+[poc] DS-1 PoC-145 none         pen   0 B04 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-1 PoC-123 ISL@848      pen 120 830 SLG: PoU OK  SR2 F-2  (41 s)
+[poc] DS-1 PoC-012 ISL@848      pen 120 834 3PH: PoU F-1  SR2 OK  (33 s)
+[poc] DS-1 PoC-019 ISL@848      pen  60 B04 3PH: PoU F-1  SR2 F-1  (35 s)
+[poc] DS-1 PoC-038 ISL@848      pen  60 B04 SLG: PoU F-2  SR2 OK  (33 s)
+[poc] DS-1 PoC-110 SG@806       pen 120 812 3PH: PoU F-6  SR2 OK  (33 s)
+[chain] DS-1: 145 runs in 46 min
+# PoC SimRELAY 2: hasil
+
+Kasus dengan rekaman BASE: 150 dari 150. Kasus statis, gangguan pada t = 0,2 s, run 1,5 s.
+
+## 1. Reproduksi kegagalan PoU di SimRELAY 2 (BASE)
+
+| Strata | Kasus | Kode PoU muncul lagi | BASE gagal (tanpa F-6) | BASE OK |
+|---|---|---|---|---|
+| F-1 | 25 | 12 | 17 | 2 |
+| F-2 | 35 | 26 | 28 | 7 |
+| F-3 | 20 | 20 | 20 | 0 |
+| NT | 20 | 15 | 17 | 3 |
+| F-6 | 10 | 10 | 0 | 0 |
+| OK | 25 | 11 | 14 | 11 |
+| A0 | 15 | 15 | 0 | 15 |
+
+## 2. Per skema (kasus yang punya rekaman BASE dan skema itu)
+
+| Skema | Tier | Kasus | Gagal (tanpa F-6) | F-1 | F-2 | F-3 | F-6 | NT | Diperbaiki | Kegagalan baru | Dependability | Security |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BASE | I | 150 | 96 (64 %) | 17 | 39 | 29 | 20 | 18 | 0 | 0 | 0.797 | 0.928 |
+| DS-1 | III | 150 | 54 (36 %) | 11 | 44 | 5 | 8 | 0 | 66 | 23 | 0.927 | 0.907 |
+
+## 3. Kasus gagal (tanpa F-6) per strata
+
+| Strata | BASE | DS-1 | DS-2 | LUT-1 | LUT-2 |
+|---|---|---|---|---|---|
+| F-1 | 17/25 | 15/25 | | | |
+| F-2 | 28/35 | 30/35 | | | |
+| F-3 | 20/20 | 0/20 | | | |
+| NT | 17/20 | 7/20 | | | |
+| F-6 | 0/10 | 0/10 | | | |
+| OK | 14/25 | 2/25 | | | |
+| A0 | 0/15 | 0/15 | | | |
+[poc] DS-2: 150 cases to run on 2 workers
+[poc] DS-2 PoC-109 IBR-GFL@806  pen 120 812 3PH: PoU F-6  SR2 OK  (53 s)
+[poc] DS-2 PoC-038 ISL@848      pen  60 B04 SLG: PoU F-2  SR2 F-2  (54 s)
+[poc] DS-2 PoC-001 IBR-GFL@806  pen 120 812 SLG: PoU F-1,F-6  SR2 OK  (41 s)
+[poc] DS-2 PoC-110 SG@806       pen 120 812 3PH: PoU F-6  SR2 OK  (42 s)
+[poc] DS-2 PoC-023 IBR-GFL@806  pen  60 812 SLG: PoU F-1,F-6  SR2 OK  (25 s)
+[poc] DS-2 PoC-002 SG@806       pen 120 812 SLG: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] DS-2 PoC-111 IBR-GFL@806  pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-2 PoC-024 SG@806       pen  60 812 SLG: PoU F-1,F-6  SR2 OK  (24 s)
+[poc] DS-2 PoC-124 IBR-GFL@806  pen  60 830 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-2 PoC-112 SG@806       pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-2 PoC-017 IBR-GFL@828  pen 120 812 SLG: PoU F-1  SR2 F-1  (39 s)
+[poc] DS-2 PoC-125 SG@806       pen  60 830 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-2 PoC-108 IBR-GFL@828  pen 120 812 SLG: PoU F-6  SR2 F-6  (27 s)
+[poc] DS-2 PoC-063 SG@806       pen 120 834 SLG: PoU F-3  SR2 F-3  (42 s)
+[poc] DS-2 PoC-113 IBR-GFL@828  pen 120 830 SLG: PoU OK  SR2 OK  (46 s)
+[poc] DS-2 PoC-107 SG@828       pen 120 812 SLG: PoU F-6  SR2 F-6  (43 s)
+[poc] DS-2 PoC-126 IBR-GFL@828  pen  60 830 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-2 PoC-114 SG@828       pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] DS-2 PoC-062 IBR-GFL@828  pen 120 834 SLG: PoU F-3  SR2 F-3  (39 s)
+[poc] DS-2 PoC-127 SG@828       pen  60 830 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-2 PoC-065 IBR-GFL@828  pen  60 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-067 IBR-GFL@828  pen 100 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-074 SG@828       pen 120 834 3PH: PoU F-3  SR2 OK  (39 s)
+[poc] DS-2 PoC-069 IBR-GFL@828  pen  40 834 SLG: PoU F-3  SR2 F-3  (24 s)
+[poc] DS-2 PoC-078 SG@828       pen 100 834 3PH: PoU F-3  SR2 OK  (24 s)
+[poc] DS-2 PoC-071 IBR-GFL@828  pen  80 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-061 SG@828       pen 120 834 SLG: PoU F-3  SR2 F-3  (40 s)
+[poc] DS-2 PoC-073 IBR-GFL@828  pen  20 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-064 SG@828       pen  60 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-075 IBR-GFL@828  pen 120 848 SLG: PoU F-3  SR2 F-3  (38 s)
+[poc] DS-2 PoC-066 SG@828       pen 100 834 SLG: PoU F-3  SR2 F-3  (24 s)
+[poc] DS-2 PoC-077 IBR-GFL@828  pen  60 848 SLG: PoU F-3  SR2 F-3  (24 s)
+[poc] DS-2 PoC-068 SG@828       pen  40 834 SLG: PoU F-3  SR2 F-3  (24 s)
+[poc] DS-2 PoC-079 IBR-GFL@828  pen 100 848 SLG: PoU F-3  SR2 F-3  (24 s)
+[poc] DS-2 PoC-070 SG@828       pen  80 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-072 SG@828       pen  20 834 SLG: PoU F-3  SR2 F-3  (25 s)
+[poc] DS-2 PoC-101 IBR-GFL@840  pen 120 812 3PH: PoU F-6  SR2 F-6  (39 s)
+[poc] DS-2 PoC-076 SG@828       pen  60 848 SLG: PoU F-3  SR2 F-3  (39 s)
+[poc] DS-2 PoC-028 IBR-GFL@840  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (39 s)
+[poc] DS-2 PoC-080 SG@828       pen  40 848 SLG: PoU F-3  SR2 F-3  (24 s)
+[poc] DS-2 PoC-035 IBR-GFL@840  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (25 s)
+[poc] DS-2 PoC-049 IBR-GFL@840  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (28 s)
+[poc] DS-2 PoC-027 SG@840       pen 120 812 3PH: PoU F-2,F-6  SR2 F-1,F-2  (42 s)
+[poc] DS-2 PoC-057 IBR-GFL@840  pen  40 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-2 PoC-048 SG@840       pen 100 812 3PH: PoU F-2,F-6  SR2 F-1,F-2,F-6  (25 s)
+[poc] DS-2 PoC-131 IBR-GFL@840  pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-032 SG@840       pen 120 812 SLG: PoU F-2  SR2 F-2  (39 s)
+[poc] DS-2 PoC-040 SG@840       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] DS-2 PoC-003 IBR-GFL@840  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2  (39 s)
+[poc] DS-2 PoC-045 SG@840       pen 100 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] DS-2 PoC-025 IBR-GFL@840  pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (24 s)
+[poc] DS-2 PoC-053 SG@840       pen  80 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] DS-2 PoC-041 IBR-GFL@840  pen  60 830 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-2 PoC-056 SG@840       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (26 s)
+[poc] DS-2 PoC-118 IBR-GFL@840  pen 120 B04 SLG: PoU OK  SR2 F-2  (41 s)
+[poc] DS-2 PoC-132 SG@840       pen  60 822 SLG: PoU OK  SR2 OK  (41 s)
+[poc] DS-2 PoC-102 IBR-GFL@848  pen 120 812 3PH: PoU F-6  SR2 F-6  (39 s)
+[poc] DS-2 PoC-005 SG@840       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (39 s)
+[poc] DS-2 PoC-029 IBR-GFL@848  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (40 s)
+[poc] DS-2 PoC-103 SG@840       pen 120 834 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] DS-2 PoC-037 IBR-GFL@848  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (25 s)
+[poc] DS-2 PoC-050 IBR-GFL@848  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (24 s)
+[poc] DS-2 PoC-119 SG@840       pen 120 B04 SLG: PoU OK  SR2 F-2  (38 s)
+[poc] DS-2 PoC-058 IBR-GFL@848  pen  40 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] DS-2 PoC-026 SG@848       pen 120 812 3PH: PoU F-2,F-6  SR2 F-1,F-2  (40 s)
+[poc] DS-2 PoC-130 IBR-GFL@848  pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-047 SG@848       pen 100 812 3PH: PoU F-2,F-6  SR2 F-1,F-2,F-6  (24 s)
+[poc] DS-2 PoC-004 IBR-GFL@848  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2  (39 s)
+[poc] DS-2 PoC-033 SG@848       pen 120 812 SLG: PoU F-2  SR2 F-2  (39 s)
+[poc] DS-2 PoC-042 IBR-GFL@848  pen  60 830 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-2 PoC-039 SG@848       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] DS-2 PoC-046 SG@848       pen 100 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-2 PoC-117 IBR-GFL@848  pen 120 B04 SLG: PoU OK  SR2 F-2  (39 s)
+[poc] DS-2 PoC-054 SG@848       pen  80 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] DS-2 PoC-085 IBR-GFL@B03  pen 120 812 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-2 PoC-055 SG@848       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (24 s)
+[poc] DS-2 PoC-030 IBR-GFL@B03  pen 120 812 SLG: PoU F-2  SR2 OK  (38 s)
+[poc] DS-2 PoC-133 SG@848       pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-043 IBR-GFL@B03  pen  60 812 SLG: PoU F-2  SR2 OK  (27 s)
+[poc] DS-2 PoC-006 SG@848       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (40 s)
+[poc] DS-2 PoC-051 IBR-GFL@B03  pen 100 812 SLG: PoU F-2  SR2 OK  (25 s)
+[poc] DS-2 PoC-059 IBR-GFL@B03  pen  40 812 SLG: PoU F-2  SR2 OK  (25 s)
+[poc] DS-2 PoC-104 SG@848       pen 120 834 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] DS-2 PoC-081 IBR-GFL@B03  pen 120 812 SLG: PoU NT  SR2 OK  (25 s)
+[poc] DS-2 PoC-120 SG@848       pen 120 B04 SLG: PoU OK  SR2 F-2  (38 s)
+[poc] DS-2 PoC-116 IBR-GFL@B03  pen  60 812 SLG: PoU OK  SR2 OK  (26 s)
+[poc] DS-2 PoC-129 IBR-GFL@B03  pen 100 812 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-2 PoC-100 SG@B03       pen 100 812 3PH: PoU NT  SR2 OK  (41 s)
+[poc] DS-2 PoC-099 IBR-GFL@B03  pen 100 822 SLG: PoU NT  SR2 OK  (39 s)
+[poc] DS-2 PoC-031 SG@B03       pen 120 812 SLG: PoU F-2  SR2 OK  (38 s)
+[poc] DS-2 PoC-044 SG@B03       pen  60 812 SLG: PoU F-2  SR2 OK  (25 s)
+[poc] DS-2 PoC-093 IBR-GFL@B03  pen 120 830 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-2 PoC-052 SG@B03       pen 100 812 SLG: PoU F-2  SR2 OK  (25 s)
+[poc] DS-2 PoC-089 IBR-GFL@B03  pen 120 830 SLG: PoU NT  SR2 OK  (38 s)
+[poc] DS-2 PoC-060 SG@B03       pen  40 812 SLG: PoU F-2  SR2 OK  (24 s)
+[poc] DS-2 PoC-096 SG@B03       pen 100 812 SLG: PoU NT  SR2 OK  (25 s)
+[poc] DS-2 PoC-087 IBR-GFL@B03  pen 100 834 3PH: PoU NT  SR2 OK  (39 s)
+[poc] DS-2 PoC-115 SG@B03       pen 120 812 SLG: PoU OK  SR2 OK  (26 s)
+[poc] DS-2 PoC-083 IBR-GFL@B03  pen 100 834 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] DS-2 PoC-128 SG@B03       pen  60 812 SLG: PoU OK  SR2 OK  (25 s)
+[poc] DS-2 PoC-097 IBR-GFL@B03  pen 120 834 SLG: PoU NT  SR2 F-2  (26 s)
+[poc] DS-2 PoC-092 SG@B03       pen 100 822 SLG: PoU NT  SR2 OK  (40 s)
+[poc] DS-2 PoC-095 IBR-GFL@B03  pen 100 848 3PH: PoU NT  SR2 OK  (42 s)
+[poc] DS-2 PoC-086 SG@B03       pen 120 830 3PH: PoU NT  SR2 OK  (42 s)
+[poc] DS-2 PoC-091 IBR-GFL@B03  pen 100 848 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] DS-2 PoC-082 SG@B03       pen 120 830 SLG: PoU NT  SR2 OK  (40 s)
+[poc] DS-2 PoC-016 IBR-GFL@B03  pen 120 B04 3PH: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] DS-2 PoC-094 SG@B03       pen 120 834 3PH: PoU NT  SR2 OK  (40 s)
+[poc] DS-2 PoC-106 IBR-GFL@B03  pen 120 B04 SLG: PoU F-6  SR2 OK  (40 s)
+[poc] DS-2 PoC-084 SG@B03       pen 100 834 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] DS-2 PoC-007 ISL@806      pen 120 812 SLG: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-2 PoC-090 SG@B03       pen 120 834 SLG: PoU NT  SR2 F-2  (26 s)
+[poc] DS-2 PoC-021 ISL@806      pen  60 822 SLG: PoU F-1  SR2 OK  (41 s)
+[poc] DS-2 PoC-088 SG@B03       pen 100 848 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] DS-2 PoC-098 SG@B03       pen 120 848 SLG: PoU NT  SR2 F-2  (25 s)
+[poc] DS-2 PoC-013 ISL@806      pen 120 830 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-2 PoC-020 SG@B03       pen 120 B04 3PH: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] DS-2 PoC-121 ISL@806      pen 120 830 SLG: PoU OK  SR2 F-1  (41 s)
+[poc] DS-2 PoC-105 SG@B03       pen 120 B04 SLG: PoU F-6  SR2 OK  (40 s)
+[poc] DS-2 PoC-010 ISL@806      pen 120 834 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-2 PoC-137 none         pen   0 812 3PH: PoU OK  SR2 OK  (40 s)
+[poc] DS-2 PoC-134 ISL@806      pen  60 834 SLG: PoU OK  SR2 F-1  (41 s)
+[poc] DS-2 PoC-148 none         pen   0 812 3PH: PoU OK  SR2 OK  (24 s)
+[poc] DS-2 PoC-034 ISL@806      pen  60 B04 SLG: PoU F-2  SR2 OK  (46 s)
+[poc] DS-2 PoC-136 none         pen   0 812 SLG: PoU OK  SR2 OK  (44 s)
+[poc] DS-2 PoC-147 none         pen   0 812 SLG: PoU OK  SR2 OK  (26 s)
+[poc] DS-2 PoC-008 ISL@840      pen 120 812 SLG: PoU F-1  SR2 F-1  (43 s)
+[poc] DS-2 PoC-144 none         pen   0 822 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-2 PoC-014 ISL@840      pen 120 830 3PH: PoU F-1  SR2 F-1  (42 s)
+[poc] DS-2 PoC-139 none         pen   0 830 3PH: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-122 ISL@840      pen 120 830 SLG: PoU OK  SR2 F-1  (40 s)
+[poc] DS-2 PoC-150 none         pen   0 830 3PH: PoU OK  SR2 OK  (24 s)
+[poc] DS-2 PoC-011 ISL@840      pen 120 834 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-2 PoC-138 none         pen   0 830 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-2 PoC-149 none         pen   0 830 SLG: PoU OK  SR2 OK  (24 s)
+[poc] DS-2 PoC-135 ISL@840      pen  60 834 SLG: PoU OK  SR2 F-1  (40 s)
+[poc] DS-2 PoC-141 none         pen   0 834 3PH: PoU OK  SR2 OK  (38 s)
+[poc] DS-2 PoC-018 ISL@840      pen  60 B04 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-2 PoC-140 none         pen   0 834 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-2 PoC-036 ISL@840      pen  60 B04 SLG: PoU F-2  SR2 F-2  (41 s)
+[poc] DS-2 PoC-143 none         pen   0 848 3PH: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-009 ISL@848      pen 120 812 SLG: PoU F-1  SR2 F-1  (41 s)
+[poc] DS-2 PoC-142 none         pen   0 848 SLG: PoU OK  SR2 OK  (38 s)
+[poc] DS-2 PoC-022 ISL@848      pen  60 822 SLG: PoU F-1  SR2 OK  (42 s)
+[poc] DS-2 PoC-146 none         pen   0 B04 3PH: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-015 ISL@848      pen 120 830 3PH: PoU F-1  SR2 F-1  (42 s)
+[poc] DS-2 PoC-145 none         pen   0 B04 SLG: PoU OK  SR2 OK  (39 s)
+[poc] DS-2 PoC-123 ISL@848      pen 120 830 SLG: PoU OK  SR2 F-1  (35 s)
+[poc] DS-2 PoC-012 ISL@848      pen 120 834 3PH: PoU F-1  SR2 F-1  (34 s)
+[poc] DS-2 PoC-019 ISL@848      pen  60 B04 3PH: PoU F-1  SR2 F-1  (34 s)
+[chain] DS-2: 150 runs in 44 min
+# PoC SimRELAY 2: hasil
+
+Kasus dengan rekaman BASE: 150 dari 150. Kasus statis, gangguan pada t = 0,2 s, run 1,5 s.
+
+## 1. Reproduksi kegagalan PoU di SimRELAY 2 (BASE)
+
+| Strata | Kasus | Kode PoU muncul lagi | BASE gagal (tanpa F-6) | BASE OK |
+|---|---|---|---|---|
+| F-1 | 25 | 12 | 17 | 2 |
+| F-2 | 35 | 26 | 28 | 7 |
+| F-3 | 20 | 20 | 20 | 0 |
+| NT | 20 | 15 | 17 | 3 |
+| F-6 | 10 | 10 | 0 | 0 |
+| OK | 25 | 11 | 14 | 11 |
+| A0 | 15 | 15 | 0 | 15 |
+
+## 2. Per skema (kasus yang punya rekaman BASE dan skema itu)
+
+| Skema | Tier | Kasus | Gagal (tanpa F-6) | F-1 | F-2 | F-3 | F-6 | NT | Diperbaiki | Kegagalan baru | Dependability | Security |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BASE | I | 150 | 96 (64 %) | 17 | 39 | 29 | 20 | 18 | 0 | 0 | 0.797 | 0.928 |
+| DS-1 | III | 150 | 54 (36 %) | 11 | 44 | 5 | 8 | 0 | 66 | 23 | 0.927 | 0.907 |
+| DS-2 | III | 150 | 77 (51 %) | 23 | 42 | 18 | 6 | 0 | 33 | 13 | 0.887 | 0.923 |
+
+## 3. Kasus gagal (tanpa F-6) per strata
+
+| Strata | BASE | DS-1 | DS-2 | LUT-1 | LUT-2 |
+|---|---|---|---|---|---|
+| F-1 | 17/25 | 15/25 | 17/25 | | |
+| F-2 | 28/35 | 30/35 | 26/35 | | |
+| F-3 | 20/20 | 0/20 | 18/20 | | |
+| NT | 17/20 | 7/20 | 7/20 | | |
+| F-6 | 0/10 | 0/10 | 0/10 | | |
+| OK | 14/25 | 2/25 | 9/25 | | |
+| A0 | 0/15 | 0/15 | 0/15 | | |
+[poc] LUT-1: 150 cases to run on 2 workers
+[poc] LUT-1 PoC-109 IBR-GFL@806  pen 120 812 3PH: PoU F-6  SR2 F-6  (42 s)
+[poc] LUT-1 PoC-038 ISL@848      pen  60 B04 SLG: PoU F-2  SR2 F-2  (43 s)
+[poc] LUT-1 PoC-001 IBR-GFL@806  pen 120 812 SLG: PoU F-1,F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-110 SG@806       pen 120 812 3PH: PoU F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-023 IBR-GFL@806  pen  60 812 SLG: PoU F-1,F-6  SR2 F-6  (21 s)
+[poc] LUT-1 PoC-002 SG@806       pen 120 812 SLG: PoU F-1,F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-111 IBR-GFL@806  pen 120 830 SLG: PoU OK  SR2 OK  (35 s)
+[poc] LUT-1 PoC-024 SG@806       pen  60 812 SLG: PoU F-1,F-6  SR2 F-6  (20 s)
+[poc] LUT-1 PoC-124 IBR-GFL@806  pen  60 830 SLG: PoU OK  SR2 OK  (22 s)
+[poc] LUT-1 PoC-112 SG@806       pen 120 830 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-017 IBR-GFL@828  pen 120 812 SLG: PoU F-1  SR2 F-1  (35 s)
+[poc] LUT-1 PoC-125 SG@806       pen  60 830 SLG: PoU OK  SR2 OK  (20 s)
+[poc] LUT-1 PoC-108 IBR-GFL@828  pen 120 812 SLG: PoU F-6  SR2 F-6  (21 s)
+[poc] LUT-1 PoC-063 SG@806       pen 120 834 SLG: PoU F-3  SR2 OK  (37 s)
+[poc] LUT-1 PoC-113 IBR-GFL@828  pen 120 830 SLG: PoU OK  SR2 OK  (37 s)
+[poc] LUT-1 PoC-107 SG@828       pen 120 812 SLG: PoU F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-126 IBR-GFL@828  pen  60 830 SLG: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-114 SG@828       pen 120 830 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-062 IBR-GFL@828  pen 120 834 SLG: PoU F-3  SR2 F-3  (35 s)
+[poc] LUT-1 PoC-127 SG@828       pen  60 830 SLG: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-065 IBR-GFL@828  pen  60 834 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-067 IBR-GFL@828  pen 100 834 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-074 SG@828       pen 120 834 3PH: PoU F-3  SR2 F-3  (35 s)
+[poc] LUT-1 PoC-069 IBR-GFL@828  pen  40 834 SLG: PoU F-3  SR2 F-3  (20 s)
+[poc] LUT-1 PoC-078 SG@828       pen 100 834 3PH: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-071 IBR-GFL@828  pen  80 834 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-073 IBR-GFL@828  pen  20 834 SLG: PoU F-3  SR2 OK  (20 s)
+[poc] LUT-1 PoC-061 SG@828       pen 120 834 SLG: PoU F-3  SR2 F-3  (35 s)
+[poc] LUT-1 PoC-064 SG@828       pen  60 834 SLG: PoU F-3  SR2 F-3  (22 s)
+[poc] LUT-1 PoC-075 IBR-GFL@828  pen 120 848 SLG: PoU F-3  SR2 F-3  (36 s)
+[poc] LUT-1 PoC-066 SG@828       pen 100 834 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-077 IBR-GFL@828  pen  60 848 SLG: PoU F-3  SR2 F-3  (22 s)
+[poc] LUT-1 PoC-068 SG@828       pen  40 834 SLG: PoU F-3  SR2 F-3  (22 s)
+[poc] LUT-1 PoC-079 IBR-GFL@828  pen 100 848 SLG: PoU F-3  SR2 F-3  (20 s)
+[poc] LUT-1 PoC-070 SG@828       pen  80 834 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-072 SG@828       pen  20 834 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-101 IBR-GFL@840  pen 120 812 3PH: PoU F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-076 SG@828       pen  60 848 SLG: PoU F-3  SR2 F-3  (36 s)
+[poc] LUT-1 PoC-028 IBR-GFL@840  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (35 s)
+[poc] LUT-1 PoC-080 SG@828       pen  40 848 SLG: PoU F-3  SR2 F-3  (21 s)
+[poc] LUT-1 PoC-035 IBR-GFL@840  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (21 s)
+[poc] LUT-1 PoC-049 IBR-GFL@840  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-027 SG@840       pen 120 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (35 s)
+[poc] LUT-1 PoC-057 IBR-GFL@840  pen  40 812 SLG: PoU F-2  SR2 F-2  (20 s)
+[poc] LUT-1 PoC-048 SG@840       pen 100 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (23 s)
+[poc] LUT-1 PoC-131 IBR-GFL@840  pen  60 822 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-032 SG@840       pen 120 812 SLG: PoU F-2  SR2 F-2  (36 s)
+[poc] LUT-1 PoC-040 SG@840       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (20 s)
+[poc] LUT-1 PoC-003 IBR-GFL@840  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (35 s)
+[poc] LUT-1 PoC-045 SG@840       pen 100 812 SLG: PoU F-2  SR2 F-2  (20 s)
+[poc] LUT-1 PoC-025 IBR-GFL@840  pen  40 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (20 s)
+[poc] LUT-1 PoC-053 SG@840       pen  80 812 SLG: PoU F-2  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-041 IBR-GFL@840  pen  60 830 SLG: PoU F-2  SR2 F-2,F-3  (21 s)
+[poc] LUT-1 PoC-056 SG@840       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (22 s)
+[poc] LUT-1 PoC-118 IBR-GFL@840  pen 120 B04 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-132 SG@840       pen  60 822 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-102 IBR-GFL@848  pen 120 812 3PH: PoU F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-005 SG@840       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (37 s)
+[poc] LUT-1 PoC-029 IBR-GFL@848  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (37 s)
+[poc] LUT-1 PoC-103 SG@840       pen 120 834 SLG: PoU F-6  SR2 F-6  (34 s)
+[poc] LUT-1 PoC-037 IBR-GFL@848  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (20 s)
+[poc] LUT-1 PoC-050 IBR-GFL@848  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-119 SG@840       pen 120 B04 SLG: PoU OK  SR2 F-2  (35 s)
+[poc] LUT-1 PoC-058 IBR-GFL@848  pen  40 812 SLG: PoU F-2  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-026 SG@848       pen 120 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (36 s)
+[poc] LUT-1 PoC-130 IBR-GFL@848  pen  60 822 SLG: PoU OK  SR2 OK  (35 s)
+[poc] LUT-1 PoC-047 SG@848       pen 100 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (22 s)
+[poc] LUT-1 PoC-004 IBR-GFL@848  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (36 s)
+[poc] LUT-1 PoC-033 SG@848       pen 120 812 SLG: PoU F-2  SR2 F-2  (35 s)
+[poc] LUT-1 PoC-042 IBR-GFL@848  pen  60 830 SLG: PoU F-2  SR2 F-2,F-3  (22 s)
+[poc] LUT-1 PoC-039 SG@848       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] LUT-1 PoC-117 IBR-GFL@848  pen 120 B04 SLG: PoU OK  SR2 OK  (37 s)
+[poc] LUT-1 PoC-046 SG@848       pen 100 812 SLG: PoU F-2  SR2 F-2  (22 s)
+[poc] LUT-1 PoC-054 SG@848       pen  80 812 SLG: PoU F-2  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-085 IBR-GFL@B03  pen 120 812 3PH: PoU NT  SR2 OK  (37 s)
+[poc] LUT-1 PoC-055 SG@848       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (23 s)
+[poc] LUT-1 PoC-030 IBR-GFL@B03  pen 120 812 SLG: PoU F-2  SR2 F-2  (35 s)
+[poc] LUT-1 PoC-133 SG@848       pen  60 822 SLG: PoU OK  SR2 OK  (35 s)
+[poc] LUT-1 PoC-043 IBR-GFL@B03  pen  60 812 SLG: PoU F-2  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-051 IBR-GFL@B03  pen 100 812 SLG: PoU F-2  SR2 F-2  (20 s)
+[poc] LUT-1 PoC-006 SG@848       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (34 s)
+[poc] LUT-1 PoC-059 IBR-GFL@B03  pen  40 812 SLG: PoU F-2  SR2 OK  (22 s)
+[poc] LUT-1 PoC-104 SG@848       pen 120 834 SLG: PoU F-6  SR2 F-6  (35 s)
+[poc] LUT-1 PoC-081 IBR-GFL@B03  pen 120 812 SLG: PoU NT  SR2 OK  (21 s)
+[poc] LUT-1 PoC-116 IBR-GFL@B03  pen  60 812 SLG: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-120 SG@848       pen 120 B04 SLG: PoU OK  SR2 F-2  (35 s)
+[poc] LUT-1 PoC-129 IBR-GFL@B03  pen 100 812 SLG: PoU OK  SR2 OK  (22 s)
+[poc] LUT-1 PoC-100 SG@B03       pen 100 812 3PH: PoU NT  SR2 OK  (36 s)
+[poc] LUT-1 PoC-099 IBR-GFL@B03  pen 100 822 SLG: PoU NT  SR2 OK  (37 s)
+[poc] LUT-1 PoC-031 SG@B03       pen 120 812 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] LUT-1 PoC-093 IBR-GFL@B03  pen 120 830 3PH: PoU NT  SR2 OK  (40 s)
+[poc] LUT-1 PoC-044 SG@B03       pen  60 812 SLG: PoU F-2  SR2 F-2  (23 s)
+[poc] LUT-1 PoC-052 SG@B03       pen 100 812 SLG: PoU F-2  SR2 F-2  (21 s)
+[poc] LUT-1 PoC-089 IBR-GFL@B03  pen 120 830 SLG: PoU NT  SR2 F-2,F-3  (35 s)
+[poc] LUT-1 PoC-060 SG@B03       pen  40 812 SLG: PoU F-2  SR2 F-2  (22 s)
+[poc] LUT-1 PoC-087 IBR-GFL@B03  pen 100 834 3PH: PoU NT  SR2 OK  (35 s)
+[poc] LUT-1 PoC-096 SG@B03       pen 100 812 SLG: PoU NT  SR2 OK  (21 s)
+[poc] LUT-1 PoC-115 SG@B03       pen 120 812 SLG: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-083 IBR-GFL@B03  pen 100 834 SLG: PoU NT  SR2 F-2,F-3  (35 s)
+[poc] LUT-1 PoC-128 SG@B03       pen  60 812 SLG: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-097 IBR-GFL@B03  pen 120 834 SLG: PoU NT  SR2 F-2,F-3  (21 s)
+[poc] LUT-1 PoC-092 SG@B03       pen 100 822 SLG: PoU NT  SR2 OK  (37 s)
+[poc] LUT-1 PoC-095 IBR-GFL@B03  pen 100 848 3PH: PoU NT  SR2 OK  (36 s)
+[poc] LUT-1 PoC-086 SG@B03       pen 120 830 3PH: PoU NT  SR2 OK  (36 s)
+[poc] LUT-1 PoC-091 IBR-GFL@B03  pen 100 848 SLG: PoU NT  SR2 F-2,F-3  (35 s)
+[poc] LUT-1 PoC-082 SG@B03       pen 120 830 SLG: PoU NT  SR2 F-2,F-3  (36 s)
+[poc] LUT-1 PoC-016 IBR-GFL@B03  pen 120 B04 3PH: PoU F-1,F-6  SR2 F-1,F-6  (36 s)
+[poc] LUT-1 PoC-094 SG@B03       pen 120 834 3PH: PoU NT  SR2 OK  (37 s)
+[poc] LUT-1 PoC-106 IBR-GFL@B03  pen 120 B04 SLG: PoU F-6  SR2 F-6  (36 s)
+[poc] LUT-1 PoC-084 SG@B03       pen 100 834 SLG: PoU NT  SR2 F-2  (35 s)
+[poc] LUT-1 PoC-007 ISL@806      pen 120 812 SLG: PoU F-1  SR2 F-1  (36 s)
+[poc] LUT-1 PoC-090 SG@B03       pen 120 834 SLG: PoU NT  SR2 F-2,F-3  (22 s)
+[poc] LUT-1 PoC-021 ISL@806      pen  60 822 SLG: PoU F-1  SR2 OK  (37 s)
+[poc] LUT-1 PoC-088 SG@B03       pen 100 848 SLG: PoU NT  SR2 F-2  (38 s)
+[poc] LUT-1 PoC-098 SG@B03       pen 120 848 SLG: PoU NT  SR2 F-2,F-3  (22 s)
+[poc] LUT-1 PoC-013 ISL@806      pen 120 830 3PH: PoU F-1  SR2 OK  (39 s)
+[poc] LUT-1 PoC-020 SG@B03       pen 120 B04 3PH: PoU F-1,F-6  SR2 F-6  (35 s)
+[poc] LUT-1 PoC-121 ISL@806      pen 120 830 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-105 SG@B03       pen 120 B04 SLG: PoU F-6  SR2 F-6  (35 s)
+[poc] LUT-1 PoC-010 ISL@806      pen 120 834 3PH: PoU F-1  SR2 F-3  (37 s)
+[poc] LUT-1 PoC-137 none         pen   0 812 3PH: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-134 ISL@806      pen  60 834 SLG: PoU OK  SR2 F-3  (36 s)
+[poc] LUT-1 PoC-148 none         pen   0 812 3PH: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-034 ISL@806      pen  60 B04 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] LUT-1 PoC-136 none         pen   0 812 SLG: PoU OK  SR2 OK  (38 s)
+[poc] LUT-1 PoC-147 none         pen   0 812 SLG: PoU OK  SR2 OK  (21 s)
+[poc] LUT-1 PoC-008 ISL@840      pen 120 812 SLG: PoU F-1  SR2 F-1  (37 s)
+[poc] LUT-1 PoC-144 none         pen   0 822 SLG: PoU OK  SR2 OK  (34 s)
+[poc] LUT-1 PoC-014 ISL@840      pen 120 830 3PH: PoU F-1  SR2 F-2,F-3,F-6  (38 s)
+[poc] LUT-1 PoC-139 none         pen   0 830 3PH: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-122 ISL@840      pen 120 830 SLG: PoU OK  SR2 F-2  (36 s)
+[poc] LUT-1 PoC-150 none         pen   0 830 3PH: PoU OK  SR2 F-1,F-3  (22 s)
+[poc] LUT-1 PoC-011 ISL@840      pen 120 834 3PH: PoU F-1  SR2 F-2,F-3,F-6  (38 s)
+[poc] LUT-1 PoC-138 none         pen   0 830 SLG: PoU OK  SR2 F-3  (35 s)
+[poc] LUT-1 PoC-149 none         pen   0 830 SLG: PoU OK  SR2 F-3  (20 s)
+[poc] LUT-1 PoC-135 ISL@840      pen  60 834 SLG: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-141 none         pen   0 834 3PH: PoU OK  SR2 OK  (34 s)
+[poc] LUT-1 PoC-018 ISL@840      pen  60 B04 3PH: PoU F-1  SR2 F-1  (37 s)
+[poc] LUT-1 PoC-140 none         pen   0 834 SLG: PoU OK  SR2 F-3  (35 s)
+[poc] LUT-1 PoC-036 ISL@840      pen  60 B04 SLG: PoU F-2  SR2 F-2  (37 s)
+[poc] LUT-1 PoC-143 none         pen   0 848 3PH: PoU OK  SR2 OK  (36 s)
+[poc] LUT-1 PoC-009 ISL@848      pen 120 812 SLG: PoU F-1  SR2 F-1  (38 s)
+[poc] LUT-1 PoC-142 none         pen   0 848 SLG: PoU OK  SR2 F-3  (35 s)
+[poc] LUT-1 PoC-022 ISL@848      pen  60 822 SLG: PoU F-1  SR2 OK  (37 s)
+[poc] LUT-1 PoC-146 none         pen   0 B04 3PH: PoU OK  SR2 OK  (35 s)
+[poc] LUT-1 PoC-015 ISL@848      pen 120 830 3PH: PoU F-1  SR2 F-2,F-3,F-6  (37 s)
+[poc] LUT-1 PoC-145 none         pen   0 B04 SLG: PoU OK  SR2 OK  (35 s)
+[poc] LUT-1 PoC-123 ISL@848      pen 120 830 SLG: PoU OK  SR2 F-2  (34 s)
+[poc] LUT-1 PoC-012 ISL@848      pen 120 834 3PH: PoU F-1  SR2 F-2,F-3,F-6  (32 s)
+[poc] LUT-1 PoC-019 ISL@848      pen  60 B04 3PH: PoU F-1  SR2 F-1  (30 s)
+[chain] LUT-1: 150 runs in 39 min
+# PoC SimRELAY 2: hasil
+
+Kasus dengan rekaman BASE: 150 dari 150. Kasus statis, gangguan pada t = 0,2 s, run 1,5 s.
+
+## 1. Reproduksi kegagalan PoU di SimRELAY 2 (BASE)
+
+| Strata | Kasus | Kode PoU muncul lagi | BASE gagal (tanpa F-6) | BASE OK |
+|---|---|---|---|---|
+| F-1 | 25 | 12 | 17 | 2 |
+| F-2 | 35 | 26 | 28 | 7 |
+| F-3 | 20 | 20 | 20 | 0 |
+| NT | 20 | 15 | 17 | 3 |
+| F-6 | 10 | 10 | 0 | 0 |
+| OK | 25 | 11 | 14 | 11 |
+| A0 | 15 | 15 | 0 | 15 |
+
+## 2. Per skema (kasus yang punya rekaman BASE dan skema itu)
+
+| Skema | Tier | Kasus | Gagal (tanpa F-6) | F-1 | F-2 | F-3 | F-6 | NT | Diperbaiki | Kegagalan baru | Dependability | Security |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BASE | I | 150 | 96 (64 %) | 17 | 39 | 29 | 20 | 18 | 0 | 0 | 0.797 | 0.928 |
+| DS-1 | III | 150 | 54 (36 %) | 11 | 44 | 5 | 8 | 0 | 66 | 23 | 0.927 | 0.907 |
+| DS-2 | III | 150 | 77 (51 %) | 23 | 42 | 18 | 6 | 0 | 33 | 13 | 0.887 | 0.923 |
+| LUT-1 | II | 150 | 88 (59 %) | 10 | 56 | 43 | 24 | 0 | 39 | 45 | 0.893 | 0.859 |
+
+## 3. Kasus gagal (tanpa F-6) per strata
+
+| Strata | BASE | DS-1 | DS-2 | LUT-1 | LUT-2 |
+|---|---|---|---|---|---|
+| F-1 | 17/25 | 15/25 | 17/25 | 17/25 | |
+| F-2 | 28/35 | 30/35 | 26/35 | 34/35 | |
+| F-3 | 20/20 | 0/20 | 18/20 | 18/20 | |
+| NT | 17/20 | 7/20 | 7/20 | 9/20 | |
+| F-6 | 0/10 | 0/10 | 0/10 | 0/10 | |
+| OK | 14/25 | 2/25 | 9/25 | 5/25 | |
+| A0 | 0/15 | 0/15 | 0/15 | 5/15 | |
+[poc] LUT-2: 150 cases to run on 2 workers
+[poc] LUT-2 PoC-109 IBR-GFL@806  pen 120 812 3PH: PoU F-6  SR2 OK  (46 s)
+[poc] LUT-2 PoC-038 ISL@848      pen  60 B04 SLG: PoU F-2  SR2 F-2  (47 s)
+[poc] LUT-2 PoC-001 IBR-GFL@806  pen 120 812 SLG: PoU F-1,F-6  SR2 OK  (39 s)
+[poc] LUT-2 PoC-110 SG@806       pen 120 812 3PH: PoU F-6  SR2 OK  (40 s)
+[poc] LUT-2 PoC-023 IBR-GFL@806  pen  60 812 SLG: PoU F-1,F-6  SR2 OK  (26 s)
+[poc] LUT-2 PoC-002 SG@806       pen 120 812 SLG: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] LUT-2 PoC-111 IBR-GFL@806  pen 120 830 SLG: PoU OK  SR2 OK  (38 s)
+[poc] LUT-2 PoC-024 SG@806       pen  60 812 SLG: PoU F-1,F-6  SR2 OK  (24 s)
+[poc] LUT-2 PoC-124 IBR-GFL@806  pen  60 830 SLG: PoU OK  SR2 OK  (26 s)
+[poc] LUT-2 PoC-112 SG@806       pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] LUT-2 PoC-017 IBR-GFL@828  pen 120 812 SLG: PoU F-1  SR2 F-1  (39 s)
+[poc] LUT-2 PoC-125 SG@806       pen  60 830 SLG: PoU OK  SR2 OK  (25 s)
+[poc] LUT-2 PoC-108 IBR-GFL@828  pen 120 812 SLG: PoU F-6  SR2 F-6  (25 s)
+[poc] LUT-2 PoC-063 SG@806       pen 120 834 SLG: PoU F-3  SR2 OK  (41 s)
+[poc] LUT-2 PoC-113 IBR-GFL@828  pen 120 830 SLG: PoU OK  SR2 OK  (42 s)
+[poc] LUT-2 PoC-107 SG@828       pen 120 812 SLG: PoU F-6  SR2 F-6  (39 s)
+[poc] LUT-2 PoC-126 IBR-GFL@828  pen  60 830 SLG: PoU OK  SR2 OK  (26 s)
+[poc] LUT-2 PoC-114 SG@828       pen 120 830 SLG: PoU OK  SR2 OK  (40 s)
+[poc] LUT-2 PoC-062 IBR-GFL@828  pen 120 834 SLG: PoU F-3  SR2 OK  (38 s)
+[poc] LUT-2 PoC-127 SG@828       pen  60 830 SLG: PoU OK  SR2 OK  (24 s)
+[poc] LUT-2 PoC-065 IBR-GFL@828  pen  60 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] LUT-2 PoC-067 IBR-GFL@828  pen 100 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] LUT-2 PoC-074 SG@828       pen 120 834 3PH: PoU F-3  SR2 OK  (39 s)
+[poc] LUT-2 PoC-069 IBR-GFL@828  pen  40 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] LUT-2 PoC-078 SG@828       pen 100 834 3PH: PoU F-3  SR2 OK  (24 s)
+[poc] LUT-2 PoC-071 IBR-GFL@828  pen  80 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] LUT-2 PoC-061 SG@828       pen 120 834 SLG: PoU F-3  SR2 OK  (40 s)
+[poc] LUT-2 PoC-073 IBR-GFL@828  pen  20 834 SLG: PoU F-3  SR2 OK  (26 s)
+[poc] LUT-2 PoC-064 SG@828       pen  60 834 SLG: PoU F-3  SR2 OK  (26 s)
+[poc] LUT-2 PoC-075 IBR-GFL@828  pen 120 848 SLG: PoU F-3  SR2 OK  (39 s)
+[poc] LUT-2 PoC-066 SG@828       pen 100 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] LUT-2 PoC-077 IBR-GFL@828  pen  60 848 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] LUT-2 PoC-068 SG@828       pen  40 834 SLG: PoU F-3  SR2 OK  (24 s)
+[poc] LUT-2 PoC-079 IBR-GFL@828  pen 100 848 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] LUT-2 PoC-070 SG@828       pen  80 834 SLG: PoU F-3  SR2 OK  (26 s)
+[poc] LUT-2 PoC-072 SG@828       pen  20 834 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] LUT-2 PoC-101 IBR-GFL@840  pen 120 812 3PH: PoU F-6  SR2 F-6  (39 s)
+[poc] LUT-2 PoC-076 SG@828       pen  60 848 SLG: PoU F-3  SR2 OK  (39 s)
+[poc] LUT-2 PoC-028 IBR-GFL@840  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (39 s)
+[poc] LUT-2 PoC-080 SG@828       pen  40 848 SLG: PoU F-3  SR2 OK  (25 s)
+[poc] LUT-2 PoC-035 IBR-GFL@840  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (24 s)
+[poc] LUT-2 PoC-049 IBR-GFL@840  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-027 SG@840       pen 120 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (40 s)
+[poc] LUT-2 PoC-057 IBR-GFL@840  pen  40 812 SLG: PoU F-2  SR2 F-2  (27 s)
+[poc] LUT-2 PoC-048 SG@840       pen 100 812 3PH: PoU F-2,F-6  SR2 F-6  (26 s)
+[poc] LUT-2 PoC-131 IBR-GFL@840  pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-032 SG@840       pen 120 812 SLG: PoU F-2  SR2 F-2  (39 s)
+[poc] LUT-2 PoC-040 SG@840       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-003 IBR-GFL@840  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2  (38 s)
+[poc] LUT-2 PoC-045 SG@840       pen 100 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-025 IBR-GFL@840  pen  40 830 SLG: PoU F-1,F-2  SR2 F-2,F-3  (25 s)
+[poc] LUT-2 PoC-053 SG@840       pen  80 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-041 IBR-GFL@840  pen  60 830 SLG: PoU F-2  SR2 F-6  (25 s)
+[poc] LUT-2 PoC-056 SG@840       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-118 IBR-GFL@840  pen 120 B04 SLG: PoU OK  SR2 OK  (40 s)
+[poc] LUT-2 PoC-132 SG@840       pen  60 822 SLG: PoU OK  SR2 OK  (41 s)
+[poc] LUT-2 PoC-102 IBR-GFL@848  pen 120 812 3PH: PoU F-6  SR2 F-6  (40 s)
+[poc] LUT-2 PoC-005 SG@840       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (41 s)
+[poc] LUT-2 PoC-029 IBR-GFL@848  pen 120 812 SLG: PoU F-2,F-6  SR2 F-2  (41 s)
+[poc] LUT-2 PoC-103 SG@840       pen 120 834 SLG: PoU F-6  SR2 OK  (38 s)
+[poc] LUT-2 PoC-037 IBR-GFL@848  pen 120 812 SLG: PoU F-2  SR2 F-1,F-2  (24 s)
+[poc] LUT-2 PoC-050 IBR-GFL@848  pen 100 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-119 SG@840       pen 120 B04 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-058 IBR-GFL@848  pen  40 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-026 SG@848       pen 120 812 3PH: PoU F-2,F-6  SR2 F-2,F-6  (41 s)
+[poc] LUT-2 PoC-130 IBR-GFL@848  pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-047 SG@848       pen 100 812 3PH: PoU F-2,F-6  SR2 F-6  (25 s)
+[poc] LUT-2 PoC-004 IBR-GFL@848  pen  60 830 SLG: PoU F-1,F-2  SR2 F-2  (41 s)
+[poc] LUT-2 PoC-033 SG@848       pen 120 812 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] LUT-2 PoC-042 IBR-GFL@848  pen  60 830 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] LUT-2 PoC-039 SG@848       pen  60 812 SLG: PoU F-2,F-6  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-046 SG@848       pen 100 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] LUT-2 PoC-117 IBR-GFL@848  pen 120 B04 SLG: PoU OK  SR2 OK  (40 s)
+[poc] LUT-2 PoC-054 SG@848       pen  80 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-085 IBR-GFL@B03  pen 120 812 3PH: PoU NT  SR2 OK  (39 s)
+[poc] LUT-2 PoC-055 SG@848       pen  40 812 SLG: PoU F-2,F-6  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-030 IBR-GFL@B03  pen 120 812 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] LUT-2 PoC-133 SG@848       pen  60 822 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-043 IBR-GFL@B03  pen  60 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-006 SG@848       pen  40 830 SLG: PoU F-1,F-2  SR2 F-2  (39 s)
+[poc] LUT-2 PoC-051 IBR-GFL@B03  pen 100 812 SLG: PoU F-2  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-059 IBR-GFL@B03  pen  40 812 SLG: PoU F-2  SR2 F-2  (28 s)
+[poc] LUT-2 PoC-104 SG@848       pen 120 834 SLG: PoU F-6  SR2 OK  (42 s)
+[poc] LUT-2 PoC-081 IBR-GFL@B03  pen 120 812 SLG: PoU NT  SR2 OK  (26 s)
+[poc] LUT-2 PoC-120 SG@848       pen 120 B04 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-116 IBR-GFL@B03  pen  60 812 SLG: PoU OK  SR2 OK  (24 s)
+[poc] LUT-2 PoC-129 IBR-GFL@B03  pen 100 812 SLG: PoU OK  SR2 OK  (25 s)
+[poc] LUT-2 PoC-100 SG@B03       pen 100 812 3PH: PoU NT  SR2 OK  (40 s)
+[poc] LUT-2 PoC-099 IBR-GFL@B03  pen 100 822 SLG: PoU NT  SR2 OK  (40 s)
+[poc] LUT-2 PoC-031 SG@B03       pen 120 812 SLG: PoU F-2  SR2 F-2  (40 s)
+[poc] LUT-2 PoC-093 IBR-GFL@B03  pen 120 830 3PH: PoU NT  SR2 OK  (39 s)
+[poc] LUT-2 PoC-044 SG@B03       pen  60 812 SLG: PoU F-2  SR2 F-2  (24 s)
+[poc] LUT-2 PoC-052 SG@B03       pen 100 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-089 IBR-GFL@B03  pen 120 830 SLG: PoU NT  SR2 OK  (40 s)
+[poc] LUT-2 PoC-060 SG@B03       pen  40 812 SLG: PoU F-2  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-096 SG@B03       pen 100 812 SLG: PoU NT  SR2 OK  (24 s)
+[poc] LUT-2 PoC-087 IBR-GFL@B03  pen 100 834 3PH: PoU NT  SR2 OK  (39 s)
+[poc] LUT-2 PoC-115 SG@B03       pen 120 812 SLG: PoU OK  SR2 OK  (25 s)
+[poc] LUT-2 PoC-083 IBR-GFL@B03  pen 100 834 SLG: PoU NT  SR2 F-2  (38 s)
+[poc] LUT-2 PoC-128 SG@B03       pen  60 812 SLG: PoU OK  SR2 OK  (24 s)
+[poc] LUT-2 PoC-097 IBR-GFL@B03  pen 120 834 SLG: PoU NT  SR2 F-2  (25 s)
+[poc] LUT-2 PoC-092 SG@B03       pen 100 822 SLG: PoU NT  SR2 OK  (39 s)
+[poc] LUT-2 PoC-095 IBR-GFL@B03  pen 100 848 3PH: PoU NT  SR2 OK  (40 s)
+[poc] LUT-2 PoC-086 SG@B03       pen 120 830 3PH: PoU NT  SR2 OK  (40 s)
+[poc] LUT-2 PoC-091 IBR-GFL@B03  pen 100 848 SLG: PoU NT  SR2 F-2  (39 s)
+[poc] LUT-2 PoC-082 SG@B03       pen 120 830 SLG: PoU NT  SR2 OK  (41 s)
+[poc] LUT-2 PoC-016 IBR-GFL@B03  pen 120 B04 3PH: PoU F-1,F-6  SR2 F-1  (42 s)
+[poc] LUT-2 PoC-094 SG@B03       pen 120 834 3PH: PoU NT  SR2 OK  (41 s)
+[poc] LUT-2 PoC-106 IBR-GFL@B03  pen 120 B04 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] LUT-2 PoC-084 SG@B03       pen 100 834 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] LUT-2 PoC-007 ISL@806      pen 120 812 SLG: PoU F-1  SR2 F-1  (43 s)
+[poc] LUT-2 PoC-090 SG@B03       pen 120 834 SLG: PoU NT  SR2 F-2  (29 s)
+[poc] LUT-2 PoC-021 ISL@806      pen  60 822 SLG: PoU F-1  SR2 OK  (42 s)
+[poc] LUT-2 PoC-088 SG@B03       pen 100 848 SLG: PoU NT  SR2 F-2  (40 s)
+[poc] LUT-2 PoC-098 SG@B03       pen 120 848 SLG: PoU NT  SR2 F-2  (26 s)
+[poc] LUT-2 PoC-013 ISL@806      pen 120 830 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] LUT-2 PoC-020 SG@B03       pen 120 B04 3PH: PoU F-1,F-6  SR2 OK  (40 s)
+[poc] LUT-2 PoC-121 ISL@806      pen 120 830 SLG: PoU OK  SR2 OK  (42 s)
+[poc] LUT-2 PoC-105 SG@B03       pen 120 B04 SLG: PoU F-6  SR2 OK  (39 s)
+[poc] LUT-2 PoC-010 ISL@806      pen 120 834 3PH: PoU F-1  SR2 F-1  (41 s)
+[poc] LUT-2 PoC-137 none         pen   0 812 3PH: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-134 ISL@806      pen  60 834 SLG: PoU OK  SR2 OK  (41 s)
+[poc] LUT-2 PoC-148 none         pen   0 812 3PH: PoU OK  SR2 OK  (24 s)
+[poc] LUT-2 PoC-034 ISL@806      pen  60 B04 SLG: PoU F-2  SR2 OK  (41 s)
+[poc] LUT-2 PoC-136 none         pen   0 812 SLG: PoU OK  SR2 OK  (38 s)
+[poc] LUT-2 PoC-147 none         pen   0 812 SLG: PoU OK  SR2 OK  (23 s)
+[poc] LUT-2 PoC-008 ISL@840      pen 120 812 SLG: PoU F-1  SR2 F-1  (40 s)
+[poc] LUT-2 PoC-144 none         pen   0 822 SLG: PoU OK  SR2 OK  (38 s)
+[poc] LUT-2 PoC-014 ISL@840      pen 120 830 3PH: PoU F-1  SR2 F-1  (42 s)
+[poc] LUT-2 PoC-139 none         pen   0 830 3PH: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-122 ISL@840      pen 120 830 SLG: PoU OK  SR2 F-2  (40 s)
+[poc] LUT-2 PoC-150 none         pen   0 830 3PH: PoU OK  SR2 OK  (24 s)
+[poc] LUT-2 PoC-011 ISL@840      pen 120 834 3PH: PoU F-1  SR2 OK  (41 s)
+[poc] LUT-2 PoC-138 none         pen   0 830 SLG: PoU OK  SR2 OK  (37 s)
+[poc] LUT-2 PoC-149 none         pen   0 830 SLG: PoU OK  SR2 OK  (24 s)
+[poc] LUT-2 PoC-135 ISL@840      pen  60 834 SLG: PoU OK  SR2 OK  (42 s)
+[poc] LUT-2 PoC-141 none         pen   0 834 3PH: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-018 ISL@840      pen  60 B04 3PH: PoU F-1  SR2 F-1  (40 s)
+[poc] LUT-2 PoC-140 none         pen   0 834 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-036 ISL@840      pen  60 B04 SLG: PoU F-2  SR2 F-2  (43 s)
+[poc] LUT-2 PoC-143 none         pen   0 848 3PH: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-009 ISL@848      pen 120 812 SLG: PoU F-1  SR2 F-1  (42 s)
+[poc] LUT-2 PoC-142 none         pen   0 848 SLG: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-022 ISL@848      pen  60 822 SLG: PoU F-1  SR2 OK  (41 s)
+[poc] LUT-2 PoC-146 none         pen   0 B04 3PH: PoU OK  SR2 OK  (39 s)
+[poc] LUT-2 PoC-015 ISL@848      pen 120 830 3PH: PoU F-1  SR2 F-1  (42 s)
+[poc] LUT-2 PoC-145 none         pen   0 B04 SLG: PoU OK  SR2 OK  (38 s)
+[poc] LUT-2 PoC-123 ISL@848      pen 120 830 SLG: PoU OK  SR2 F-2  (36 s)
+[poc] LUT-2 PoC-012 ISL@848      pen 120 834 3PH: PoU F-1  SR2 OK  (34 s)
+[poc] LUT-2 PoC-019 ISL@848      pen  60 B04 3PH: PoU F-1  SR2 F-1  (34 s)
+[chain] LUT-2: 150 runs in 43 min
+# PoC SimRELAY 2: hasil
+
+Kasus dengan rekaman BASE: 150 dari 150. Kasus statis, gangguan pada t = 0,2 s, run 1,5 s.
+
+## 1. Reproduksi kegagalan PoU di SimRELAY 2 (BASE)
+
+| Strata | Kasus | Kode PoU muncul lagi | BASE gagal (tanpa F-6) | BASE OK |
+|---|---|---|---|---|
+| F-1 | 25 | 12 | 17 | 2 |
+| F-2 | 35 | 26 | 28 | 7 |
+| F-3 | 20 | 20 | 20 | 0 |
+| NT | 20 | 15 | 17 | 3 |
+| F-6 | 10 | 10 | 0 | 0 |
+| OK | 25 | 11 | 14 | 11 |
+| A0 | 15 | 15 | 0 | 15 |
+
+## 2. Per skema (kasus yang punya rekaman BASE dan skema itu)
+
+| Skema | Tier | Kasus | Gagal (tanpa F-6) | F-1 | F-2 | F-3 | F-6 | NT | Diperbaiki | Kegagalan baru | Dependability | Security |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BASE | I | 150 | 96 (64 %) | 17 | 39 | 29 | 20 | 18 | 0 | 0 | 0.797 | 0.928 |
+| DS-1 | III | 150 | 54 (36 %) | 11 | 44 | 5 | 8 | 0 | 66 | 23 | 0.927 | 0.907 |
+| DS-2 | III | 150 | 77 (51 %) | 23 | 42 | 18 | 6 | 0 | 33 | 13 | 0.887 | 0.923 |
+| LUT-1 | II | 150 | 88 (59 %) | 10 | 56 | 43 | 24 | 0 | 39 | 45 | 0.893 | 0.859 |
+| LUT-2 | III | 150 | 56 (37 %) | 13 | 45 | 1 | 9 | 0 | 65 | 21 | 0.933 | 0.908 |
+
+## 3. Kasus gagal (tanpa F-6) per strata
+
+| Strata | BASE | DS-1 | DS-2 | LUT-1 | LUT-2 |
+|---|---|---|---|---|---|
+| F-1 | 17/25 | 15/25 | 17/25 | 17/25 | 16/25 |
+| F-2 | 28/35 | 30/35 | 26/35 | 34/35 | 31/35 |
+| F-3 | 20/20 | 0/20 | 18/20 | 18/20 | 0/20 |
+| NT | 17/20 | 7/20 | 7/20 | 9/20 | 7/20 |
+| F-6 | 0/10 | 0/10 | 0/10 | 0/10 | 0/10 |
+| OK | 14/25 | 2/25 | 9/25 | 5/25 | 2/25 |
+| A0 | 0/15 | 0/15 | 0/15 | 5/15 | 0/15 |
+CHAIN DONE
+Parallel pool using the 'Processes' profile is shutting down.

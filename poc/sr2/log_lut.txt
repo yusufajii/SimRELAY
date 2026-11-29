@@ -1,0 +1,30 @@
+[lut1] 20/276
+[lut1] 40/276
+[lut1] 60/276
+[lut1] 80/276
+[lut1] 100/276
+[lut1] 120/276
+[lut1] 140/276
+[lut1] 160/276
+[lut1] 180/276
+[lut1] 200/276
+[lut1] 220/276
+[lut1] 240/276
+[lut1] 260/276
+lut1 477 s, cluster sizes [114 63 63 36]
+[lut2] none
+[lut2] SG@806
+[lut2] IBR-GFL@806
+[lut2] SG@828
+[lut2] IBR-GFL@828
+[lut2] SG@840
+[lut2] IBR-GFL@840
+[lut2] SG@848
+[lut2] IBR-GFL@848
+[lut2] SG@B03
+[lut2] IBR-GFL@B03
+[lut2] ISL@806
+[lut2] ISL@840
+[lut2] ISL@848
+lut2 136 s
+LUT DONE
