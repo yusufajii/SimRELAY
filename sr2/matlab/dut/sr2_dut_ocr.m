@@ -19,6 +19,13 @@ function [ds, pub] = sr2_dut_ocr(ds, in, t, par)
 %                  a trip with its breaker still closed (dataset BLK, R-GOOSE III-5, status code
 %                  1 breaker closed + 2 pickup + 4 trip)
 %     d50          definite delay of the 50 elements (s), so that the blocking signal can arrive
+%     relearn      > 0: after the first measurement the relay keeps measuring its load in windows of
+%                  this length (s) and moves 51P and 51N to the new load (never below the settings
+%                  it was given); a window with any 51 element picked up is discarded
+%   Setting groups (adaptive schemes with a central unit, Tier III):
+%     groups       struct array of settings (p51, tms_p, p50, n51, tms_n, n50, group); the relay starts
+%                  in groups(1) and activates groups(g) when the setting group command SG (MMS
+%                  Operate from the central unit P) carries g. The 51 progress is kept.
 %   group, note    active setting group and the report of the scheme, printed at the start
 %                  (Relay Output Window); ds.set_log keeps the settings over the run
 %
@@ -49,6 +56,8 @@ if ischar(ds) && strcmp(ds, 'init')
     st.blk = logical(opt(par, 'blk', false)); st.blocked = false;
     st.learn = opt(par, 'learn', 0); st.lmax = [0 0]; st.learned = st.learn <= 0;
     st.group = char(opt(par, 'group', 'BASE'));
+    st.relearn = opt(par, 'relearn', 0); st.wmax = [0 0]; st.wt0 = 0; st.cur = [par.p51, par.n51];
+    st.groups = opt(par, 'groups', []); st.gi = 1;
     % settings over the run (setting group, local adaptation), for the relay characteristic of the app
     st.set_log = struct('t', 0, 'group', st.group, 'p51', par.p51, 'tms_p', par.tms_p, 'p50', par.p50, ...
         'n51', par.n51, 'tms_n', par.tms_n, 'n50', par.n50);
@@ -64,6 +73,16 @@ if ~ds.started
         amp(par.p51), par.tms_p, amp(par.n51), par.tms_n, amp(par.p50), amp(par.n50));
 end
 NAMES = {'51P-A', '51P-B', '51P-C', '51N'};
+if ~isempty(ds.groups)                              % setting group command of the central unit (SG, MMS)
+    for q = 1:numel(in.mms)
+        m = in.mms{q};
+        if ~strcmp(m.ds, 'SG'), continue; end
+        g = round(m.v(1));
+        if g >= 1 && g <= numel(ds.groups) && g ~= ds.gi
+            ds = set_group(ds, ds.groups(g), g, t, m.src);
+        end
+    end
+end
 if ds.blk                                           % blocking signal of the downstream relay
     for q = 1:numel(in.rgoose)
         m = in.rgoose{q};
@@ -95,7 +114,24 @@ for f = 1:numel(in.sv)
                 ds.inv = [inv2(pp, ds.g), inv2(pn, ds.g)];
                 ds.out{end + 1} = sprintf('Local load measured: 51P %.0f A, 51N %.0f A', pp, pn);
                 s = ds.set_log(end); s.t = tk; s.group = 'DS-2'; s.p51 = pp; s.n51 = pn;
-                ds.set_log(end + 1) = s;
+                ds.set_log(end + 1) = s; ds.cur = [pp pn]; ds.wt0 = tk; ds.wmax = [0 0];
+            end
+        elseif ds.relearn > 0                         % continuous local measurement (DS-2)
+            if any(ds.p4 > 0)
+                ds.wt0 = tk; ds.wmax = [0 0];         % a window with a pickup is not load
+            else
+                ds.wmax = max(ds.wmax, [max(m2(1:3)), m2(4)]);
+                if tk - ds.wt0 >= ds.relearn - 1e-12
+                    pp = max(ds.base(1), round(1.5 * sqrt(ds.wmax(1) * ds.g) + 0.5));
+                    pn = ds.base(2); if pn > 0, pn = max(pn, round(2 * sqrt(ds.wmax(2) * ds.g) + 0.5)); end
+                    if abs(pp - ds.cur(1)) > 0.05 * ds.cur(1) || abs(pn - ds.cur(2)) > 0.05 * max(ds.cur(2), 1)
+                        ds.inv = [inv2(pp, ds.g), inv2(pn, ds.g)];
+                        ds.out{end + 1} = sprintf('Local load measured again: 51P %.0f A, 51N %.0f A', pp, pn);
+                        s = ds.set_log(end); s.t = tk; s.group = 'DS-2'; s.p51 = pp; s.n51 = pn;
+                        ds.set_log(end + 1) = s; ds.cur = [pp pn];
+                    end
+                    ds.wt0 = tk; ds.wmax = [0 0];
+                end
             end
         end
         % instantaneous elements, optionally delayed and blocked
@@ -138,6 +174,19 @@ ds.pickup = pk;
 ds.prog = max(ds.p4);
 pub = struct('trip', ds.trip);
 if isfield(par, 'tt') && par.tt, pub.TT = double(ds.trip); end
+end
+
+function ds = set_group(ds, G, g, t, src)
+% activate setting group G (index g): pickups, multipliers and instantaneous thresholds
+ds.inv = [inv2(G.p51, ds.g), inv2(G.n51, ds.g)];
+ds.i50 = [sq(G.p50, ds.g), sq(G.n50, ds.g)];
+ds.itms = [itms(G.tms_p), itms(G.tms_n)];
+ds.base = [G.p51, G.n51]; ds.cur = ds.base; ds.gi = g; ds.group = G.group;
+ds.out{end + 1} = sprintf('Setting group %s active (SG from %s)', G.group, src);
+ds.out{end + 1} = sprintf('51P %s TMS %.2f, 51N %s TMS %.2f, 50P %s, 50N %s, IEC SI', ...
+    amp(G.p51), G.tms_p, amp(G.n51), G.tms_n, amp(G.p50), amp(G.n50));
+ds.set_log(end + 1) = struct('t', t, 'group', G.group, 'p51', G.p51, 'tms_p', G.tms_p, 'p50', G.p50, ...
+    'n51', G.n51, 'tms_n', G.tms_n, 'n50', G.n50);
 end
 
 function ds = do_trip(ds, tk, elem, since)

@@ -37,3 +37,4 @@ sr2/out/*.log
 sr2/out/runs/
 # PoC run records (759 small JSON files, about 1 MB) are the evidence of poc/sr2/summary.md: kept
 !poc/sr2/runs/
+archive/

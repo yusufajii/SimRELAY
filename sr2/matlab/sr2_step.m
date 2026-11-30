@@ -58,6 +58,10 @@ switch stage
                 st.der_tt_at(j) = t + cfg.t_cb;
                 st.ev(end + 1) = evt('TT_RX', t, d.id, sprintf('%s transfer trip received from %s', d.id, st.comm.nodes{src}));
             end
+            if ~s.online && ~s.joined && d.connect_at >= 0 && t >= d.connect_at - 1e-9
+                s = der_connect(d, s, Vd, t, st);         % interface breaker closes (condition change)
+                st.ev(end + 1) = evt('DER_CONNECT', t, d.id, sprintf('%s at bus %s connected, %.0f kVA', d.id, d.bus, d.S / 1e3));
+            end
             s = der_update(d, s, Vd, Iout, t, dt, any(st.fault_on), st);
             if s.online && t >= st.der_tt_at(j) - 1e-9    % interface breaker open
                 s.online = false; s.reason = 5;
@@ -220,6 +224,7 @@ switch stage
         if init, return; end
         [V, Im] = all_vi(v, cfg);
         w = reshape(v(2 * cfg.N + 2 * cfg.n_meas + (1:LY.pub_len * nU)), LY.pub_len, nU);
+        if ~isempty(cfg.adapt), st = adapt_unit(cfg, st, t); end   % central unit P: setting group command
         sc = st;                                    % published datasets of this step, from the Pub lines
         for k = 1:nU
             sc.dut_pick(k) = w(4, k) > 0.5; sc.dut_trip(k) = st.dut_trip(k) || w(1, k) > 0.5;
@@ -314,6 +319,39 @@ switch stage
 end
 end
 
+% =================================================================== adaptation unit
+function st = adapt_unit(cfg, st, t)
+% Central unit P of an adaptive scheme (cfg.adapt). P holds the state it has received over the tier
+% (MMS reports of the DER gateways, flow RPT); when that state matches another operating state of
+% the scheme it computes the settings of that state (the computation time of the scheme, measured
+% when the run was prepared) and then sends the new setting group to every relay (dataset SG, MMS
+% Operate). The relays switch when the command arrives (sr2_dut_ocr).
+%   cfg.adapt: sigs (signal names P watches), states (one row per setting group), t_comp (per
+%   group, s), g0 (initial group), label (group names), scheme.
+A = cfg.adapt;
+if ~isfield(st, 'ad')
+    p = find(strcmp(st.comm.nodes, 'P'), 1);
+    si = cellfun(@(n) find(strcmp({cfg.cm.sigs.n}, n), 1), A.sigs);
+    st.ad = struct('p', p, 'si', si, 'g', A.g0, 'pend', 0, 't_ready', inf, 'log', struct('t', {}, 'kind', {}, 'g', {}));
+end
+if isempty(st.ad.p), return; end
+known = st.comm.val(st.ad.p, st.ad.si);
+gnew = find(all(abs(A.states - known(:).') < 0.5, 2), 1);
+if ~isempty(gnew) && gnew ~= st.ad.g && gnew ~= st.ad.pend
+    st.ad.pend = gnew; st.ad.t_ready = t + A.t_comp(gnew);
+    st.ad.log(end + 1) = struct('t', t, 'kind', 'detect', 'g', gnew);
+    st.ev(end + 1) = evt('ADAPT_DETECT', t, 'P', sprintf('P: new operating state reported (%s); %s computes group %s, %.3f s', ...
+        strjoin(A.sigs, ', '), A.scheme, A.label{gnew}, A.t_comp(gnew)));
+elseif ~isempty(gnew) && gnew == st.ad.g && st.ad.pend > 0     % state went back before the computation ended
+    st.ad.pend = 0; st.ad.t_ready = inf;
+end
+if st.ad.pend > 0 && t >= st.ad.t_ready - 1e-9
+    st.ad.g = st.ad.pend; st.ad.pend = 0; st.ad.t_ready = inf;
+    st.ad.log(end + 1) = struct('t', t, 'kind', 'send', 'g', st.ad.g);
+    st.ev(end + 1) = evt('ADAPT_SEND', t, 'P', sprintf('P: setting group %s sent to the relays (SG, MMS Operate)', A.label{st.ad.g}));
+end
+end
+
 % =================================================================== helpers
 function x = enc(x)
 % signal lines carry finite values only: NaN and Inf of a dataset travel as reserved values
@@ -385,6 +423,14 @@ if cfg.sub.closed0 == 0 && d.code ~= 2, s.E1 = 1.03 * d.vbase; return; end   % i
 S = complex(p_avail(d, 0), d.q_set) * d.S;
 if abs(V1) > 1, I1 = conj(S / (3 * V1)); else, I1 = 0; end
 if d.code == 2, s.I1 = I1; s.I2 = 0; else, s.E1 = V1 + d.z1 * I1; end
+end
+function s = der_connect(d, s, Vd, t, st)
+% interface breaker closes: the source starts at the operating point of its set-points
+s.online = true; s.joined = true; s.reason = 0; s.isl = 0; s.uv1 = 0; s.uv2 = 0;
+v = st.Ainv * Vd; V1 = v(2);
+S = complex(p_avail(d, t), d.q_set) * d.S;
+if abs(V1) > 1, I1 = conj(S / (3 * V1)); else, I1 = 0; end
+if d.code == 2, s.I1 = 0; s.I2 = 0; else, s.E1 = V1 + d.z1 * I1; s.tf0 = NaN; end
 end
 function z = sg_z1(d, s, t)
 if isnan(s.tf0), x = d.xdpp;

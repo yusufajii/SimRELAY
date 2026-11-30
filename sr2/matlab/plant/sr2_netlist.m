@@ -271,6 +271,8 @@ cfg.bus_xy = reshape([net.buses.x; net.buses.y], 2, []).';
 cfg.br_meas = br_meas; cfg.faults = faults; cfg.ders = ders; cfg.ieds = ieds; cfg.topo = topo;
 cfg.events = events; cfg.mode_grid = 1;
 cfg.der_bus = cellfun(@(d) d.bus_i, ders); cfg.fault_bus = cellfun(@(f) f.node, faults);
+cfg.adapt = [];
+if isfield(sc, 'adapt'), cfg.adapt = sc.adapt; end   % adaptation unit P of the scheme (sr2_step, stage comm)
 cfg.comm = sc.comm; cfg.mu = sc.mu; cfg.duts = sc.duts; cfg.log_sv = sc.log_sv;
 cfg.caps_on = caps_on; cfg.load_level = lvl;
 cfg.structure_key = structure_key(cfg);

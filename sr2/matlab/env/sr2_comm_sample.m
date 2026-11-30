@@ -10,7 +10,7 @@ function cur = sr2_comm_sample(cfg, st, V, Im)
 %     REG       tap position (mean of the phases, fixed during a run)
 %     capacitor C.ST in service, C.Q output (kvar)
 %     AMI meter aggregate load P at the bus (kW)
-%     commands  setting group (1 until an adaptation unit exists), transfer trip and set-points
+%     commands  setting group (commanded by the adaptation unit P, sr2_step; 1 without one), transfer trip and set-points
 %               (0 unless the device under test publishes them)
 %   V and Im are the RMS phasors of the step (node voltages, measured branch currents).
 S = cfg.cm.sigs; cur = zeros(numel(S), 1);
@@ -40,7 +40,9 @@ for k = 1:numel(S)
         case 'ami_p'
             ld = cfg.net_loads(strcmp({cfg.net_loads.bus}, cfg.bus_ids{r}));
             cur(k) = sum(arrayfun(@(x) sum(x.P), ld)) * cfg.load_level * bv(r) ^ 2;
-        case 'cmd_sg', cur(k) = 1;
+        case 'cmd_sg'
+            cur(k) = 1;
+            if isfield(st, 'ad'), cur(k) = st.ad.g; end    % setting group commanded by the adaptation unit P
         case 'cmd_tt'
             cur(k) = 0;
             if isfield(st, 'dut_tt'), cur(k) = st.dut_tt(r); end

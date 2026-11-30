@@ -68,6 +68,27 @@ yang membersihkan, atau trip lebih lambat dari max(2 t_anchor, t_anchor + 0,2 s)
 dari 0,2 s dari trip), F-6 (gangguan masih disuplai DER 0,1 s setelah CB jalur membuka), serta dependability dan
 security. Anchor F-1 = rekaman BASE kasus tanpa DER dengan beban, Rf, bus, dan jenis gangguan yang sama.
 
+Subkode F-1 (29 November 2026). Temuan tetap berkode `F-1` (agar ringkasan dan skor tidak berubah) dan membawa
+field `sub`; rekaman dan `P.hunter` membawa daftar `sub`. Katalog UI menampilkan subkode, filter `F-1` mencakup ketiganya.
+
+| Subkode | Aturan |
+|---|---|
+| F-1A | primer tidak pickup selama gangguan |
+| F-1B | primer pickup, tetapi tidak ada relai yang membersihkan gangguan sampai akhir run |
+| F-1C | primer trip lebih lambat dari max(2 t_anchor, t_anchor + 0,2 s) |
+
+Rekaman lama (759 run PoC dan run aplikasi) diisi ulang dari teks temuan tanpa simulasi ulang. Sebaran BASE SimRELAY 2:
+F-1A 6, F-1B 11, F-1C 0 (17 run). Sebaran PoU SimRELAY 1 (dari teks temuan `engine/hunter.py`, tidak diubah): F-1A 77,
+F-1B 36, F-1C 106, belum tergolong 5 (224 kasus). Yang belum tergolong adalah temuan "No relay tripped within the run"
+(terhubung grid, LG di 812, Rf 50 ohm, DER di 806 atau 828); rekaman PoU tidak menyimpan apakah primer pickup. Satu di
+antaranya (PoU-3570, PoC-017) terbukti F-1C di SimRELAY 2 dengan run 3,5 s. Terhubung grid: F-1A 3 (B1, LLL di B04,
+Rf 20 ohm, DER di B03), F-1C 106; pulau: F-1A 74, F-1B 36. Di SimRELAY 2 BASE, F-1A dan F-1B hanya terjadi saat pulau
+(PoC-016 dan PoC-020, F-1A di PoU, tidak terulang: B1 trip sekitar 0,02 s).
+
+Catatan jendela run: PoC-017 (GFL 120 % di 828, LG di 812, Rf 50 ohm) tercatat F-1B pada run 1,5 s, padahal A1 trip
+pada 3,18 s setelah gangguan bila run diperpanjang ke 3,5 s (preset D14), yaitu F-1C. Kasus F-1B lain mungkin juga
+trip terlambat di luar jendela 1,5 s; belum diuji.
+
 ## 4. Jumlah run dan cara menjalankan
 
 159 run BASE dan 4 x 150 run algoritma = 759 run, sekitar 17 sampai 32 s per run di PC ini (2 core, 2 worker).
@@ -82,7 +103,22 @@ poc_chain({'DS-1', 'DS-2', 'LUT-1', 'LUT-2'}, 2);     % batch per skema, lalu po
 
 Rekaman: `poc/sr2/runs/<skema>/<poc_id>.json`; ringkasan: `poc/sr2/summary.md` dan `poc/sr2/summary_cases.csv`.
 
-Dari UI (29 November 2026, malam): editor DoF 4, bagian `PoC`, field `Case` dan `Scheme`; atau preset `P1` sampai `P8`.
+Dari UI (29 November 2026, malam): editor DoF 4, bagian `PoC`, field `Case` dan `Scheme`; atau preset presentasi `D1` sampai `D12`.
+
+Preset presentasi (29 November 2026, menggantikan semua preset lain di UI; satu kasus per mode kegagalan):
+
+| Preset | Kasus | Skema | Mode |
+|---|---|---|---|
+| D1 | PoC-140, tanpa DER | BASE | Rujukan, benar |
+| D2, D3 | PoC-081 | BASE, DS-1 | NT lalu OK |
+| D4, D5 | PoC-011 | BASE, DS-1 | F-1 lalu OK |
+| D6, D7, D8 | PoC-061 | BASE, DS-1, LUT-2 | F-3 lalu OK |
+| D9, D10 | PoC-103 | BASE, DS-1 | F-6 lalu OK |
+| D11, D12 | PoC-032 | BASE, DS-1 | F-2D saja (trip di hilir primer A1), hasil OK |
+| D13 | PoC-014 | BASE | F-1A (A2 tidak pickup, pulau) |
+| D14 | PoC-017 | BASE, run 3,5 s | F-1C (A1 trip 3,18 s, tanpa DER 1,05 s) |
+| D15, D16 | PoC-117 | BASE, DS-1 | F-2 (A2 di Feeder A trip untuk gangguan di Feeder B) lalu OK |
+
 Setelan dihitung oleh `poc/poc_scheme.m`, kode yang sama dengan `poc_run`. Model Simulink kini menampilkan
 setiap komponen sebagai blok (`MU`, `OCR`, `CB`, DER, `Communication network`, `Breakers and faults`; lihat
 `SIMRELAY2_STAGE1.md` bagian 9). Model itu sekitar 2 kali lebih lambat; uji kesetaraan 9 run memberi hasil
@@ -148,3 +184,70 @@ Bacaan:
 Kesimpulan PoC: adaptasi setelan yang dihitung dari keadaan jaringan (DS-1, LUT-2) dengan komunikasi Tier III
 mengurangi kasus gagal dari 64 % menjadi 36 sampai 37 %. Sisa kegagalan didominasi sympathetic trip yang memerlukan
 fungsi directional, bukan hanya penyetelan ulang Ip dan TMS.
+
+## Catatan diskusi yang ditunda (29 November 2026)
+
+**F-1S (special case, kuasi pulau).** F-1A atau F-1B dalam keadaan terhubung grid, tanpa CB yang membuka sebelum atau
+selama gangguan, dengan DER di antara relai primer dan gangguan. Grid tetap memasok arus lewat relai pangkal, sehingga
+DER hanya bisa mengecilkan arus itu (infeed). Uji penyaringan yang diusulkan (belum dijalankan): BASE, grid, run 3,5 s;
+GFL dan SG di 806 (gangguan 812, A1) dan di B03 (gangguan B04, B1); penetrasi 120, 200, 300 %; LG Rf 20 dan 50 ohm,
+LLL Rf 0 dan 20 ohm; beban puncak. 48 run (2 sampai 4 jam) atau versi ringan GFL 200 dan 300 % (16 run, sekitar 1 jam).
+Penetrasi di atas 120 % berada di luar ruang skenario PoU.
+
+**Relai di GI trip sebelum A1.** Usulan klasifikasi: F-3 sebagai akar (relai hulu trip sebelum primer; Feeder A dan B
+padam), F-6 sebagai akibat (DER memasok gangguan setelah CB-GI membuka), tanpa F-1 agar tidak dihitung ganda; bila perlu
+subkode F-3U. Bukan F-1S karena ada CB yang membuka. Pada OCR inverse di kedua sisi, DER jarang membuat relai GI trip
+duluan (arus grid yang sama lewat keduanya, keduanya melambat). Jalur yang realistis: relai GI dengan elemen definite
+time, sedangkan A1 melambat karena infeed (contoh D14: A1 3,18 s), sehingga F-1C berubah menjadi F-3. Model belum punya
+IED di GI (CB-GI tanpa relai). Keputusan pengguna yang ditunggu: setuju F-3 (bukan F-1); lokasi relai GI (incomer 20 kV
+atau sisi HV 150 kV); karakteristik (IDMT saja atau IDMT ditambah definite time).
+
+## Definisi F-2 diperbaiki (29 November 2026)
+
+F-2 mengikuti definisi tabel kriteria: penyulang atau seksi sehat ikut trip. Relai di luar jalur gangguan yang trip
+dihitung F-2 hanya bila zonanya tetap mendapat suplai setelah relai primer membersihkan gangguan. Relai di hilir primer
+(A1 di hulu A2, A3, L1; A2 di hulu A3) diberi `F-2D`: informasi saja, tidak masuk `codes`, tidak dihitung FP; zonanya
+toh padam saat primer membuka, dan trip-nya memutus DER dari gangguan. Catatan F-2D tetap disimpan (`info`) karena
+berdampak pada pemulihan setelah reclose dan lokasi gangguan di SOE.
+
+Penerapan: `poc_hunter.m` (fungsi `chain`), rekaman lama diisi ulang dari teks temuan dan data trip (161 temuan menjadi
+F-2D); hasil isi ulang identik dengan output MATLAB pada PoC-117 BASE, PoC-032 BASE dan DS-1. Run aplikasi dipindah ke
+kunci cache baru tanpa simulasi ulang.
+
+Dampak: SimRELAY 2 F-2 per skema (run dengan F-2 sungguhan): BASE 10, DS-1 17, DS-2 13, LUT-1 27, LUT-2 19 (sebelumnya
+39, 44, 42, 56, 45). PoU SimRELAY 1 (dihitung ulang dari data, `engine/hunter.py` tidak diubah): 101 kasus F-2
+sungguhan dari 420 di paper; 319 adalah trip di hilir primer (A3 untuk gangguan 830 dan 812, A2 untuk 812). Klaim F-2
+di paper dan deck presentasi perlu direvisi bila definisi ini dipakai. Skema adaptif menambah F-2 sungguhan dibanding BASE.
+
+## Semua skema di Tier III dan uji adaptabilitas (30 November 2026)
+
+Keputusan pengguna: semua skema dibandingkan di Tier III. BASE tetap beku tanpa transfer trip; DS-1, DS-2, LUT-1, LUT-2
+mengirim transfer trip. Katalog lama dipindah ke `archive/app-runs-20261130` (tidak di git).
+
+Yang ditambahkan ke SimRELAY 2:
+- DER masuk atau lepas di tengah run (`connect_at`, `trip_at`; `relays.dynamic` di skenario aplikasi).
+- Unit pusat P (`adapt_unit` di `sr2_step.m`): membaca status DER dari laporan MMS (RPT, III-7), menghitung setelan
+  keadaan baru selama waktu komputasi skema (diukur saat run disiapkan, kode yang sama), lalu mengirim grup setelan
+  (dataset SG, MMS Operate) ke tiap relai. Relai (`sr2_dut_ocr.m`, field `groups`) memakai grup baru saat perintah tiba;
+  progres 51 dipertahankan. DS-1, LUT-1, LUT-2 memakai P (LUT-1 di Tier III dipilih di P, bukan di relai).
+- DS-2: pengukuran beban lokal diulang tiap 1 s (`relearn`), tidak pernah di bawah setelan dasar.
+- Preset: S1A sampai S9E (9 kasus x 5 skema, statis) dan A11 sampai A39 (3 perubahan kondisi; gangguan 0,3 s dan 5 s
+  setelah perubahan). Run 0001 sampai 0072, dijalankan dengan `sr2_batch_app` (parfor 2 worker), sekitar 1 jam.
+
+Hasil statis (OK dari 9 kasus): BASE 2, DS-1 6, DS-2 4, LUT-1 4, LUT-2 6. PoC-017 dengan run 3,5 s: DS-1 dan LUT-2 F-1B
+(pickup di atas arus balik DER, gangguan Rf 50 ohm tidak terlihat), lebih buruk dari BASE (F-1C).
+
+Hasil adaptabilitas (t_adapt = perubahan sampai semua relai memakai setelan baru):
+
+| Perubahan | Skema | t_adapt | Gangguan +0,3 s | Gangguan +5 s |
+|---|---|---|---|---|
+| SG 828 masuk (PoC-061) | BASE / DS-1 / DS-2 / LUT-1 / LUT-2 | - / 2,82 / 0,60 / 0,41 / 0,41 s | - / F-3 / F-3 / F-3 / F-3 | F-3 / OK / F-3 / F-3 / OK |
+| GFL 848 masuk (PoC-117) | BASE / DS-1 / DS-2 / LUT-1 / LUT-2 | - / 2,29 / 0,60 / 0,41 / 0,41 s | - / F-2 / F-2 / OK / F-2 | F-2 / OK / F-2 / OK / OK |
+| SG 840 lepas (PoC-103) | BASE / DS-1 / DS-2 / LUT-1 / LUT-2 | - / 1,96 / 1,60 / 0,41 / 0,41 s | - / F-3 / OK / F-3 / OK | OK / OK / OK / F-3 / OK |
+
+t_adapt Tier III = laporan MMS 0,2 s + komputasi (DS-1 1,6 sampai 3,1 s di PC ini; LUT sekitar 0,01 s) + perintah MMS
+0,2 s. Ada jendela rentan: gangguan sebelum setelan baru aktif tetap gagal; saat DER lepas, DS-1 lebih buruk dari BASE
+selama jendela itu (setelan "dengan DER" masih aktif).
+
+Keterbatasan: P hanya membaca status DER (belum beban); langkah beban belum dimodelkan; DS-2 juga mengukur ulang setelah
+gangguan dibersihkan; Fault Hunter belum diubah (spesifikasi belum dikunci).

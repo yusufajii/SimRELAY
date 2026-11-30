@@ -110,8 +110,9 @@ PRESETS = [
 
 # ------------------------------------------------------------------ PoC schemes (poc/cases.json, sr2/matlab/poc)
 # Every scheme runs the same relay core (OCR, sr2_dut_ocr); the scheme sets its settings and needs its tier.
-SCHEMES = [{"id": "BASE", "tier": "I"}, {"id": "DS-1", "tier": "III"}, {"id": "DS-2", "tier": "III"},
-           {"id": "LUT-1", "tier": "II"}, {"id": "LUT-2", "tier": "III"}]
+# Every scheme runs on Tier III (decision of 30 November 2026), so the comparison has one communication network.
+SCHEMES = [{"id": "BASE", "tier": "III"}, {"id": "DS-1", "tier": "III"}, {"id": "DS-2", "tier": "III"},
+           {"id": "LUT-1", "tier": "III"}, {"id": "LUT-2", "tier": "III"}]
 _TIER_OF = {s["id"]: s["tier"] for s in SCHEMES}
 POC_P = os.path.join(ROOT, "poc", "cases.json")
 _POC = None
@@ -135,7 +136,7 @@ def poc_cases():
     return _POC
 
 
-def poc_scenario(c, scheme):
+def poc_scenario(c, scheme, dyn=None):
     """App scenario of one PoC case, the same operating state as sr2/matlab/poc/poc_scenario.m:
     one DER sized as a share of the Feeder A peak load (1,769 kW), SG or GFL behind YgD at the
     candidate bus; ISL@bus is a GFM at 824 (60 %) plus a GFL at the bus (40 %, DYg), islanded from
@@ -155,31 +156,63 @@ def poc_scenario(c, scheme):
     else:
         flt = {"bus": c["bus"], "type": "SLG", "phases": "a", "rf": c["rf"], "t_on": 0.2}
     grid = {"mode": "island", "t_island": 0} if fleet.startswith("ISL") else {"mode": "grid"}
-    sc = _sc(der=der, load={"level": c["load"]}, grid=grid, faults=[flt], relays="OCR", dur=1.5, tier=_TIER_OF[scheme])
+    dur = 1.5
+    if dyn:                                   # condition change at dyn["t"], fault dyn["delta"] later
+        flt["t_on"] = round(dyn["t"] + dyn["delta"], 3)
+        dur = round(flt["t_on"] + 1.3, 3)
+    sc = _sc(der=der, load={"level": c["load"]}, grid=grid, faults=[flt], relays="OCR", dur=dur, tier=_TIER_OF[scheme])
     sc["relays"]["scheme"] = scheme
     sc["relays"]["case"] = c["poc_id"]
+    if dyn:
+        sc["relays"]["dynamic"] = {"event": dyn["event"], "t": dyn["t"]}
     return sc
 
 
-def _poc_preset(pid, case_id, scheme, desc):
+def _poc_preset(pid, case_id, scheme, desc, dur=None, dyn=None, code="PoC"):
     c = next(x for x in poc_cases() if x["poc_id"] == case_id)
-    return {"id": pid, "code": "PoC", "name": f"{pid} {case_id} {scheme}", "desc": desc, "scenario": poc_scenario(c, scheme)}
+    sc = poc_scenario(c, scheme, dyn)
+    if dur:                                   # longer run: a late trip beyond the 1.5 s window of the PoC
+        sc["sim"]["duration"] = dur
+    name = f"{pid} {case_id} {scheme}"
+    if dyn:
+        name += f" {dyn['event'].replace('_', ' ')} {dyn['delta']:g} s"
+    return {"id": pid, "code": code, "name": name, "desc": desc, "scenario": sc}
 
 
-_D061 = "PoC-061: SG 120 % at 828, peak load, LG at 834. "
-_D103 = "PoC-103: SG 120 % at 840, peak load, LG at 834. "
-_D043 = "PoC-043: IBR-GFL 60 % at B03, peak load, LG at 812 with Rf 5 ohm. "
+# Representative set (30 November 2026, all schemes on Tier III): one case per failure mode found in the
+# PoC, each with the frozen settings (BASE) and the four adaptive schemes. Then the adaptability set: the
+# operating state changes during the run (a DER connects or disconnects at 0.5 s) and the fault follows
+# 0.3 s later (before the new settings can be active) or 5 s later (after).
+_CASES = [
+    ("PoC-140", "PoC-140: no DER, peak load, LG at 834. Reference without DER.", None),
+    ("PoC-081", "PoC-081: IBR-GFL 120 % at B03, peak load, LG at 812. BASE trips before the fault (NT).", None),
+    ("PoC-011", "PoC-011: island, GFM at 824 and GFL at 840, 120 %, 40 % load, LLL at 834. BASE never clears the fault (F-1B).", None),
+    ("PoC-014", "PoC-014: island, GFM at 824 and GFL at 840, 120 %, 40 % load, LLL at 830. BASE never picks up (F-1A).", None),
+    ("PoC-017", "PoC-017: IBR-GFL 120 % at 828, peak load, LG at 812 with Rf 50 ohm, run 3.5 s. BASE trips late (F-1C).", 3.5),
+    ("PoC-117", "PoC-117: IBR-GFL 120 % at 848, peak load, LG at B04. BASE trips A2 on the healthy Feeder A (F-2).", None),
+    ("PoC-061", "PoC-061: SG 120 % at 828, peak load, LG at 834. BASE backup trips before the primary (F-3).", None),
+    ("PoC-103", "PoC-103: SG 120 % at 840, peak load, LG at 834. BASE leaves the DER feeding the fault (F-6).", None),
+    ("PoC-032", "PoC-032: SG 120 % at 840, peak load, LG at 812. BASE trips downstream of the primary (F-2D only).", None),
+]
+_SCH = ["BASE", "DS-1", "DS-2", "LUT-1", "LUT-2"]
+_DYN = [
+    ("PoC-061", "DER_IN", "PoC-061 state: SG 120 % at 828 connects at 0.5 s, peak load, LG at 834."),
+    ("PoC-117", "DER_IN", "PoC-117 state: IBR-GFL 120 % at 848 connects at 0.5 s, peak load, LG at B04."),
+    ("PoC-103", "DER_OUT", "PoC-103 state: SG 120 % at 840 disconnects at 0.5 s, peak load, LG at 834."),
+]
 if os.path.exists(os.path.join(ROOT, "poc", "cases.json")):
-    PRESETS += [
-        _poc_preset("P1", "PoC-061", "BASE", _D061 + "Frozen settings: the backup relay trips before the primary (F-3)."),
-        _poc_preset("P2", "PoC-061", "DS-1", _D061 + "Central study of the present state, Tier III: coordination restored."),
-        _poc_preset("P3", "PoC-061", "LUT-1", _D061 + "Setting group chosen from the Tier II state vector."),
-        _poc_preset("P4", "PoC-061", "LUT-2", _D061 + "Settings interpolated by the central unit, Tier III."),
-        _poc_preset("P5", "PoC-103", "BASE", _D103 + "The DER keeps feeding the fault after the breaker opens (F-6)."),
-        _poc_preset("P6", "PoC-103", "DS-1", _D103 + "Transfer trip to the DER over R-GOOSE ends the backfeed."),
-        _poc_preset("P7", "PoC-043", "BASE", _D043 + "Frozen settings."),
-        _poc_preset("P8", "PoC-043", "DS-1", _D043 + "Raised settings of a non-directional relay: sympathetic trip by the DER zero-sequence current (F-2)."),
-    ]
+    PRESETS = []
+    for i, (cid, desc, dur) in enumerate(_CASES, 1):
+        for q, sch in enumerate(_SCH):
+            PRESETS.append(_poc_preset(f"S{i}{'ABCDE'[q]}", cid, sch, desc + f" Scheme {sch}, Tier III.", dur))
+    for i, (cid, ev, desc) in enumerate(_DYN, 1):
+        n = 0
+        for sch in _SCH:
+            for dl in ([5.0] if sch == "BASE" else [0.3, 5.0]):
+                n += 1
+                when = "before the new settings can be active" if dl < 1 else "after the adaptation"
+                PRESETS.append(_poc_preset(f"A{i}{n}", cid, sch, desc + f" Fault {dl:g} s after the change, {when}. Scheme {sch}, Tier III.",
+                                           dyn={"event": ev, "t": 0.5, "delta": dl}, code="ADAPT"))
 
 
 def preset_scenario(pid):
@@ -539,7 +572,7 @@ def run_meta(key, pkeys):
     rel = sc.get("relays") or {}
     meta = {
         "key": key, "source": "preset" if pre else "custom", "preset": pre["id"] if pre else None,
-        "code": pre["code"] if pre else None, "name": sc.get("name") or (pre["name"] if pre else "Custom scenario"),
+        "code": pre["code"] if pre else None, "name": pre["name"] if pre else (sc.get("name") or "Custom scenario"),
         "desc": pre["desc"] if pre else "", "engine": "matlab",
         "created": time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(os.path.join(folder, "result.json")))),
         "der": [{"type": u.get("type"), "bus": u.get("bus"), "kva": u.get("kva")} for u in (sc.get("der") or {}).get("units", [])],
@@ -554,9 +587,13 @@ def run_meta(key, pkeys):
     hu = j.get("hunter") or {}                   # Fault Hunter of the OCR runs (poc_hunter)
     aslist = lambda x: x if isinstance(x, list) else ([x] if x else [])   # MATLAB writes one item without a list
     for f in aslist(hu.get("findings")):
-        meta["counts"][f["code"]] = meta["counts"].get(f["code"], 0) + 1
+        if f["code"] == "F-2D":                   # trip downstream of the primary: information, not an outcome
+            continue
+        c = f.get("sub") or f["code"]            # F-1 is shown by its subcode F-1A, F-1B or F-1C
+        meta["counts"][c] = meta["counts"].get(c, 0) + 1
     for c in aslist(hu.get("codes")):
-        meta["counts"].setdefault(c, 1)
+        if not any(k == c or k.startswith(c) for k in meta["counts"]):
+            meta["counts"][c] = 1
     meta["dependability"], meta["security"] = hu.get("dependability"), hu.get("security")
     _write_json(meta_p, meta)
     return meta
