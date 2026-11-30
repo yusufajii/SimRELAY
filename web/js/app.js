@@ -85,10 +85,37 @@ class App {
   }
 
   // ---- stored runs (View mode)
+  // Batches of the catalogue: only the ticked ones are loaded (POU1 holds 5,247 runs).
+  get catBatches() {
+    if (!this._batches) {
+      try { this._batches = JSON.parse(localStorage.getItem("sr2.batches") || "null"); } catch (e) { this._batches = null; }
+      if (!Array.isArray(this._batches)) this._batches = ["DEMO1", "POU1"];
+    }
+    return this._batches;
+  }
+  set catBatches(v) {
+    this._batches = v;
+    try { localStorage.setItem("sr2.batches", JSON.stringify(v)); } catch (e) { /* view only */ }
+  }
   async loadCatalog() {
-    try { this.catalog = (await (await fetch("/api/catalog")).json()).runs || []; }
+    try {
+      const j = await (await fetch(`/api/catalog?batches=${encodeURIComponent(this.catBatches.join(","))}`)).json();
+      this.catalog = j.runs || []; this.batchSizes = j.batches || {};
+    }
     catch (e) { this.catalog = this.catalog || []; }
     return this.catalog;
+  }
+  renderBatches() {
+    const host = $("#cat-batches"), sz = this.batchSizes || {};
+    const ids = Object.keys(sz).length ? Object.keys(sz) : ["DEMO1", "POU1", "POU2"];
+    host.innerHTML = `<span class="f-lab">Batch</span>` + ids.map(b => `<label class="chk${sz[b] === 0 ? " off" : ""}"><input type="checkbox" value="${b}"${this.catBatches.includes(b) ? " checked" : ""}${sz[b] === 0 ? " disabled" : ""}><span>${b}</span><span class="n">${sz[b] ?? ""}</span></label>`).join("");
+    host.querySelectorAll("input").forEach(c => c.onchange = async () => {
+      this.catBatches = [...host.querySelectorAll("input:checked")].map(x => x.value);
+      this._catShow = CAT_PAGE;
+      $("#cat-count").textContent = "Loading";
+      await this.loadCatalog();
+      this.renderCatalog();
+    });
   }
   currentMeta() {
     if (!this.run) return null;
@@ -104,7 +131,7 @@ class App {
   async openCatalog() {
     $("#catalog").classList.remove("hidden");
     this._catOpen = true;
-    if (!this._catFilters) this._catFilters = { q: "", source: "", engine: "", outcome: "", der: "", ftype: "", relay: "", tier: "", label: "", part: "", pen: "", load: "", rf: "", bus: "" };
+    if (!this._catFilters) this._catFilters = { q: "", source: "", engine: "", outcome: "", der: "", derloc: "", ftype: "", relay: "", algo: "", tier: "", label: "", part: "", pen: "", load: "", rf: "", bus: "" };
     this._catShow = CAT_PAGE;
     this.renderCatalog();
     await this.loadCatalog();
@@ -121,8 +148,9 @@ class App {
     if (!m.faults.length) return "None";
     return m.faults.map(f => `${f.type}${f.type === "3PH" ? "" : "-" + String(f.phases || "").toUpperCase()} ${f.at} Rf ${f.rf} Ω`).join("; ");
   }
-  outcomeOf(m) { const c = Object.keys(m.counts || {}); return c.length ? c : ["OK"]; }
+  outcomeOf(m) { const c = Object.keys(m.counts || {}); return c.length ? c : ["CORRECT"]; }
   renderCatalog() {
+    this.renderBatches();
     const F = this._catFilters, runs = this.catalog || [];
     const uniq = a => [...new Set(a)].filter(x => x !== undefined && x !== null && x !== "").sort();
     const camp = runs.filter(m => m.source === "campaign");
@@ -131,10 +159,12 @@ class App {
       source: [["", "Source"], ["preset", "Preset"], ["custom", "Custom"], ["simulink", "Simulink"],
                ...uniq(camp.map(m => m.campaign_title)).map(t => ["campaign:" + t, t])],
       engine: [["", "Engine"], ["matlab", "MATLAB"]],
-      outcome: [["", "Outcome"], ["OK", "OK"], ...["F-1", "F-1A", "F-1B", "F-1C", "F-2", "F-3", "F-4", "F-5", "F-6", "NT"].map(c => [c, c])],
+      outcome: [["", "Outcome"], ["CORRECT", "CORRECT"], ...["F-1", "F-1A", "F-1B", "F-1C", "F-2", "F-3", "F-4", "F-5", "F-6", "NT"].map(c => [c, c])],
       der: [["", "DER"], ["none", "None"], ...uniq(runs.flatMap(m => m.der.map(d => d.type))).map(t => [t, t])],
+      derloc: [["", "DER LOC"], ...uniq(runs.flatMap(m => m.der.map(d => d.bus))).map(b => [b, b])],
       ftype: [["", "Fault"], ["none", "None"], ...uniq(runs.flatMap(m => m.faults.map(f => f.type))).map(t => [t, t])],
       relay: [["", "DUT"], ...uniq(runs.map(m => m.relay)).map(c => [c, c])],
+      algo: [["", "Algorithm"], ...uniq(runs.map(m => m.scheme)).map(c => [c, c])],
       tier: [["", "Tier"], ...TIERS.map(t => [t.id, t.name])],
       label: [["", "Label"], ...uniq(runs.flatMap(m => m.labels || [])).map(l => [l, l])],
     };
@@ -165,19 +195,21 @@ class App {
       if (F.engine && m.engine !== F.engine) return false;
       if (F.outcome && !this.outcomeOf(m).some(c => c === F.outcome || (F.outcome === "F-1" && c.startsWith("F-1")))) return false;
       if (F.der && (F.der === "none" ? m.der.length : !m.der.some(d => d.type === F.der))) return false;
+      if (F.derloc && !m.der.some(d => d.bus === F.derloc)) return false;
+      if (F.algo && m.scheme !== F.algo) return false;
       if (F.ftype && (F.ftype === "none" ? m.faults.length : !m.faults.some(f => f.type === F.ftype))) return false;
       if (F.relay && m.relay !== F.relay) return false;
       if (F.tier && (m.tier || "ORACLE") !== F.tier) return false;
       if (F.label && !(m.labels || []).includes(F.label)) return false;
       if (q) {
         const hay = [m.run_id, String(m.run_no), m.notes, ...(m.labels || []), this.derText(m), this.loadText(m), this.faultText(m), m.relay, tierInfo(m.tier || "ORACLE").name, ...this.outcomeOf(m),
-                     m.part || "", m.topology || ""].join(" ").toLowerCase();
+                     m.part || "", m.topology || "", m.scheme || "", m.batch || ""].join(" ").toLowerCase();
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
       }
       return true;
     });
     const cur = this.run ? this.run.id : null;
-    const out = m => this.outcomeOf(m).map(c => c === "OK" ? `<span class="st ok">OK</span>` : `<span class="st bad">${c}${m.counts[c] > 1 ? " (" + m.counts[c] + ")" : ""}</span>`).join(" ");
+    const out = m => this.outcomeOf(m).map(c => c === "CORRECT" ? `<span class="st ok">CORRECT</span>` : `<span class="st bad">${c}${m.counts[c] > 1 ? " (" + m.counts[c] + ")" : ""}</span>`).join(" ");
     const edit = (key, f, html) => `<td class="ed" data-key="${key}" data-f="${f}"><span class="ed-v">${html}</span><button class="lnk ed-e" title="Edit">Edit</button></td>`;
     const eng = m => m.source === "simulink" ? "Simulink"
       : m.source === "campaign" ? `MATLAB<div class="meta">${esc(m.part)}${m.topology ? " " + esc(m.topology) : ""}</div>`
@@ -191,6 +223,7 @@ class App {
         <td>${esc(this.loadText(m))}</td>
         <td>${esc(this.faultText(m))}</td>
         <td>${esc(Object.keys(m.relay_overrides || {}).length ? "MIXED" : m.relay)}</td>
+        <td>${esc(m.scheme || "")}</td>
         <td>${esc(tierInfo(m.tier || "ORACLE").name)}</td>
         <td>${out(m)}</td>
         <td>${eng(m)}</td>

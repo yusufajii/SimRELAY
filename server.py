@@ -31,6 +31,8 @@ from urllib.parse import urlparse, parse_qs
 
 import numpy as np
 
+import campaign as camp1                   # read-only store of the SimRELAY 1 campaign folders (PoU, 5,247 runs)
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SR2_M = os.path.join(ROOT, "sr2", "matlab")
 SR2_OUT = os.path.join(ROOT, "sr2", "out")
@@ -379,7 +381,98 @@ def read_result(key):
     if os.path.exists(p):
         with open(p, "rb") as f:
             return f.read()
+    rd = camp1.STORE.folder(key)                  # SimRELAY 1 campaign run (batch POU1)
+    if rd:
+        j = camp1.read_json(os.path.join(rd, "result.json.gz"))
+        cp = os.path.join(rd, "cfg.json.gz")
+        cfg = camp1.read_json(cp) if os.path.exists(cp) else None
+        return json.dumps(sr1_adapt(j, key, cfg), allow_nan=False, default=str).encode()
     return None
+
+
+# Labels of the SimRELAY 1 runs under the present Fault Hunter rules (poc_hunter.m), without simulating
+# again: F-1 gets its subcode from the text of the SimRELAY 1 finding, and a sympathetic trip of a relay
+# downstream of the primary becomes F-2D (information only). Relays of SimRELAY 1 and 2 are the same.
+_DOWN = {"A1": {"A2", "A3", "L1"}, "A2": {"A3"}}
+
+
+def sr1_relabel(findings, primary):
+    out = []
+    for f in findings or []:
+        f = dict(f)
+        t = (f.get("title") or "") + " | " + (f.get("text") or "")
+        if f["code"] == "F-1":
+            if "partly blinded" in t or "trip delayed" in t:
+                f["sub"] = "F-1C"
+            elif "nearly blinded" in t:
+                f["sub"] = "F-1B"
+            elif "blinded to fault" in t or "did not detect" in t:
+                f["sub"] = "F-1A"
+            elif "No relay tripped" in t and (f.get("evidence") or {}).get("picked"):
+                f["sub"] = "F-1B"
+        elif f["code"] == "F-2" and f.get("ied") in _DOWN.get(primary or "", set()):
+            f["code"] = "F-2D"
+        out.append(f)
+    return out
+
+
+def sr1_counts(findings):
+    c = {}
+    for f in findings:
+        if f["code"] == "F-2D":
+            continue
+        k = f.get("sub") or f["code"]
+        c[k] = c.get(k, 0) + 1
+    return c
+
+
+_POU1 = {"sig": None, "counts": {}}
+
+
+def pou1_counts(campaign):
+    """run_id -> outcome counts of a campaign under the present rules (read once per change of results.jsonl)."""
+    p = os.path.join(camp1.CAMPAIGNS, campaign, "results.jsonl")
+    sig = (p, os.path.getmtime(p)) if os.path.exists(p) else None
+    if sig != _POU1["sig"]:
+        cnt = {}
+        if sig:
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        r = json.loads(line)
+                    except Exception:
+                        continue
+                    cnt[r["run_id"]] = sr1_counts(sr1_relabel(r.get("findings"), r.get("primary")))
+        _POU1.update(sig=sig, counts=cnt)
+    return _POU1["counts"]
+
+
+def sr1_adapt(j, key, cfg=None):
+    """A SimRELAY 1 campaign run (24.9 kV, 60 Hz, Fault Hunter of SimRELAY 1) in the fields the SimRELAY 2 app reads."""
+    j["id"] = key
+    h = j.get("hunter") or {}
+    pri = ((h.get("faults") or [{}])[0]).get("primary")
+    fs = h["findings"] = sr1_relabel(h.get("findings"), pri)
+    h["codes"] = sorted({f["code"] for f in fs if f["code"] != "F-2D"})
+    h["sub"] = sorted({f["sub"] for f in fs if f.get("sub")})
+    h["info"] = ["F-2D"] if any(f["code"] == "F-2D" for f in fs) else []
+    h.setdefault("faults", [])
+    j["hunter"] = h
+    S = {x["id"]: x.get("s") or {} for x in (cfg or {}).get("ieds") or []}
+    for d in j.get("ied") or []:                   # frozen settings of the run (cfg.json.gz), one group
+        d.setdefault("dut", None)
+        s = S.get(d["id"])
+        d["settings"] = [{"t": 0, "group": "BASE", "curve": "IEC_SI", "51P_pu": s.get("p51"), "51P_tms": s.get("tp"),
+                          "50P_pu": s.get("p50"), "51N_pu": s.get("n51"), "51N_tms": s.get("tn"), "50N_pu": s.get("n50")}] if s else []
+    sc = j.setdefault("scenario", {})
+    sc["comm"] = {"tier": "I"}                       # SimRELAY 1: every relay sees its own CT and VT only
+    j.setdefault("relay_out", [])
+    j.setdefault("goose", [])
+    j.setdefault("links", [])
+    j.setdefault("adapt", None)
+    j["notes"] = (j.get("notes") or []) + ["SimRELAY 1 run of the PoU campaign: IEEE 34 at 24.9 kV, 60 Hz. Labels of the SimRELAY 1 Fault Hunter with the present rules: F-1 subcodes, F-2D for trips downstream of the primary."]
+    j["batch"] = "POU1"
+    return j
 
 
 def preset_ready(pid):
@@ -445,6 +538,25 @@ class Wave:
         self.der_ids = lst(meta.get("der_ids") or [])
 
 
+class WaveNPZ(Wave):
+    """Phasor series of a SimRELAY 1 campaign run (wave.npz and its index wave.json)."""
+    def __init__(self, folder):
+        m = np.load(os.path.join(folder, "wave.npz"))
+        meta = read_json(os.path.join(folder, "wave.json"))
+        self.t = np.asarray(m["t"]).ravel()
+        self.V, self.Ib = m["V"], m["Ib"]
+        self.Ider = m["Ider"].reshape(len(self.t), -1, 3)
+        self.Ifault = m["Ifault"].reshape(len(self.t), -1, 3)
+        self.relay_Vmeas = m["relay_Vmeas"].reshape(len(self.t), -1, 3)
+        self.freq_t = np.asarray(m["freq_t"]).ravel()
+        self.bus_sel = np.asarray(m["bus_sel"]).astype(int)
+        self.dt, self.f0 = float(meta["dt"]), float(meta["f0"])
+        self.tau_dc = meta.get("tau_dc") or [0.01]
+        self.bus_index, self.br_index = meta["bus_index"], meta["br_index"]
+        self.ied_ids, self.ied_br = meta["ied_ids"], [int(x) for x in meta["ied_br"]]
+        self.der_ids = meta.get("der_ids") or []
+
+
 WAVES: "OrderedDict[str, Wave]" = OrderedDict()
 WAVE_LOCK = threading.Lock()
 
@@ -455,9 +567,13 @@ def get_wave(key):
             WAVES.move_to_end(key)
             return WAVES[key]
     folder = os.path.join(RUN_CACHE, key)
-    if not os.path.exists(os.path.join(folder, "wave.mat")):
-        return None
-    w = Wave(folder)
+    if os.path.exists(os.path.join(folder, "wave.mat")):
+        w = Wave(folder)
+    else:
+        rd = camp1.STORE.folder(key)
+        if not rd or not os.path.exists(os.path.join(rd, "wave.npz")):
+            return None
+        w = WaveNPZ(rd)
     with WAVE_LOCK:
         WAVES[key] = w
         while len(WAVES) > 12:
@@ -627,10 +743,46 @@ def save_annotation(key, labels=None, notes=None):
         return cur
 
 
-def catalogue():
+# Batches of the catalogue: the app runs of this version and the campaign folders. Only the batches the
+# viewer ticks are loaded (POU1 alone has 5,247 runs).
+BATCHES = [{"id": "DEMO1", "app": True},
+           {"id": "POU1", "campaign": "PoU-TA-Proteksi-Adaptif"},
+           {"id": "POU2", "campaign": "PoU-2"}]
+
+
+_LOAD_PCT1 = {"Minimum (day)": "40%", "Medium": "70%", "Peak (night)": "100%"}
+
+
+def batch_sizes():
+    out = {}
+    for b in BATCHES:
+        if b.get("app"):
+            out[b["id"]] = len(os.listdir(RUN_CACHE)) if os.path.isdir(RUN_CACHE) else 0
+        else:
+            p = os.path.join(camp1.CAMPAIGNS, b["campaign"], "results.jsonl")
+            out[b["id"]] = sum(1 for _ in open(p, encoding="utf-8")) if os.path.exists(p) else 0
+    return out
+
+
+def catalogue(batches=("DEMO1",)):
     pkeys = _preset_keys()
     ann = load_annotations()
     runs = []
+    for b in BATCHES:                             # campaign batches (SimRELAY 1 store)
+        if b["id"] in batches and b.get("campaign"):
+            cnt = pou1_counts(b["campaign"])
+            for m in camp1.STORE.catalogue_rows():
+                if m["campaign"] != b["campaign"]:
+                    continue
+                m["counts"] = cnt.get(m["run_id"], m["counts"])
+                a = ann.get(m["key"]) or {}
+                m.update({"batch": b["id"], "scheme": "BASE", "tier": "I", "labels": a.get("labels", []), "notes": a.get("notes", ""),
+                          "load": _LOAD_PCT1.get(m["load"], m["load"])})
+                runs.append(m)
+    runs.sort(key=lambda m: m["run_id"])
+    if "DEMO1" not in batches:
+        return {"runs": runs, "batches": batch_sizes()}
+    camp_runs, runs = runs, []
     if os.path.isdir(RUN_CACHE):
         for key in os.listdir(RUN_CACHE):
             if os.path.exists(os.path.join(RUN_CACHE, key, "result.json")):
@@ -651,12 +803,15 @@ def catalogue():
         m["run_id"] = f"{idx[m['key']]:04d}"
         m["labels"] = a.get("labels", [])
         m["notes"] = a.get("notes", "")
+        m["batch"] = "DEMO1"
     runs.sort(key=lambda m: m["run_no"], reverse=True)
-    return {"runs": runs}
+    return {"runs": runs + camp_runs, "batches": batch_sizes()}
 
 
 def reveal(key):
     folder = os.path.join(RUN_CACHE, key)
+    if not os.path.isdir(folder):
+        folder = camp1.STORE.folder(key) or folder
     if not os.path.isdir(folder):
         raise FileNotFoundError("The folder of this run does not exist any more.")
     os.startfile(folder) if sys.platform.startswith("win") else subprocess.Popen(["xdg-open", folder])
@@ -727,7 +882,8 @@ class Handler(SimpleHTTPRequestHandler):
                 sig, mode = q["sig"][0], q.get("mode", ["inst"])[0]
                 return self._json(phasor_series(src, sig) if mode == "phasor" else waveform(src, sig, mode))
             if u.path == "/api/catalog":
-                return self._json(catalogue())
+                bs = [x for x in q.get("batches", ["DEMO1"])[0].split(",") if x]
+                return self._json(catalogue(bs))
             if u.path == "/api/result":
                 key = q["key"][0]
                 if not all(c in "0123456789abcdef" for c in key):

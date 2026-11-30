@@ -388,6 +388,12 @@ table.alarms td:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
 .f-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .f-row select { max-width: 220px; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 3px 0; font-size: 12px; color: var(--text-2); background: transparent; cursor: pointer; }
 .f-row select:hover { border-bottom-color: var(--line-2); }
+.f-batch { gap: 6px 16px; margin-bottom: 2px; }
+.f-batch .f-lab { font-size: 12px; font-weight: 600; color: var(--text); }
+.f-batch .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); cursor: pointer; }
+.f-batch .chk input { margin: 0; accent-color: var(--text); cursor: pointer; }
+.f-batch .chk .n { color: var(--text-2); opacity: .7; font-variant-numeric: tabular-nums; }
+.f-batch .chk.off { opacity: .5; cursor: default; }
 .f-row select.set { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
 .m-body { flex: 1; overflow: auto; min-height: 0; }
 table.cat { width: 100%; border-collapse: collapse; font-size: 12px; }
