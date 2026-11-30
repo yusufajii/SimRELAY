@@ -188,4 +188,5 @@ PoC sekarang bisa dijalankan dari UI:
   kursor.
 - Relay Output Window menampilkan grup setelan aktif, laporan skema (misalnya pickup yang dinaikkan DS-1), dan
   adaptasi lokal DS-2.
-- Preset `P1` sampai `P8` (PoC-061, PoC-103, PoC-043) disiapkan untuk presentasi.
+- Preset presentasi `D1` sampai `D12` (daftar di `POC.md` bagian 4) menggantikan preset lain di UI. Preset lama
+  (E0 sampai E3, C1 sampai C4) hanya dipakai bila `poc/cases.json` tidak ada.

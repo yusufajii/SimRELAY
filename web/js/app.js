@@ -73,7 +73,7 @@ class App {
 
   // Download every preset run (MATLAB) in the background so switching is instant.
   async prefetch() {
-    for (const p of this.init.presets) {
+    for (const p of this.init.presets.slice(0, 5)) {      // the rest loads on demand (72 presets)
       if (this.runCache.has("matlab|preset:" + p.id)) continue;
       try {
         const st = await (await fetch("/api/status")).json();
@@ -131,7 +131,7 @@ class App {
       source: [["", "Source"], ["preset", "Preset"], ["custom", "Custom"], ["simulink", "Simulink"],
                ...uniq(camp.map(m => m.campaign_title)).map(t => ["campaign:" + t, t])],
       engine: [["", "Engine"], ["matlab", "MATLAB"]],
-      outcome: [["", "Outcome"], ["OK", "OK"], ...["F-1", "F-2", "F-3", "F-4", "F-5", "F-6", "NT"].map(c => [c, c])],
+      outcome: [["", "Outcome"], ["OK", "OK"], ...["F-1", "F-1A", "F-1B", "F-1C", "F-2", "F-3", "F-4", "F-5", "F-6", "NT"].map(c => [c, c])],
       der: [["", "DER"], ["none", "None"], ...uniq(runs.flatMap(m => m.der.map(d => d.type))).map(t => [t, t])],
       ftype: [["", "Fault"], ["none", "None"], ...uniq(runs.flatMap(m => m.faults.map(f => f.type))).map(t => [t, t])],
       relay: [["", "DUT"], ...uniq(runs.map(m => m.relay)).map(c => [c, c])],
@@ -163,7 +163,7 @@ class App {
       if (F.rf && String(m.rf) !== F.rf) return false;
       if (F.bus && !m.faults.some(f => f.at === F.bus)) return false;
       if (F.engine && m.engine !== F.engine) return false;
-      if (F.outcome && !this.outcomeOf(m).includes(F.outcome)) return false;
+      if (F.outcome && !this.outcomeOf(m).some(c => c === F.outcome || (F.outcome === "F-1" && c.startsWith("F-1")))) return false;
       if (F.der && (F.der === "none" ? m.der.length : !m.der.some(d => d.type === F.der))) return false;
       if (F.ftype && (F.ftype === "none" ? m.faults.length : !m.faults.some(f => f.type === F.ftype))) return false;
       if (F.relay && m.relay !== F.relay) return false;
@@ -386,6 +386,8 @@ class App {
       if (e.type === "FAULT_ON") this.markers.push({ t: e.t, kind: "fault", label: e.id });
       if (e.type === "CB_OPEN") this.markers.push({ t: e.t, kind: "cb", label: e.id + " open" });
       if (e.type === "DER_TRIP") this.markers.push({ t: e.t, kind: "der", label: e.id + " trip" });
+      if (e.type === "DER_CONNECT") this.markers.push({ t: e.t, kind: "der", label: e.id + " in" });
+      if (e.type === "ADAPT_SEND") this.markers.push({ t: e.t, kind: "der", label: "SG" });
       if (e.type === "ISLAND") this.markers.push({ t: e.t, kind: "der", label: "Island" });
     }
     for (const e of run.events_relay) if (e.type === "TRIP") this.markers.push({ t: e.t, kind: "trip", label: e.id + " TRIP" });
@@ -654,7 +656,7 @@ class App {
   infoHTML(key) {
     const sw = c => `<i class="tile-sw ${c}"></i>`;
     if (key === "alarm") return `<b>SCADA alarm states</b>${ANN_KEY.map(([c, code, t, bl]) => `<div class="ir">${sw(c)}<span><b>${code}</b> ${t}${bl ? ", blinking" : ""}</span></div>`).join("")}<div class="ir">${sw("")}<span>Normal</span></div><p>States follow the RTU scan rate. Click a tile to open its information panel.</p>`;
-    if (key === "soe") return `<b>Sequence of events</b><p>Records downloaded from field IEDs, time-stamped by each IED. The operator receives them only after the event.</p><p>Timer Set is the time delay from the relay curve at the current the relay measures one power cycle after pickup, when its one-cycle measuring filter has settled. It is N/A when the element resets or the relay trips within that cycle.</p>${["fault", "pickup", "dir", "trip", "cbopen", "cbclose", "dropout", "dertrip", "island", "cleared"].map(k => `<div class="ir">${EV[k].svg}<span>${EV[k].label}</span></div>`).join("")}`;
+    if (key === "soe") return `<b>Sequence of events</b><p>Records downloaded from field IEDs, time-stamped by each IED. The operator receives them only after the event.</p><p>Timer Set is the time delay from the relay curve at the current the relay measures one power cycle after pickup, when its one-cycle measuring filter has settled. It is N/A when the element resets or the relay trips within that cycle.</p>${["fault", "pickup", "dir", "trip", "cbopen", "cbclose", "dropout", "dertrip", "derin", "adapt", "island", "cleared"].map(k => `<div class="ir">${EV[k].svg}<span>${EV[k].label}</span></div>`).join("")}`;
     if (key === "rout") return `<b>Relay Output Window</b><p>Text printed by the device under test of each IED during the run (the field out of its MATLAB state), up to the playback cursor. Adaptive algorithms will report here, for example their switching table, the estimated operating state or missing data.</p>`;
     if (key === "phasor") return `<b>Output phasor</b><p>Phasors of the channels shown in the output waveform, at the playback cursor. Angles are referred to ${this.phasor.refText || "phase A of the first channel"}. N is the phasor sum of A, B and C (3I0 or 3V0). Values are fundamental components; Inst is the instantaneous fundamental value.</p>`;
     if (key === "tier") return `<b>Communication tier</b>${TIERS.map(t => `<p><b>${t.name}.</b> ${t.desc}</p>`).join("")}<p>The tier sets the communication network on the diagram (layer Communication network) and the data each viewpoint can see in the SCADA Alarm panel. In this stage the MATLAB simulation itself is the same for every tier: it models the Sampled Values to each device under test and the GOOSE trip to its breaker. Channel models per tier, fallback states and setting groups follow the communication proposal and are not simulated yet. Runs stored without a tier are Oracle runs.</p>`;

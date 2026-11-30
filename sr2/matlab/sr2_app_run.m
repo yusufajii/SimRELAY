@@ -71,12 +71,19 @@ for k = 1:numel(units)
     d.frt_q = ~strcmp(getf(u, 'frt', 'Q'), 'P');
     d.neg_seq = logical(getf(u, 'neg_seq', false)); d.mc = logical(getf(u, 'momentary_cessation', false));
     d.trip_at = getf(u, 'trip_at', -1); if isempty(d.trip_at), d.trip_at = -1; end
+    d.connect_at = getf(u, 'connect_at', -1); if isempty(d.connect_at), d.connect_at = -1; end
     if isfield(u, 'imax') && ~isempty(u.imax), d.imax = u.imax; end
     if isfield(u, 'irradiance') && ~isempty(u.irradiance), d.irr = reshape(u.irradiance, [], 2); end
     r = RT.(char(getf(u, 'rt_cat', 'III'))); d.uv1 = r(1, :); d.uv2 = r(2, :);
     d.t_anti_island = getf(u, 't_anti_island', 2.0);
     fn = fieldnames(d);
     for q = 1:numel(fn), ders(k).(fn{q}) = d.(fn{q}); end
+end
+rel0 = getf(A, 'relays', struct()); dyn = getf(rel0, 'dynamic', struct());
+if isfield(dyn, 'event') && ~isempty(ders)          % condition change of the adaptability test
+    for k = 1:numel(ders)
+        if strcmp(dyn.event, 'DER_IN'), ders(k).connect_at = dyn.t; else, ders(k).trip_at = dyn.t; end
+    end
 end
 sc.ders = ders;
 % faults (DP-2 names; the SimRELAY 1 names are translated)
@@ -126,7 +133,7 @@ for j = 1:numel(net.ieds)
             duts(end + 1) = struct('id', ['PROBE-' id], 'fcn', 'sr2_dut_probe', 'ied', id, ...
                 'params', struct('pickup', round(pick, 1), 'delay', DELAY.(id))); %#ok<AGROW>
         case 'OCR'                                  % overcurrent relay with the settings of the scheme
-            if isempty(S), [S, pc, notes] = ocr_settings(rel, sc, net, notes); end
+            if isempty(S), [S, pc, notes, sc] = ocr_settings(rel, sc, net, notes); end
             k = find(strcmp({S.id}, id), 1);
             duts(end + 1) = struct('id', ['OCR-' id], 'fcn', 'sr2_dut_ocr', 'ied', id, 'params', rmfield(S(k), 'id')); %#ok<AGROW>
     end
@@ -135,9 +142,14 @@ sc.duts = duts;
 sc.poc_case = pc;
 end
 
-function [S, c, notes] = ocr_settings(rel, sc, net, notes)
+function [S, c, notes, sc] = ocr_settings(rel, sc, net, notes)
 % Settings of the OCR relays for the scheme of the scenario (poc_scheme, the same code as poc_run).
 % A PoC case (relays.case) is taken from poc/cases.json; otherwise the case is read from the scenario.
+% relays.dynamic (event DER_IN or DER_OUT at t) makes it an adaptability test: the scheme gets the
+% settings of the state before and after the change as setting groups 1 and 2. DS-1, LUT-1 and LUT-2
+% switch through the central unit P (sc.adapt) after the computation time of the scheme for the
+% new state, measured here with the same code; DS-2 keeps measuring its load (relearn); BASE stays
+% frozen. On Tier III every adaptive scheme also sends transfer trip to its DERs.
 persistent SB CS
 root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 if isempty(SB), L = load(fullfile(root, 'poc', 'sr2', 'settings_base.mat')); SB = L.S; end
@@ -162,15 +174,50 @@ if own                                          % case of a custom scenario: fir
         c.fleet = ['ISL@' D(2).bus]; c.pen = round(100 * (D(1).kva + D(2).kva) / 1769);
     end
 end
+dyn = getf(rel, 'dynamic', struct());
 try
-    if own && strcmp(scheme, 'DS-1')
+    if isfield(dyn, 'event') && any(strcmp(scheme, {'DS-1', 'LUT-1', 'LUT-2'}))
+        cb = c; ca = c; z = c; z.pen = 0; z.fleet = 'none';
+        if strcmp(dyn.event, 'DER_IN'), cb = z; else, ca = z; end
+        poc_scheme(scheme, ca, net, SB);                           % warm start of the tables
+        S1 = poc_scheme(scheme, cb, net, SB);
+        t0 = tic; S2 = poc_scheme(scheme, ca, net, SB); tc = toc(t0);
+        tc = max(tc, 0.01);                                         % one application cycle of P at least
+        G1 = gset(S1, 'SG1'); G2 = gset(S2, 'SG2');
+        S = S1;
+        for j = 1:numel(S)
+            S(j).group = 'SG1';
+            S(j).groups = [G1(j), G2(j)];
+            S(j).note = [S1(j).note(:).', {sprintf('Setting group SG2 (%s) held for the state after the change', S2(j).group)}];
+        end
+        on = double(~strcmp(dyn.event, 'DER_IN'));
+        ids = arrayfun(@(d) [d.id '.ST'], sc.ders, 'UniformOutput', false);
+        sc.adapt = struct('scheme', scheme, 'sigs', {ids}, 'states', [on * ones(1, numel(ids)); (1 - on) * ones(1, numel(ids))], ...
+            't_comp', [tc tc], 'g0', 1, 'label', {{'SG1', 'SG2'}});
+        notes{end + 1} = sprintf('%s computes the settings of the new state in %.3f s (measured on this computer).', scheme, tc);
+    elseif own && strcmp(scheme, 'DS-1')
         [S, ~, ~] = poc_scheme(scheme, c, net, SB, sc);
     else
         [S, ~, ~] = poc_scheme(scheme, c, net, SB);
     end
+    if strcmp(scheme, 'DS-2') && isfield(dyn, 'event')
+        for j = 1:numel(S), S(j).relearn = 1.0; S(j).note = {'Local adaptation: load measured until 0.1 s and again every 1 s, 50 elements blocked by the downstream relay'}; end
+    end
+    if strcmp(upper(char(sc.comm.tier)), 'III') && ~strcmp(scheme, 'BASE')
+        for j = 1:numel(S), S(j).tt = true; end                   % transfer trip on Tier III for every adaptive scheme
+    end
 catch ME
     notes{end + 1} = sprintf('Scheme %s is not available for this scenario (%s); BASE settings were used.', scheme, ME.message);
     [S, ~, ~] = poc_scheme('BASE', c, net, SB);
+end
+end
+
+function G = gset(S, name)
+% one setting group per relay: the settings the relay core reads when the group is activated
+G = struct('p51', {}, 'tms_p', {}, 'p50', {}, 'n51', {}, 'tms_n', {}, 'n50', {}, 'group', {});
+for j = 1:numel(S)
+    G(j) = struct('p51', S(j).p51, 'tms_p', S(j).tms_p, 'p50', S(j).p50, 'n51', S(j).n51, 'tms_n', S(j).tms_n, ...
+        'n50', S(j).n50, 'group', name);
 end
 end
 
@@ -259,6 +306,8 @@ for e = R.events
         case 'CB_CLOSE', es(end + 1) = sev(e.t, 'CB_CLOSE', e.ied, sprintf('Manual operation: %s CLOSE', e.ied)); %#ok<AGROW>
         case 'ISLAND', es(end + 1) = sev(e.t, 'ISLAND', 'SUB', e.text); %#ok<AGROW>
         case 'DER_TRIP', es(end + 1) = sev(e.t, 'DER_TRIP', e.ied, e.text); %#ok<AGROW>
+        case 'DER_CONNECT', es(end + 1) = sev(e.t, 'DER_CONNECT', e.ied, e.text); %#ok<AGROW>
+        case {'ADAPT_DETECT', 'ADAPT_SEND'}, es(end + 1) = sev(e.t, e.kind, 'P', e.text); %#ok<AGROW>
         case 'TRIP_RX', er(end + 1) = rev(e.t, e.ied, 'GOOSE', 'info', sprintf('%s CB interface: %s', e.ied, e.text)); %#ok<AGROW>
         case 'GOOSE_LOST', er(end + 1) = rev(e.t, e.ied, 'ALARM', 'info', sprintf('%s %s', e.ied, e.text)); %#ok<AGROW>
         case 'GOOSE_OK', er(end + 1) = rev(e.t, e.ied, 'ALARM', 'info', sprintf('%s %s', e.ied, e.text)); %#ok<AGROW>
@@ -279,6 +328,10 @@ P.energized = energized; P.freq = repmat(cfg.f0, nk, 1); P.sub = logical(R.sub(k
 P.ied = num2cell(ied); P.der = num2cell(der); P.faults = num2cell(faults);
 P.events_sim = num2cell(es); P.events_relay = num2cell(er); P.events_scada = {};
 P.relay_out = num2cell(rout); P.notes = notes;
+P.adapt = [];
+if isfield(R, 'adapt') && ~isempty(R.adapt)          % adaptation unit P: detection and command times
+    P.adapt = struct('scheme', cfg.adapt.scheme, 't_comp', cfg.adapt.t_comp(2), 'log', {num2cell(R.adapt.log)});
+end
 P.goose = num2cell(R.goose); P.links = num2cell(R.links);
 P.comm = comm_export(R);
 P.hunter = ground_truth(net, cfg);
@@ -286,9 +339,9 @@ if any(strcmp({cfg.duts.fcn}, 'sr2_dut_ocr'))       % Fault Hunter of the PoC (p
     anchor = [];
     if isfield(R.sc, 'poc_case') && ~isempty(R.sc.poc_case), anchor = poc_run('anchor', R.sc.poc_case); end
     H = poc_hunter(R, anchor);
-    P.hunter.codes = H.codes; P.hunter.findings = H.findings; P.hunter.confusion = H.confusion;
+    P.hunter.codes = H.codes; P.hunter.sub = H.sub; P.hunter.info = H.info; P.hunter.findings = H.findings; P.hunter.confusion = H.confusion;
     P.hunter.dependability = H.dependability; P.hunter.security = H.security;
-    P.hunter.note = 'Fault Hunter of the PoC (poc_hunter): F-1, F-2, F-3, F-6, NT';
+    P.hunter.note = 'Fault Hunter of the PoC (poc_hunter): F-1A, F-1B, F-1C, F-2, F-3, F-6, NT; F-2D information only';
 end
 P.topology = sr2_topology(net, R.sc);
 end

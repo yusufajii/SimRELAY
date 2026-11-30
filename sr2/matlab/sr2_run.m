@@ -29,6 +29,8 @@ R.cb = st.log.cb(1:n, :); R.fault = st.log.fault(1:n, :); R.der_on = st.log.der_
 R.dut_trip = st.log.trip(1:n, :);
 R.events = st.ev; R.goose = st.goose; R.sv = st.sv; R.dut = st.dut;
 R.sub = st.log.sub(1:n); R.prog = st.log.prog(1:n, :); R.rout = st.rout; R.rev = st.rev;
+R.adapt = [];
+if isfield(st, 'ad'), R.adapt = st.ad; end   % adaptation unit P: detections and setting group commands
 R.comm = st.comm;                           % communication network of the tier: handlers, deliveries, counters
 R.dut_rx = st.dut_rx;                       % tier messages delivered to each device under test, per protocol
 R.links = struct('id', {}, 'kind', {}, 'sent', {}, 'lost', {}, 'delivered', {});
