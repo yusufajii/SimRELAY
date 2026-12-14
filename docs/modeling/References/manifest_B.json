@@ -1,0 +1,487 @@
+[
+  {
+    "file": "03_IEEE/NREL_Research_Roadmap_Grid-Forming_Inverters_2020.pdf",
+    "title": "Research Roadmap on Grid-Forming Inverters (NREL/TP-5D00-73476)",
+    "authors_or_org": "Y. Lin, J. H. Eto, B. B. Johnson, J. D. Flicker, R. H. Lasseter, H. N. Villegas Pico, G.-S. Seo, B. J. Pierre, A. Ellis (NREL, LBNL, Sandia, UW, UW-Madison)",
+    "year": 2020,
+    "url": "https://www.nlr.gov/docs/fy21osti/73476.pdf",
+    "topic": "1. Grid-forming (GFM) inverter-based PV modeling",
+    "supports": "Justifies modeling the GFM PV unit as a voltage source behind an impedance whose output is bounded by a hard current limit, unlike a synchronous machine.",
+    "highlights": [
+      {
+        "page": 38,
+        "text": "power inverters have hard current limits that could greatly restrict the current dynamic voltage recovery capability of future power grids"
+      }
+    ],
+    "key_values": {}
+  },
+  {
+    "file": "03_IEEE/UNIFI_Specifications_GFM_IBR_v2_2024.pdf",
+    "title": "UNIFI Specifications for Grid-Forming Inverter-Based Resources, Version 2 (UNIFI-2024-2-1)",
+    "authors_or_org": "UNIFI Consortium (NREL, U.S. DOE SETO)",
+    "year": 2024,
+    "url": "https://www.nlr.gov/docs/fy24osti/89269.pdf",
+    "topic": "1. Grid-forming (GFM) inverter-based PV modeling",
+    "supports": "Justifies a GFM current limit around 1.5 pu (short-time overcurrent rating) and letting the GFM source supply negative-sequence current within its limit during unbalanced faults.",
+    "highlights": [
+      {
+        "page": 14,
+        "text": "provides 1.5 times full-rated current for 2 s"
+      },
+      {
+        "page": 13,
+        "text": "Instead of opposing the flow of negative sequence current, a GFM IBR should provide negative sequence current"
+      }
+    ],
+    "key_values": {
+      "GFM_short_time_overcurrent_pu": 1.5,
+      "GFM_overcurrent_duration_s": 2
+    }
+  },
+  {
+    "file": "03_IEEE/NERC_GFM_Functional_Specification_BESS_2023.pdf",
+    "title": "White Paper: Grid Forming Functional Specifications for BPS-Connected Battery Energy Storage Systems",
+    "authors_or_org": "NERC (IRPS)",
+    "year": 2023,
+    "url": "https://www.nerc.com/comm/RSTC_Reliability_Guidelines/White_Paper_GFM_Functional_Specification.pdf",
+    "topic": "1. Grid-forming (GFM) inverter-based PV modeling",
+    "supports": "Justifies a GFM fault current injection of 1 to 1.5 pu and keeping GFM behavior (no switch to GFL) while the current limiter is active.",
+    "highlights": [
+      {
+        "page": 38,
+        "text": "Fast short-circuit current injection on both magnitude (typical 1 pu or 1.5 pu at zero voltage)"
+      },
+      {
+        "page": 41,
+        "text": "Switching to GFL mode from GFM mode at the current limit is not permitted."
+      }
+    ],
+    "key_values": {
+      "GFM_fault_current_pu": [
+        1.0,
+        1.5
+      ],
+      "injection_start_ms": 5,
+      "injection_full_ms": 30
+    }
+  },
+  {
+    "file": "06_Papers/Baeckeland_Overcurrent_Limiting_GFM_Inverters_Review_IEEE-TPEL_2024.pdf",
+    "title": "Overcurrent Limiting in Grid-Forming Inverters: A Comprehensive Review and Discussion (IEEE Trans. Power Electronics 39(11), NREL author manuscript)",
+    "authors_or_org": "N. Baeckeland, D. Chatterjee, M. Lu, B. Johnson, G.-S. Seo",
+    "year": 2024,
+    "url": "https://www.nlr.gov/docs/fy24osti/88404.pdf",
+    "topic": "1. Grid-forming (GFM) inverter-based PV modeling",
+    "supports": "Justifies a per-phase current limiter on the GFM model (current saturation at Imax, including unbalanced faults) and contrasts it with the 5 to 10 pu capability of synchronous generators.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "SGs, on the other hand, can deliver 5–10× their rated current for a certain period of time without damage"
+      },
+      {
+        "page": 6,
+        "text": "the output current should never exceed the maximum rated current, Imax, even in the worst-case scenario"
+      },
+      {
+        "page": 15,
+        "text": "the GFM inverter current must be limited such that all phases individually do not exceed the maximum rated current"
+      }
+    ],
+    "key_values": {
+      "SG_short_time_current_pu": [
+        5,
+        10
+      ]
+    }
+  },
+  {
+    "file": "03_IEEE/NREL_Fault_Characteristics_Inverter-Based_DG_2010.pdf",
+    "title": "Understanding Fault Characteristics of Inverter-Based Distributed Energy Resources (NREL/TP-550-46698)",
+    "authors_or_org": "J. Keller, B. Kroposki (NREL)",
+    "year": 2010,
+    "url": "https://www.nlr.gov/docs/fy10osti/46698.pdf",
+    "topic": "2. Grid-following (GFL) inverter fault current behavior",
+    "supports": "Justifies a GFL fault current of about 1.2 pu sustained for several cycles (measured LVRT test) versus the older 2 pu rule of thumb.",
+    "highlights": [
+      {
+        "page": 44,
+        "text": "Low voltage ride-through test of an inverter showed that it could produce 1.2 times peak current for a period of approximately 7 cycles"
+      },
+      {
+        "page": 44,
+        "text": "a “rule of thumb” of 2 times rated continuous current for DER"
+      }
+    ],
+    "key_values": {
+      "GFL_fault_current_pu_measured": 1.2,
+      "duration_cycles": 7,
+      "rule_of_thumb_pu": 2
+    }
+  },
+  {
+    "file": "03_IEEE/NERC_Reliability_Guideline_BPS_IBR_Performance_2018.pdf",
+    "title": "Reliability Guideline: BPS-Connected Inverter-Based Resource Performance",
+    "authors_or_org": "NERC (IRPTF)",
+    "year": 2018,
+    "url": "https://www.nerc.com/comm/RSTC_Reliability_Guidelines/Inverter-Based_Resource_Performance_Guideline.pdf",
+    "topic": "2. Grid-following (GFL) inverter fault current behavior",
+    "supports": "Justifies modeling the GFL inverter as current limited during faults and representing ride-through instead of momentary cessation outside 0.9 to 1.1 pu.",
+    "highlights": [
+      {
+        "page": 32,
+        "text": "Large changes in terminal voltage will likely cause the inverter to reach a current limit."
+      },
+      {
+        "page": 9,
+        "text": "The majority of inverters are configured to momentary cease injection of current for voltages outside the continuous operating range"
+      }
+    ],
+    "key_values": {
+      "continuous_voltage_range_pu": [
+        0.9,
+        1.1
+      ]
+    }
+  },
+  {
+    "file": "03_IEEE/PNNL_IBR_Negative-Sequence_Current_Review_2024.pdf",
+    "title": "Impact of Inverter-Based Resources on Grid Protection: A Review of Negative-Sequence Current Generation (PNNL-36069)",
+    "authors_or_org": "X. Lyu, J. Xie (PNNL), T. E. McDermott (Meltran)",
+    "year": 2024,
+    "url": "https://www.osti.gov/servlets/purl/2377006",
+    "topic": "2. Grid-following (GFL) inverter fault current behavior",
+    "supports": "Justifies a GFL model with no zero-sequence contribution, a current limited sustained fault current, and suppressed or controlled negative-sequence injection.",
+    "highlights": [
+      {
+        "page": 6,
+        "text": "IBR fault currents typically lack a zero-sequence component, and negative-sequence current is often partially or fully suppressed depending on the control algorithm"
+      },
+      {
+        "page": 6,
+        "text": "The sustained fault current magnitude from PV systems and WTs is typically low due to inverter current limitation."
+      }
+    ],
+    "key_values": {
+      "initial_transient_cycles": [
+        0.5,
+        1.5
+      ]
+    }
+  },
+  {
+    "file": "06_Papers/Cao_Review_Control-Based_Protection_IBR_PowerTech_2023.pdf",
+    "title": "Review and Evaluation of Control-Based Protection Solutions for Converter-Dominated Power Systems (2023 IEEE Belgrade PowerTech, accepted manuscript)",
+    "authors_or_org": "S. Cao, Q. Hong, D. Liu, C. Booth (University of Strathclyde)",
+    "year": 2023,
+    "url": "https://strathprints.strath.ac.uk/86460/1/Cao_etal_IEEE_BPT_2023_Review_and_evaluation_of_control_based_protection.pdf",
+    "topic": "2. Grid-following (GFL) inverter fault current behavior",
+    "supports": "Justifies an inverter fault current of 1 to 2 pu, far below synchronous generators, as the cause of reduced protection sensitivity.",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "fault currents contributed by converters are significantly lower than SGs, i.e. typically in the range of 1-2 p.u"
+      }
+    ],
+    "key_values": {
+      "converter_fault_current_pu": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "file": "06_Papers/SINTEF_Reigstad_Fault_Current_Contribution_DG_2016.pdf",
+    "title": "Fault current contribution from DG (Nordic Workshop on Power System Protection and Control, slides)",
+    "authors_or_org": "T. I. Reigstad (SINTEF Energi)",
+    "year": 2016,
+    "url": "https://www.ntnu.edu/documents/1263763591/1269572391/SINTEF+Reigstad+Fault+current+contribution+from+DG.pdf/261b6be5-95ed-4318-a5a6-3f09703653aa",
+    "topic": "3. Synchronous generator (small DG) modeling for short circuit",
+    "supports": "Justifies typical small synchronous generator reactances (Xd'' 0.09 to 0.17 pu, Xd' 0.13 to 0.20 pu) and a peak fault contribution of about 6 times rated current.",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "Peak ac‐component: ~6 times rated"
+      },
+      {
+        "page": 4,
+        "text": "Xd˝ 0.09 – 0.17 0 – 6 Cycles"
+      },
+      {
+        "page": 4,
+        "text": "Xd΄ 0.13 – 0.20 6 cycles to 5 sec."
+      }
+    ],
+    "key_values": {
+      "Xd_subtransient_pu": [
+        0.09,
+        0.17
+      ],
+      "Xd_transient_pu": [
+        0.13,
+        0.2
+      ],
+      "Xd_pu": [
+        1.7,
+        3.3
+      ],
+      "X0_pu": [
+        0.06,
+        0.09
+      ],
+      "peak_ac_fault_current_x_rated": 6
+    }
+  },
+  {
+    "file": "03_IEEE/NERC_Inter-Entity_Short-Circuit_Model_2022.pdf",
+    "title": "Technical Report: Inter-Entity Short-Circuit Model",
+    "authors_or_org": "NERC",
+    "year": 2022,
+    "url": "https://www.nerc.com/comm/RSTC_Reliability_Guidelines/Inter-entity_short-circuit_model_technical_report_July2022.pdf",
+    "topic": "3. Synchronous generator (small DG) modeling for short circuit",
+    "supports": "Justifies using the subtransient reactance of the synchronous DG for maximum fault current and including both synchronous and inverter-based DG in short-circuit studies.",
+    "highlights": [
+      {
+        "page": 8,
+        "text": "fault currents are usually derived by utilization of the sub-transient reactance values"
+      },
+      {
+        "page": 6,
+        "text": "Nonsynchronous powered generating resources and synchronous generation are sources of fault current"
+      }
+    ],
+    "key_values": {
+      "PRC-027_restudy_trigger_fault_current_change_pct": 15
+    }
+  },
+  {
+    "file": "03_IEEE/EPRI_Survey_Distribution_Protection_DG_Integration_2013.pdf",
+    "title": "Protecting the Modern Distribution Grid: EPRI Survey on Distribution Protection with Emphasis on Distributed Generation Integration Practices (3002001277)",
+    "authors_or_org": "EPRI",
+    "year": 2013,
+    "url": "https://restservice.epri.com/publicdownload/000000003002001277/0/Product",
+    "topic": "4. DER interface transformer winding and zero-sequence current",
+    "supports": "Justifies the choice of DER interface transformer winding: a grounded-wye/delta (YNd) unit acts as a zero-sequence source that desensitizes substation ground protection and can cause sympathetic tripping.",
+    "highlights": [
+      {
+        "page": 68,
+        "text": "the Yg-D configuration acts as a ground source and can increase the ground fault current"
+      },
+      {
+        "page": 68,
+        "text": "the zero-sequence current is divided between the utility and DG connection"
+      },
+      {
+        "page": 49,
+        "text": "Ground source transformer connection on load or DG"
+      },
+      {
+        "page": 19,
+        "text": "43% recommending grounded wye – grounded wye (Yg-Yg) for the interface transformer"
+      }
+    ],
+    "key_values": {
+      "utilities_recommending_YgYg_pct": 43,
+      "sympathetic_trip_cause_ground_source_xfmr_pct": 17.6
+    }
+  },
+  {
+    "file": "06_Papers/SEL_Behrendt_Protection_Unexpected_Delta_Sources_2002.pdf",
+    "title": "Protection for Unexpected Delta Sources (29th WPRC 2002 / 57th Georgia Tech PRC 2003)",
+    "authors_or_org": "K. Behrendt (Schweitzer Engineering Laboratories)",
+    "year": 2002,
+    "url": "https://selinc.com/api/download/2621",
+    "topic": "4. DER interface transformer winding and zero-sequence current",
+    "supports": "Justifies that a delta winding on the grid side (Dyn) blocks zero-sequence current, so DG behind it is an ungrounded source that is hard to detect for ground faults.",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "improving load balance and blocking zero-sequence current flow, which simplifies ground fault protection"
+      },
+      {
+        "page": 2,
+        "text": "these delta-wye transformers become sources of fault current that can be difficult to detect and isolate"
+      }
+    ],
+    "key_values": {}
+  },
+  {
+    "file": "06_Papers/Norshahrani_Protection_Strategies_Renewable_DG_Energies_2017.pdf",
+    "title": "Progress on Protection Strategies to Mitigate the Impact of Renewable Distributed Generation on Distribution Systems (Energies 10(11), 1864)",
+    "authors_or_org": "M. Norshahrani, H. Mokhlis, A. H. A. Bakar, J. J. Jamian, S. Sukumar",
+    "year": 2017,
+    "url": "https://www.mdpi.com/1996-1073/10/11/1864/pdf",
+    "topic": "5. Impacts of DER penetration and location on distribution protection",
+    "supports": "Justifies the failure modes studied (false tripping, protection blinding, unintentional islanding, failed reclosing) as the recognized impacts of DER on conventional feeder protection.",
+    "highlights": [
+      {
+        "page": 3,
+        "text": "false tripping in feeder and generation unit, protection blinding, undesirable network islanding and prevent asynchronous re-closing"
+      }
+    ],
+    "key_values": {
+      "anti_islanding_max_delay_s": 2
+    }
+  },
+  {
+    "file": "06_Papers/SEL_Hou_Fault_Resistance_Coverage_Grounding_Methods_2010.pdf",
+    "title": "Comparing Fault Resistance Coverage of Different Distribution System Grounding Methods (37th WPRC)",
+    "authors_or_org": "D. Hou (Schweitzer Engineering Laboratories)",
+    "year": 2010,
+    "url": "https://selinc.com/api/download/8498",
+    "topic": "6. Fault modeling and fault resistance",
+    "supports": "Justifies a fault resistance sweep in the order of 0 to about 70 ohm for ground faults detectable by conventional ground overcurrent relays, and links resistance coverage to the neutral grounding method.",
+    "highlights": [
+      {
+        "page": 10,
+        "text": "A ground fault relay pickup setting is normally between 100 and 300 A"
+      },
+      {
+        "page": 10,
+        "text": "fault resistance coverage on a 12.5 kV system"
+      },
+      {
+        "page": 10,
+        "text": "the ground fault resistance coverage cannot be larger than 320"
+      },
+      {
+        "page": 2,
+        "text": "The fault resistance also depends upon the ground surface materials and earth resistance."
+      }
+    ],
+    "key_values": {
+      "ground_relay_pickup_A": [
+        100,
+        300
+      ],
+      "max_fault_resistance_coverage_ohm_12p5kV": 72,
+      "coverage_limit_with_unbalance_ohm": 320
+    }
+  },
+  {
+    "file": "06_Papers/SEL_Hou_High-Impedance_Fault_Detection_Field_Tests_2009.pdf",
+    "title": "High-Impedance Fault Detection: Field Tests and Dependability Analysis (36th WPRC)",
+    "authors_or_org": "D. Hou (Schweitzer Engineering Laboratories)",
+    "year": 2009,
+    "url": "https://selinc.com/api/download/6376/?lang=en",
+    "topic": "6. Fault modeling and fault resistance",
+    "supports": "Justifies setting the upper bound of the bolted/low-resistance fault sweep below the high-impedance region, whose minimum is about 95 ohm.",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "High-impedance faults are those with a high resistance in the fault path."
+      },
+      {
+        "page": 2,
+        "text": "we can conclude that the minimum high-impedance fault resistance (approximately 95"
+      }
+    ],
+    "key_values": {
+      "min_HIF_resistance_ohm": 95
+    }
+  },
+  {
+    "file": "03_IEEE/NREL_ZIP_Time-Voltage-Dependent_Load_Profiles_2021.pdf",
+    "title": "Framework to Develop Time- and Voltage-Dependent Building Load Profiles Using Polynomial Load Models (IEEE Access 9)",
+    "authors_or_org": "A. Parker, M. A. Alkrch, K. James, A. Almaghrebi, M. A. Alahmad (NREL, Univ. Nebraska)",
+    "year": 2021,
+    "url": "https://www.nlr.gov/docs/fy21osti/79067.pdf",
+    "topic": "7. Static load modeling and load level variation",
+    "supports": "Justifies static ZIP (here constant impedance) load models and load level variation over the day and season.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "compiles available component data in the form of static ZIP load model parameters"
+      },
+      {
+        "page": 1,
+        "text": "active power is expected to be 3% to 14% lower than nominal, depending on the season and time of day"
+      }
+    ],
+    "key_values": {
+      "P_drop_for_10pct_V_drop_pct_least_sensitive": [
+        3,
+        14
+      ],
+      "P_drop_for_10pct_V_drop_pct_most_sensitive": [
+        9,
+        20
+      ]
+    }
+  },
+  {
+    "file": "05_GridCode/Permen_ESDM_20-2020_Aturan_Jaringan_Grid_Code_2020.pdf",
+    "title": "Peraturan Menteri ESDM Nomor 20 Tahun 2020 tentang Aturan Jaringan Sistem Tenaga Listrik (Grid Code)",
+    "authors_or_org": "Kementerian ESDM Republik Indonesia",
+    "year": 2020,
+    "url": "https://jdih.esdm.go.id/storage/document/PM%20ESDM%20No%2020%20Tahun%202020.pdf",
+    "topic": "8. Indonesian sources (SPLN, regulations, grid code)",
+    "supports": "Justifies 20 kV feeder fault clearing times (OCR/GFR at most 700 ms on feeders, 1 s incoming, 300 ms GFR-SBEF margin for resistance grounded systems) and positive-sequence reactive current injection by IBR during faults.",
+    "highlights": [
+      {
+        "page": 57,
+        "text": "gangguan phase ke phase, OCR incoming paling lama 1 s (satu second) dan penyulang (feeder) paling lama 700 ms"
+      },
+      {
+        "page": 57,
+        "text": "Setting selisih waktu antara GFR dan SBEF pada penyulang (feeder) diatur paling singkat 300 ms"
+      },
+      {
+        "page": 42,
+        "text": "selama gangguan, peralatan harus mengirim atau menyerap arus reaktif urutan positif"
+      }
+    ],
+    "key_values": {
+      "feeder_clearing_max_ms": 700,
+      "incoming_clearing_max_s": 1,
+      "GFR_SBEF_margin_min_ms": 300,
+      "min_reactive_current_pu_at_V0": 1.0,
+      "min_reactive_current_pu_at_V0p5": 0.9
+    }
+  },
+  {
+    "file": "05_GridCode/Permen_ESDM_02-2024_PLTS_Atap_2024.pdf",
+    "title": "Peraturan Menteri ESDM Nomor 2 Tahun 2024 tentang PLTS Atap yang Terhubung pada Jaringan Tenaga Listrik Pemegang IUPTLU",
+    "authors_or_org": "Kementerian ESDM Republik Indonesia",
+    "year": 2024,
+    "url": "https://jdih.esdm.go.id/storage/document/Permen%20ESDM%20Nomor%202%20Tahun%202024.pdf",
+    "topic": "8. Indonesian sources (SPLN, regulations, grid code)",
+    "supports": "Justifies modeling rooftop PV as inverter-interfaced generation sized by total inverter capacity with mandatory anti-islanding, over/under voltage and frequency, and overcurrent protection.",
+    "highlights": [
+      {
+        "page": 4,
+        "text": "Sistem PLTS Atap meliputi modul surya, inverter, sambungan listrik, dan sistem pengaman."
+      },
+      {
+        "page": 22,
+        "text": "Minimum memiliki fungsi proteksi keselamatan:"
+      }
+    ],
+    "key_values": {
+      "plug_and_play_limit_kW": 10
+    }
+  },
+  {
+    "file": "05_GridCode/Permen_ESDM_04-2009_Aturan_Distribusi.pdf",
+    "title": "Peraturan Menteri ESDM Nomor 04 Tahun 2009 tentang Aturan Distribusi Tenaga Listrik",
+    "authors_or_org": "Kementerian ESDM Republik Indonesia",
+    "year": 2009,
+    "url": "(local copy)",
+    "topic": "8. Indonesian sources (SPLN, regulations, grid code)",
+    "supports": "Justifies basing 20 kV feeder protection on the PLN protection pattern SPLN 52-3:1983 and requiring DG (PSKM) protection for phase and ground short circuit, reverse power, voltage and frequency.",
+    "highlights": [
+      {
+        "page": 15,
+        "text": "Sistem proteksi tergantung dari pola sistem yang diterapkan pada sistem distribusi"
+      },
+      {
+        "page": 15,
+        "text": "Pola Pengamanan Sistem 6 kV dan 20 kV SPLN 52-3 : 1983"
+      },
+      {
+        "page": 16,
+        "text": "dilengkapi dengan proteksi arus hubung singkat fasa-fasa dan fasa-tanah, proteksi daya balik"
+      }
+    ],
+    "key_values": {}
+  }
+]

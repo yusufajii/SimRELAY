@@ -1,0 +1,96 @@
+[
+ {
+  "file": "08_Archive/Yusmartato_OCR_GFR_GILamhotma_JET-UISU_2016.pdf",
+  "title": "Analisa Relai Arus Lebih dan Relai Gangguan Tanah pada Penyulang LM5 di Gardu Induk Lamhotma",
+  "authors_or_org": "Yusmartato, Yusniati, JET UISU vol. 1 no. 2",
+  "year": 2016,
+  "url": "https://jurnal.uisu.ac.id/index.php/jet/article/download/200/171",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [
+   {
+    "page": 5,
+    "text": "kV) di Gardu Induk Lamhotma adalah sebesar"
+   },
+   {
+    "page": 5,
+    "text": "2,962 MVA. Maka impedansi sumber (Xs) adalah :"
+   }
+  ],
+  "key_values": "150 kV busbar 2,962 MVA (11.4 kA), Medan"
+ },
+ {
+  "file": "08_Archive/Yusniati_KinerjaCB150kV_GILamhotma_SEMNASTEK-UISU_2019.pdf",
+  "title": "Analisis Kinerja Circuit Breaker pada Sisi 150 kV Gardu Induk Lamhotma",
+  "authors_or_org": "Yusniati, E. S. Nasution, R. I. Pangestu, SEMNASTEK UISU",
+  "year": 2019,
+  "url": "https://jurnal.uisu.ac.id/index.php/semnastek/article/download/1358/1051",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [],
+  "key_values": "Same substation as above, breaker performance"
+ },
+ {
+  "file": "08_Archive/Yulyawan_Pengetanahan_GI_70ke150kV_Elposys_2022.pdf",
+  "title": "Studi Evaluasi Pengetanahan Gardu Induk dengan Adanya Perubahan Tegangan Sistem dari 70 kV Menjadi 150 kV",
+  "authors_or_org": "E. K. Yulyawan, M. A. Baihaqi, ELPOSYS Polinema vol. 9 no. 1",
+  "year": 2022,
+  "url": "https://jurnal.polinema.ac.id/index.php/elposys/article/download/607/344/1599",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [
+   {
+    "page": 3,
+    "text": "MVASC 3 phase adalah 2 x 819,89 MVA = 1639,775 MVA."
+   }
+  ],
+  "key_values": "150 kV busbar 1,639.8 MVA (6.3 kA)"
+ },
+ {
+  "file": "08_Archive/AJEETECH_KoordinasiOCR_GINaganRaya_2024.pdf",
+  "title": "Analisis Koordinasi Proteksi Overcurrent Relay Gangguan Fasa pada Penyulang NG-02 Peunaga Meulaboh",
+  "authors_or_org": "AJEETECH vol. 4 no. 1",
+  "year": 2024,
+  "url": "https://ejournal.unida-aceh.ac.id/ajeetech/article/download/798/614/3244",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [
+   {
+    "page": 5,
+    "text": "Incoming untuk Gardu Induk Nagan Raya adalah sebesar"
+   }
+  ],
+  "key_values": "Uses 25 kA, the SPLN 20 kV incoming rating, as the 150 kV source level: the same mix-up as the 25 kA of v1.2"
+ },
+ {
+  "file": "08_Archive/Multi_OCR_GFR_TrafoGI_Sainstech-ISTN.pdf",
+  "title": "Analisa Proteksi OCR dan GFR pada Transformator Daya Gardu Induk (Cawang Lama)",
+  "authors_or_org": "A. Multi, T. Addaus, Sainstech ISTN",
+  "year": "",
+  "url": "https://journal.istn.ac.id/index.php/sainstech/article/download/1215/819",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [],
+  "key_values": "Transformer OCR and GFR settings, no usable 150 kV level"
+ },
+ {
+  "file": "08_Archive/Pratomo_PerancanganGI150kV_Muna_UNSRAT.pdf",
+  "title": "Analisa Perancangan Gardu Induk 150 kV di Kabupaten Muna",
+  "authors_or_org": "A. A. Pratomo, L. Patras, H. Tumaliang, UNSRAT",
+  "year": "",
+  "url": "http://repo.unsrat.ac.id/3585/1/Jurnal_Artikel%20Ilmiah_a.n_Adhitya%20A.%20Pratomo.pdf",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [],
+  "key_values": "Design study, 150 kV breakers 12.5 kA, no fault level"
+ },
+ {
+  "file": "08_Archive/Efendi_HubungSingkat_GIPadangLuar_JIMT_2026.pdf",
+  "title": "Studi Analisis Gangguan Hubung Singkat di Gardu Induk Padang Luar PT PLN (Persero) ULTG Bukittinggi",
+  "authors_or_org": "R. Efendi, Yulisman, M. Kamil, JIMT vol. 10 no. 10",
+  "year": 2026,
+  "url": "user download",
+  "topic": "Archive: 150 kV busbar fault level alternatives considered for 2.1.1 and not adopted",
+  "highlights": [
+   {
+    "page": 1,
+    "text": "untuk gangguan tiga fasa sebesar 11,056 kA pada Bus 150 kV"
+   }
+  ],
+  "key_values": "150 kV bus three-phase fault 9.7 to 11.1 kA (ETAP)"
+ }
+]
