@@ -1,4 +1,4 @@
-# Folder handover: posisi terakhir proyek (28 November 2026)
+# Folder handover: posisi terakhir proyek (1 Desember 2026)
 
 Baca berurutan:
 
@@ -12,6 +12,7 @@ Baca berurutan:
    `SIMRELAY2_STAGE1.md` bagian 6 dan 7).
 7. `docs/handover/POC.md` untuk milestone PoC (150 kasus pilot dari PoU, rencana uji algoritma adaptif, 29 November 2026).
 8. `docs/handover/CAMPAIGN_SR2.md` untuk pemetaan campaign ke kriteria DP-2 dan rencana uji adaptability (catatan, belum dibangun).
+9. `docs/handover/DEMO_LAPTOP.md` untuk menjalankan ulang batch DEMO1 di komputer lain.
 
 ## Progres terakhir
 
@@ -23,6 +24,13 @@ Baca berurutan:
 | 28 Nov 2026 | Hasil, cara membuat, dan design rule paper disimpan; catatan SimRELAY 2 ditulis |
 | 28 Nov 2026 | Legasi dikunci (tag `v1.0-phasor`, PR #9); SimRELAY 2 tahap 1 dibangun di `v2/phasor-sil`: jaringan 20 kV 50 Hz, SV, GOOSE, antarmuka CB, UI baru, validasi lolos |
 | 29 Nov 2026 | PoC di SimRELAY 2: 150 kasus PoU statis, BASE, DS-1, DS-2, LUT-1, LUT-2 (759 run); gagal turun dari 64 % ke 36 % (DS-1) dan 37 % (LUT-2); F-2 butuh elemen directional (`POC.md` bagian 6) |
+| 29 Nov 2026 | Definisi F-2 diperbaiki (trip di hilir primer menjadi `F-2D`, informasi saja); model Simulink per komponen (MU, OCR, CB, DER, jaringan komunikasi); PoC bisa dijalankan dari UI |
+| 30 Nov 2026 | Semua skema di Tier III; unit pusat P (MMS RPT dan SG), DER masuk atau lepas di tengah run, uji adaptabilitas (`t_adapt`); batch DEMO1 72 run dan runner laptop (`DEMO_LAPTOP.md`); PR #10 sampai #12 digabung ke `main` |
+
+## Langkah berikutnya (1 Desember 2026)
+
+Keputusan yang masih ditunggu dari pengguna ada di `CAMPAIGN_SR2.md` bagian 7, `SIMRELAY2_STAGE1.md` bagian 4, dan
+`POC.md` bagian "Catatan diskusi yang ditunda". Pekerjaan sebelum campaign seleksi DP-2 ada di `CAMPAIGN_SR2.md` bagian 6.
 
 ## Lokasi data penting (tidak ada di git)
 

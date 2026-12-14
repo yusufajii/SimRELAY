@@ -1,0 +1,549 @@
+[
+ {
+  "file": "01_IEEE34/IEEE-PES_Kersting_RadialDistributionTestFeeders_2001.pdf",
+  "title": "Radial Distribution Test Feeders",
+  "authors_or_org": "W. H. Kersting, IEEE PES Distribution System Analysis Subcommittee",
+  "year": 2001,
+  "url": "https://cmte.ieee.org/pes-testfeeders/wp-content/uploads/sites/167/2017/08/testfeeders.pdf",
+  "topic": "1. IEEE 34 Node Test Feeder",
+  "supports": "Defines the IEEE 34 Node Test Feeder (24.9 kV Arizona feeder, two in-line step regulators, shunt capacitors modeled as constant susceptance) used as the base network.",
+  "highlights": [
+   {
+    "page": 5,
+    "text": "feeder’s nominal voltage is 24.9 kV.  It is characterized by:"
+   },
+   {
+    "page": 5,
+    "text": "Two in-line regulators required to maintain a good"
+   },
+   {
+    "page": 3,
+    "text": "Voltage regulators are assumed to be"
+   },
+   {
+    "page": 1,
+    "text": "The capacitors are modeled as constant"
+   }
+  ],
+  "key_values": "Nominal voltage 24.9 kV; two in-line step-type regulators; in-line transformer to 4.16 kV; regulator bandwidth 2.0 V (13-node example); capacitors as constant susceptance at nameplate kVAr"
+ },
+ {
+  "file": "01_IEEE34/IEEE-PES_Schneider_DesignBasisIEEETestFeeders_2018.pdf",
+  "title": "Analytic Considerations and Design Basis for the IEEE Distribution Test Feeders (accepted manuscript)",
+  "authors_or_org": "K. P. Schneider, B. A. Mather, B. C. Pal, C.-W. Ten, G. J. Shirek, H. Zhu, J. C. Fuller, J. L. R. Pereira, L. F. Ochoa, L. R. de Araujo, R. C. Dugan, S. Matthias, S. Paudyal, T. E. McDermott, W. Kersting (IEEE Trans. Power Systems 33(3))",
+  "year": 2018,
+  "url": "https://www.osti.gov/pages/servlets/purl/1432185",
+  "topic": "1. IEEE 34 Node Test Feeder",
+  "supports": "States the design purpose of the 34 Node feeder (very long feeder needing voltage regulators) and the requirement to apply Carson's equations for line impedances.",
+  "highlights": [
+   {
+    "page": 4,
+    "text": "34 Node Test Feeder – a very long feeder requiring the"
+   },
+   {
+    "page": 4,
+    "text": "application of voltage regulators to satisfy ANSI"
+   }
+  ],
+  "key_values": "34 Node feeder designed to test regulator application against ANSI C84.1 voltage limits"
+ },
+ {
+  "file": "06_Papers/IowaState_EE455_ModifiedCarsonSeriesImpedance_2017.pdf",
+  "title": "EE455 Introduction to Energy Distribution Systems: Modeling Series Impedance of Overhead and Underground Lines",
+  "authors_or_org": "Z. Wang, Iowa State University (based on Kersting, Distribution System Modeling and Analysis, 4th ed.)",
+  "year": 2017,
+  "url": "https://wzy.ece.iastate.edu/Courses/EE455/05%20EE455%20Modeling%20Series%20Impedance.pdf",
+  "topic": "1. IEEE 34 Node Test Feeder",
+  "supports": "Open derivation of the modified Carson equations and Kron reduction used to build the 3x3 phase impedance matrices of the IEEE 34 line configurations.",
+  "highlights": [
+   {
+    "page": 25,
+    "text": "will be used to compute the primitive"
+   },
+   {
+    "page": 32,
+    "text": "Kron reduction will reduce the matrices to"
+   }
+  ],
+  "key_values": "Modified Carson equations (Kersting eqs. 28 and 29); Kron reduction to 3x3, 2x2 phase impedance matrices; 60 Hz, 100 ohm-m earth resistivity assumptions in the source text"
+ },
+ {
+  "file": "02_IEC/Schneider_CT158_CalculationShortCircuitCurrents_2000.pdf",
+  "title": "Cahier Technique no. 158: Calculation of short-circuit currents",
+  "authors_or_org": "B. de Metz-Noblat, F. Dumas, C. Poulain, Schneider Electric",
+  "year": 2000,
+  "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/3357/3357-ect158.pdf",
+  "topic": "2. Infinite bus / Thevenin source equivalent",
+  "supports": "Justifies the Thevenin source impedance Zup = U^2/Ssc from the utility short-circuit power and the R/Z ratio of the upstream network (about 0.1 at 150 kV, 0.2 at 20 kV), following IEC 60909.",
+  "highlights": [
+   {
+    "page": 15,
+    "text": "short-circuit power Ssc in MVA."
+   },
+   {
+    "page": 15,
+    "text": "Rup / Zup ≈0.1 at 150 kV."
+   },
+   {
+    "page": 15,
+    "text": "Rup / Zup ≈0.2 at 20 kV;"
+   }
+  ],
+  "key_values": "Zup = U^2/Ssc; Rup/Zup about 0.1 at 150 kV (X/R about 10), 0.2 at 20 kV, 0.3 at 6 kV"
+ },
+ {
+  "file": "06_Papers/Wibisono_SettingOCRGFRRecloserGIRawalo_Transient_2020.pdf",
+  "title": "Analisis Setting Relai OCR, GFR, dan Recloser Pasca Rekonfigurasi Penyulang RWO 05 dan RWO 07 Gardu Induk Rawalo Menggunakan ETAP 12.6",
+  "authors_or_org": "I. H. Wibisono, Hermawan, Susatyo Handoko, Transient (Universitas Diponegoro) vol. 9 no. 4",
+  "year": 2020,
+  "url": "https://ejournal3.undip.ac.id/index.php/transient/article/download/28411/pdf",
+  "topic": "2. Infinite bus / Thevenin source equivalent",
+  "supports": "Gives a real PLN 150/20 kV substation source (short-circuit level 6063 MVA, 60 MVA 12.5 % transformer, 50 Hz), IEC standard inverse OCR/GFR and a 0.3 to 0.5 s grading time used in Indonesian practice.",
+  "highlights": [
+   {
+    "page": 3,
+    "text": "MVA hubung singkat GI Rawalo 6063,13"
+   },
+   {
+    "page": 1,
+    "text": "Grading time peralatan proteksi setting existing dan resetting sudah sesuai dengan standar IEC"
+   }
+  ],
+  "key_values": "Ssc 150 kV bus 6063.13 MVA; transformer 60 MVA, Z 12.5 %; IEC standard inverse; grading time 0.3 to 0.5 s"
+ },
+ {
+  "file": "06_Papers/IowaState_EE455_ModelingStepVoltageRegulators_2017.pdf",
+  "title": "EE455 Introduction to Energy Distribution Systems: Modeling Voltage Regulators",
+  "authors_or_org": "Z. Wang, Iowa State University (based on Kersting, Distribution System Modeling and Analysis, 4th ed.)",
+  "year": 2017,
+  "url": "https://wzy.ece.iastate.edu/Courses/EE455/08%20EE455%20Modeling%20Voltage%20Regulators.pdf",
+  "topic": "3. Step voltage regulator and shunt capacitor",
+  "supports": "Justifies the step voltage regulator model as an autotransformer with a reversing switch, +/-10 % range in 32 steps, bandwidth, time delay and line drop compensator.",
+  "highlights": [
+   {
+    "page": 38,
+    "text": "contain a reversing switch enabling a ±10%"
+   },
+   {
+    "page": 38,
+    "text": "regulator range, usually in 32 steps."
+   },
+   {
+    "page": 53,
+    "text": "The purpose of the line drop compensator is to model the voltage drop of"
+   }
+  ],
+  "key_values": "Range +/-10 % in 32 steps (0.625 % per step, 0.75 V on 120 V base); bandwidth example 2 V at 122 V set point; time delay; LDC R and X settings"
+ },
+ {
+  "file": "02_IEC/ABB_CTRequirementsProtectionRelays_2005.pdf",
+  "title": "Current Transformer Requirements for Non-Directional Overcurrent Protection, Application Note",
+  "authors_or_org": "ABB Oy Distribution Automation",
+  "year": 2004,
+  "url": "https://library.e.abb.com/public/eb71e99b34df40fac2256f230034b639/applicationCTreqENa.pdf",
+  "topic": "4. Current transformer saturation and accuracy class",
+  "supports": "Justifies IEC protection CT accuracy class 5P/10P and accuracy limit factor (actual ALF from burden) used for the OCR/EFR CT model.",
+  "highlights": [
+   {
+    "page": 6,
+    "text": "of type 5P10 has the accuracy class 5P and the accuracy limit factor 10."
+   },
+   {
+    "page": 6,
+    "text": "The accuracy classes 5P and 10P are both suitable for non-directional overcurrent"
+   }
+  ],
+  "key_values": "5P: 5 % composite error at ALF x In; 10P: 10 %; Fa = Fn (Sin + Sn)/(Sin + Sa)"
+ },
+ {
+  "file": "02_IEC/Schneider_CT195_CurrentTransformersSpecErrors_2000.pdf",
+  "title": "Cahier Technique no. 195: Current transformers: specification errors and solutions",
+  "authors_or_org": "P. Fonti, Schneider Electric",
+  "year": 2000,
+  "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/3334/3334-ect195.pdf",
+  "topic": "4. Current transformer saturation and accuracy class",
+  "supports": "Explains IEC 5P/10P CT classes, accuracy limit factor and knee voltage relations used to parameterize the CT magnetizing branch.",
+  "highlights": [
+   {
+    "page": 7,
+    "text": "A 15 VA-5P20 CT has a guaranteed error of less"
+   },
+   {
+    "page": 8,
+    "text": "accuracy limit of 10 % just like the class 10P CT."
+   }
+  ],
+  "key_values": "15 VA 5P20 example; Vk < V(5P) < V(10P)"
+ },
+ {
+  "file": "06_Papers/SEL_BeyondTheKneePoint_CTSaturation_2019.pdf",
+  "title": "Beyond the Knee Point: A Practical Guide to CT Saturation",
+  "authors_or_org": "A. Hargrave, M. J. Thompson, B. Heilman, Schweitzer Engineering Laboratories",
+  "year": 2018,
+  "url": "https://selinc.com/api/download/121665",
+  "topic": "4. Current transformer saturation and accuracy class",
+  "supports": "Justifies modeling CT saturation as a function of fault current, dc offset, X/R, burden and remanence, and the need to include remanent flux.",
+  "highlights": [
+   {
+    "page": 5,
+    "text": "current magnitude, dc offset, X over R ratio, burden, and"
+   },
+   {
+    "page": 6,
+    "text": "system, 43 percent had more than 40 percent remanence when"
+   },
+   {
+    "page": 6,
+    "text": "This phenomenon is called hysteresis."
+   }
+  ],
+  "key_values": "Survey: 43 % of 141 CTs had more than 40 % remanence; time to saturate depends on X/R, burden, remanence"
+ },
+ {
+  "file": "06_Papers/IPST_Chen_JilesAthertonCTParameterEstimation_2015.pdf",
+  "title": "Parameter Estimation for a Jiles-Atherton based Current Transformer core model",
+  "authors_or_org": "Y. Chen, D. S. Ouellette, P. A. Forsyth, P. G. McLaren, Y. Zhang (RTDS Technologies), IPST 2015",
+  "year": 2015,
+  "url": "https://www.ipstconf.org/papers/Proc_IPST2015/15IPST076.pdf",
+  "topic": "4. Current transformer saturation and accuracy class",
+  "supports": "Supports an EMT CT core model with hysteresis and remanence (Jiles-Atherton) and how its parameters are fitted from a B-H loop.",
+  "highlights": [
+   {
+    "page": 1,
+    "text": "saturation effects and can effectively represent the remanence"
+   },
+   {
+    "page": 1,
+    "text": "methodology to estimate the parameters for a J-A CT model"
+   }
+  ],
+  "key_values": "J-A parameters estimated from B-H loop; validated against generic EMT CT model"
+ },
+ {
+  "file": "02_IEC/ABB_InstrumentTransformersApplicationGuide_2004.pdf",
+  "title": "Instrument Transformers Technical Information and Application Guide",
+  "authors_or_org": "ABB Inc.",
+  "year": 2004,
+  "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+  "topic": "4. Current transformer saturation and accuracy class",
+  "supports": "Background on CT relaying accuracy classes (ANSI C/T), residual flux after DC offset, VT burdens and ferroresonance; complements the IEC class sources.",
+  "highlights": [
+   {
+    "page": 17,
+    "text": "Relaying accuracy classes for CTs are defined with a “C” or a “T”"
+   },
+   {
+    "page": 29,
+    "text": "a fairly high flux density. This is often referred to as residual"
+   }
+  ],
+  "key_values": "ANSI relaying classes C/T with 10 % error limit at 20 x rated current"
+ },
+ {
+  "file": "02_IEC/ABB_Vasudevan_InputSourcesProtectiveRelays_2015.pdf",
+  "title": "Input Sources for Protective Relays (CTs, VTs, CCVTs, NCITs)",
+  "authors_or_org": "K. Vasudevan, ABB",
+  "year": 2015,
+  "url": "https://library.e.abb.com/public/c8e53652ddf44af7827ee42d59172045/2015%20Input%20sources%20for%20protective%20relays_Vasudevan.pdf",
+  "topic": "5. Voltage transformer and directional polarizing",
+  "supports": "Justifies modeling the inductive VT as a small-rating transformer with low ratio and phase error (ideal-ratio VT feeding the directional element polarizing input).",
+  "highlights": [
+   {
+    "page": 11,
+    "text": "Designed for minimum ratio & phase angle error"
+   },
+   {
+    "page": 12,
+    "text": "Equivalent circuit of a VT"
+   }
+  ],
+  "key_values": "Inductive VT at distribution voltages; CCVT transients not relevant at 20 kV"
+ },
+ {
+  "file": "06_Papers/SEL_Zimmerman_FundamentalsDirectionalRelays_2010.pdf",
+  "title": "Fundamentals and Improvements for Directional Relays",
+  "authors_or_org": "K. Zimmerman, D. Costello, Schweitzer Engineering Laboratories",
+  "year": 2010,
+  "url": "https://selinc.com/api/download/7273",
+  "topic": "7. Directional overcurrent (67) and neutral overcurrent (51N)",
+  "supports": "Justifies the quadrature (90 degree) connection for the phase directional element (IA with VBC) and its maximum torque angle; also covers sequence-voltage polarizing for ground elements.",
+  "highlights": [
+   {
+    "page": 2,
+    "text": "relay. The directional element is “quadrature” polarized,"
+   },
+   {
+    "page": 2,
+    "text": "meaning the A-phase relay uses A-phase current and VBC"
+   },
+   {
+    "page": 2,
+    "text": "45 degrees. At the maximum torque angle, the relay picks up"
+   }
+  ],
+  "key_values": "Quadrature polarization IA vs VBC; MTA 45 degrees (current lagging unity power position)"
+ },
+ {
+  "file": "06_Papers/SEL_Yang_TestingIEC61850MergingUnits_2017.pdf",
+  "title": "Testing IEC 61850 Merging Units",
+  "authors_or_org": "Q. Yang, D. Keckalo, D. Dolezilek, E. Cenzon, Schweitzer Engineering Laboratories",
+  "year": 2017,
+  "url": "https://selinc.com/api/download/121664",
+  "topic": "6. IED / merging unit",
+  "supports": "Justifies the merging unit model publishing UCA 9-2LE sampled values at 80 samples per cycle (4000 samples/s at 50 Hz, 250 us frame interval).",
+  "highlights": [
+   {
+    "page": 5,
+    "text": "80 samples per power cycle. The nominal number of samples"
+   },
+   {
+    "page": 5,
+    "text": "per second is 4800 samples and 4000 samples for a 60 Hz and"
+   },
+   {
+    "page": 5,
+    "text": "frame intervals of 208 and 250 microseconds, respectively."
+   }
+  ],
+  "key_values": "80 samples/cycle; 4000 samples/s at 50 Hz; 250 us frame interval; SmpCnt 0 to 3999"
+ },
+ {
+  "file": "02_IEC/ABB_Schnakofsky_OverviewIEC61850_2014.pdf",
+  "title": "Overview of IEC 61850 (process bus and 9-2LE)",
+  "authors_or_org": "H. Schnakofsky, ABB",
+  "year": 2014,
+  "url": "https://library.e.abb.com/public/43a1a6f23091314ac1257d0e006ba244/Overview%20of%20IEC%2061850_Schnakofsky%202014.pdf",
+  "topic": "6. IED / merging unit",
+  "supports": "Confirms that the UCA 9-2LE guideline is a subset of IEC 61850-9-2 fixing 80 samples per period for protection.",
+  "highlights": [
+   {
+    "page": 46,
+    "text": "that defines a subset of IEC 61850-9-2."
+   },
+   {
+    "page": 47,
+    "text": "80 samples per period for protection and metering"
+   }
+  ],
+  "key_values": "9-2LE: 80 samples/period protection, 256 samples/period power quality; dataset 4 I + 4 U"
+ },
+ {
+  "file": "06_Papers/SEL_Zocholl_RelaysRespondHarmonicsSaturation_1998.pdf",
+  "title": "How Microprocessor Relays Respond to Harmonics, Saturation, and Other Wave Distortions",
+  "authors_or_org": "S. E. Zocholl, G. Benmouyal, Schweitzer Engineering Laboratories",
+  "year": 1998,
+  "url": "https://selinc.com/api/download/2464/?lang=en",
+  "topic": "6. IED / merging unit",
+  "supports": "Justifies the relay phasor estimation by a one-cycle (full-cycle) cosine/Fourier filter and shows its response to dc offset and CT saturation.",
+  "highlights": [
+   {
+    "page": 3,
+    "text": "For example, a 16 sample/cycle full cycle cosine filter[1] is particularly suited for protective"
+   }
+  ],
+  "key_values": "Full-cycle cosine filter, 16 samples/cycle; one-cycle window gives about one cycle phasor settling"
+ },
+ {
+  "file": "02_IEC/ABB_DAHandbook_8-2_RelayCoordination_2011.pdf",
+  "title": "Distribution Automation Handbook, Section 8.2 Relay Coordination",
+  "authors_or_org": "ABB Oy (1MRS757285)",
+  "year": 2011,
+  "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+  "topic": "7. Directional overcurrent (67) and neutral overcurrent (51N)",
+  "supports": "Gives the IEC 60255-151 inverse-time equation and constants (normal inverse k=0.14, alpha=0.02) and the grading margin built from relay tolerance, CB operating time, retardation and safety margin.",
+  "highlights": [
+   {
+    "page": 4,
+    "text": "The IEC 60255-151 and BS 142 standards define four characteristic time-current curve sets for inverse time"
+   },
+   {
+    "page": 9,
+    "text": "The selected curve type is normal inverse and the accuracy class E which equals 5%."
+   },
+   {
+    "page": 10,
+    "text": "of relay 1 is 1000 ms at 1200 A (4 x the set current), the required grading time can be calculated as follows:"
+   },
+   {
+    "page": 6,
+    "text": "is the circuit breaker operating time"
+   }
+  ],
+  "key_values": "NI: beta 0.14, alpha 0.02; VI 13.5/1.0; EI 80/2.0; LTI 120/1.0; start at 1.3 x setting; DT grading 150 ms (CB 50 ms); IDMT grading at least 360 ms"
+ },
+ {
+  "file": "02_IEC/ABB_DAHandbook_8-5_FeederShortCircuitProtection_2011.pdf",
+  "title": "Distribution Automation Handbook, Section 8.5 MV Feeder Short-circuit Protection",
+  "authors_or_org": "ABB Oy (1MRS757286)",
+  "year": 2011,
+  "url": "https://library.e.abb.com/public/988a7a9edcb81eb9c125795f0042da9a/DAHandbook_Section_08p05_Feeder_SC_Protection_757286_ENa.pdf",
+  "topic": "7. Directional overcurrent (67) and neutral overcurrent (51N)",
+  "supports": "Justifies the directional overcurrent relay as a dual-input element (CT current plus a polarizing voltage) with a level detector, and the trip path to the breaker.",
+  "highlights": [
+   {
+    "page": 13,
+    "text": "It is often a voltage but may alternatively be a current."
+   },
+   {
+    "page": 5,
+    "text": "Overcurrent relays trip the circuit breaker by energizing"
+   }
+  ],
+  "key_values": "Directional relay = directional element + level detector; polarizing quantity usually voltage"
+ },
+ {
+  "file": "02_IEC/ABB_VD4_MVVacuumCircuitBreakers12-24kV_Catalogue.pdf",
+  "title": "VD4 Medium voltage vacuum circuit-breakers 12 to 24 kV, 630 to 3150 A, 16 to 40 kA (catalogue)",
+  "authors_or_org": "ABB",
+  "year": 2009,
+  "url": "https://library.e.abb.com/public/050f1c7c18cd23dec125766c003835ec/TK%20521_VD4_40kA_E.pdf",
+  "topic": "8. Circuit breaker",
+  "supports": "Justifies the 20 kV breaker model timing: IEC 62271-100 vacuum breaker with opening time 33 to 60 ms and total breaking time 43 to 75 ms (about 2 to 4 cycles at 50 Hz).",
+  "highlights": [
+   {
+    "page": 7,
+    "text": "The VD4 circuit-breakers comply with the IEC 62271-100,"
+   },
+   {
+    "page": 16,
+    "text": "Opening time [ms] 33 ... 60"
+   },
+   {
+    "page": 16,
+    "text": "Total breaking time [ms] 43 ... 75"
+   }
+  ],
+  "key_values": "24 kV: opening 33 to 60 ms; arcing 10 to 15 ms; total breaking 43 to 75 ms; closing 60 to 80 ms; O-0.3 s-CO-15 s-CO"
+ },
+ {
+  "file": "01_IEEE34/IEEE-PES_Feeder34_DataFiles_2010.zip",
+  "title": "IEEE 34 Node Test Feeder data files (line, configuration, regulator, capacitor, load, transformer data and feeder description .doc)",
+  "authors_or_org": "IEEE PES Test Feeder Working Group",
+  "year": 2010,
+  "url": "https://cmte.ieee.org/pes-testfeeders/wp-content/uploads/sites/167/2017/08/feeder34.zip",
+  "topic": "1. IEEE 34 Node Test Feeder",
+  "supports": "Official numeric data of the 34 Node feeder (not a PDF; contains .xls and .doc files, not opened).",
+  "highlights": [],
+  "key_values": "Not a PDF: no highlights"
+ },
+ {
+  "file": "03_IEEE/IEEE-PSRC_CTSaturationCalculator_044.xls",
+  "title": "IEEE PSRC CT Saturation Calculator (spreadsheet)",
+  "authors_or_org": "IEEE PES Power System Relaying and Control Committee",
+  "year": 2003,
+  "url": "https://www.pes-psrc.org/kb/report/044.xls",
+  "topic": "4. Current transformer saturation and accuracy class",
+  "supports": "Reference CT saturation calculator (not a PDF; spreadsheet, not opened). Theory document not found as an official PDF.",
+  "highlights": [],
+  "key_values": "Not a PDF: no highlights"
+ },
+ {
+  "file": "06_Papers/Alfianto_KapasitasPMT_GIJajar150kV_UMS_2019.pdf",
+  "title": "Studi Penentuan Kapasitas Pemutus Tenaga Sisi Penyulang pada Transformator 60 MVA Gardu Induk Jajar 150 kV",
+  "authors_or_org": "Y. Alfianto, Universitas Muhammadiyah Surakarta (publikasi ilmiah S1)",
+  "year": 2019,
+  "url": "https://eprints.ums.ac.id/72811/1/D400150123_Yusuf%20Alfianto_Teknik%20Elektro.pdf",
+  "topic": "2. Infinite bus / Thevenin source equivalent",
+  "supports": "Gives a real Java 150 kV busbar fault level from PLN data (GI Jajar, Surakarta: 40 kA three-phase, 10,392 MVA), the upper end of the range that brackets the 25 kA design assumption of 2.1.1 (GI Rawalo 23.3 kA in Wibisono 2020).",
+  "highlights": [
+   {
+    "page": 8,
+    "text": "Data arus hubung singkat 3 fasa pada sisi primer Gardu Induk Jajar adalah 40 kA"
+   },
+   {
+    "page": 7,
+    "text": "diperoleh dari PT. PLN (Persero) Rayon Surakarta"
+   },
+   {
+    "page": 17,
+    "text": "adalah sebesar 40 kA yang"
+   }
+  ],
+  "key_values": "I_sc3 150 kV busbar 40 kA (PLN Rayon Surakarta); MVAsc 10,392 MVA; 20 kV busbar 12.4 kA with a 60 MVA transformer"
+ },
+ {
+  "file": "06_Papers/Lubis_KapasitasPMT_GISeiRaya150kV_J3EIT_2017.pdf",
+  "title": "Penentuan Kapasitas Pemutus Tenaga Sisi 20 kV pada Gardu Induk Sei. Raya",
+  "authors_or_org": "C. F. Lubis, J3EIT Universitas Tanjungpura vol. 5 no. 3",
+  "year": 2017,
+  "url": "https://jurnal.untan.ac.id/index.php/j3eituntan/article/view/21890",
+  "doi": "10.26418/j3eit.v5i3.21890",
+  "topic": "2. Infinite bus / Thevenin source equivalent",
+  "supports": "Gives the weakest real PLN 150 kV busbar fault level found (GI Sei Raya, Pontianak, West Kalimantan: 5.7 kA, 1,480.9 MVA, PLN APDP Kalbar data): the low end of the grid strength sensitivity range of 2.1.1.",
+  "highlights": [
+   {
+    "page": 7,
+    "text": "150 kV Gardu Induk Sei. Raya sebesar 5,7 kA yang"
+   },
+   {
+    "page": 7,
+    "text": "diperoleh dari PT. PLN (Persero) APDP Kalimantan"
+   },
+   {
+    "page": 7,
+    "text": "primer Gardu Induk Sei. Raya sebesar 1480,903"
+   }
+  ],
+  "key_values": "I_sc3 150 kV busbar 5.7 kA (PLN APDP Kalbar); MVAsc 1,480.9 MVA"
+ },
+ {
+  "file": "04_SPLN/SPLN_T3.007-2-2016_Spesifikasi_Transformator_Tenaga_150-22-10kV.pdf",
+  "title": "SPLN T3.007-2:2016 Spesifikasi Transformator Tenaga Bagian 2: Transformator 150/22/10 kV",
+  "authors_or_org": "PT PLN (Persero), Lampiran Peraturan Direksi No. 0030.P/DIR/2018",
+  "year": 2016,
+  "url": "https://www.scribd.com/document/548292584/",
+  "topic": "2. Infinite bus / Thevenin source equivalent (substation transformer)",
+  "supports": "Substation transformer parameters: YNyn0+d with stabilizing delta tertiary, 50 Hz, 30 MVA (ONAN 18 / ONAF 30), 150/22/10 kV, taps 150 +/-8 x 1.25 % on the primary neutral side (1 to 17, rated tap 9), Table 4 for 30 MVA: no-load loss 18 kW, no-load current 0.2 %, load loss 67 kW, short-circuit impedance 12.5 % at the rated tap. Revision of SPLN 61:1997.",
+  "highlights": [
+   {
+    "page": 17,
+    "text": "dengan kelompok vektor YNyn0+d"
+   },
+   {
+    "page": 17,
+    "text": "Belitan delta (tersier) berfungsi sebagai stabilizing winding"
+   },
+   {
+    "page": 17,
+    "text": "Frekuensi pengenal (fr) adalah 50 Hz"
+   },
+   {
+    "page": 19,
+    "text": "Penomoran sadapan dimulai dari nomor 1 sampai dengan 17"
+   },
+   {
+    "page": 19,
+    "text": "Posisi tap pengenal nomor 9"
+   },
+   {
+    "page": 15,
+    "text": "Standar ini berlaku untuk transformator tenaga pasangan luar 150/22/10 kV"
+   },
+   {
+    "page": 18,
+    "text": "150 kV;"
+   },
+   {
+    "page": 18,
+    "text": "22 kV;"
+   },
+   {
+    "page": 18,
+    "text": "10 kV."
+   },
+   {
+    "page": 18,
+    "text": "Tegangan pengenal (Ur) masing-masing belitan"
+   },
+   {
+    "page": 20,
+    "text": "Tabel 4. Karakteristik tanpa beban dan berbeban"
+   },
+   {
+    "page": 20,
+    "text": "Table 4 row 30 MVA: 30 30 18 18 0,2 0,2 67 67 12,5 12,5 Nilai Nilai pabrikan pabrikan"
+   }
+  ],
+  "key_values": "S_T 30 MVA; 150/22/10 kV; YNyn0+d; uk 12.5 %; P_NL 18 kW; I_NL 0.2 %; P_LL 67 kW; tap 150 +/-8x1.25 %"
+ }
+]

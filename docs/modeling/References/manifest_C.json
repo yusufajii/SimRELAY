@@ -1,0 +1,587 @@
+[
+  {
+    "file": "02_IEC/SEL_Understanding_Validating_Ethernet_Networks_PAC_2014.pdf",
+    "title": "Understanding and Validating Ethernet Networks for Mission-Critical Protection, Automation, and Control Applications",
+    "authors_or_org": "S. Chelluri (NTPC); D. Dolezilek, J. Dearien, A. Kalra (Schweitzer Engineering Laboratories)",
+    "year": 2014,
+    "url": "https://selinc.com/api/download/104201/",
+    "topic": "1. IEC 61850 message types and transfer time classes",
+    "supports": "Justifies modelling GOOSE trip as transfer-time class TT6 (3 ms), MMS commands as type 2/3/7 (100-500 ms), SV as type 4, and GOOSE retransmission after a state change.",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "time of 3 milliseconds as Type 1A, Performance Class P2/P3."
+      },
+      {
+        "page": 5,
+        "text": "Enhancements to IEC 61850 documented in Edition 2"
+      },
+      {
+        "page": 3,
+        "text": "meet the 3-millisecond transmission time 99.9999 percent of"
+      },
+      {
+        "page": 9,
+        "text": "configured the IEDs to retransmit at 4, 8, and 16 milliseconds"
+      }
+    ],
+    "key_values": [
+      "TT6 = 3 ms (trips, blockings); TT5 = 10 ms; TT4 = 20 ms; TT3 = 100 ms; TT2 = 500 ms; TT1 = 1000 ms",
+      "Type 1A trip GOOSE max delay 3 ms; MMS medium speed <100 ms, low speed <500 ms; SV 4 ms",
+      "P2/P3: 3 ms for 99.9999 % of messages, never more than 18 ms",
+      "GOOSE retransmission tested at 4, 8, 16 ms after change of state"
+    ]
+  },
+  {
+    "file": "02_IEC/SEL_Station_Device_Network_Performance_Stress_2010.pdf",
+    "title": "Station Device and Network Communications Performance During System Stress Conditions",
+    "authors_or_org": "K. Leggett, R. Moxley, D. Dolezilek (Schweitzer Engineering Laboratories)",
+    "year": 2010,
+    "url": "https://selinc.com/api/download/7973/",
+    "topic": "1. IEC 61850 message types and transfer time classes",
+    "supports": "Justifies distinguishing performance class P1 (10 ms trip, distribution level) from P2/P3 (3 ms) when setting GOOSE latency budgets for a 20 kV feeder.",
+    "highlights": [
+      {
+        "page": 3,
+        "text": "IEC 61850 classifies application types based on how fast"
+      },
+      {
+        "page": 3,
+        "text": "IEC 61850 MESSAGE TYPES AND PERFORMANCES"
+      }
+    ],
+    "key_values": [
+      "Type 1A trip: P1 10 ms, P2/P3 3 ms",
+      "Type 1B other fast: P1 100 ms, P2/P3 20 ms",
+      "Type 2 medium speed 100 ms; Type 3 low speed 500 ms; Type 4 raw data (SV) P1 10 ms, P2/P3 3 ms; Type 5 file transfer >=1000 ms"
+    ]
+  },
+  {
+    "file": "02_IEC/ABB_Review_SR_IEC61850_Concept_2010.pdf",
+    "title": "The concept of IEC 61850 (ABB Review Special Report IEC 61850, pp. 6-12)",
+    "authors_or_org": "K.-P. Brand, W. Wimmer (ABB)",
+    "year": 2010,
+    "url": "https://library.e.abb.com/public/11e4150dd9002237c12577840039547f/06-12%20SA044_72dpi.pdf",
+    "topic": "1. IEC 61850 message types and transfer time classes",
+    "supports": "Justifies the service split used in the model (GOOSE for trips, SV for samples in the 3 ms class, MMS client-server for control) and microsecond-level synchronisation for SV.",
+    "highlights": [
+      {
+        "page": 5,
+        "text": "As a protection trip is time critical, with"
+      },
+      {
+        "page": 5,
+        "text": "The transfer of samples using the SV"
+      },
+      {
+        "page": 5,
+        "text": "the order of 1 µs!"
+      }
+    ],
+    "key_values": [
+      "Protection trip and SV allocated to 3 ms transfer class",
+      "Event time stamp accuracy 1 ms (SNTP); sample synchronisation about 1 µs"
+    ]
+  },
+  {
+    "file": "06_Papers/Jafary_RGOOSE_over_5G_Energies_2022.pdf",
+    "title": "Network Architecture for IEC61850-90-5 Communication: Case Study of Evaluating R-GOOSE over 5G for Communication-Based Protection",
+    "authors_or_org": "P. Jafary, A. Supponen, S. Repo (Tampere University); Energies 15(11):3915",
+    "year": 2022,
+    "url": "https://www.mdpi.com/1996-1073/15/11/3915",
+    "topic": "2. Wireless WAN for distribution automation",
+    "supports": "Justifies carrying R-GOOSE from field sites over a cellular (5G/4G) WAN through VPN/GRE tunnels and judging it against application-specific deadlines rather than the 3 ms substation class.",
+    "highlights": [
+      {
+        "page": 11,
+        "text": "Distribution Management System (DMS) are applied for less time-critical grid monitoring"
+      },
+      {
+        "page": 11,
+        "text": "class, the real-time requirement value is in the range of 10–1000 ms."
+      },
+      {
+        "page": 31,
+        "text": "4G communication had better latency characteristics as shown in Table 6."
+      }
+    ],
+    "key_values": [
+      "Local class <10 ms; Wide-area class 10-1000 ms; Remote (SCADA/DMS) >1 min",
+      "GOOSE-based logic selectivity 100 ms; communication-based LOM 300 ms; synchrophasor 50-500 ms"
+    ]
+  },
+  {
+    "file": "06_Papers/Kazme_5G_IEC61850_Latency_Energies_2025.pdf",
+    "title": "Evaluating 5G Communication for IEC 61850 Digital Substations: Historical Context and Latency Challenges",
+    "authors_or_org": "H. Z. Kazme, P. Westerlund, M. H. J. Bollen (Luleå University of Technology); Energies 18(16):4387",
+    "year": 2025,
+    "url": "https://www.mdpi.com/1996-1073/18/16/4387",
+    "topic": "2. Wireless WAN for distribution automation",
+    "supports": "Justifies modelling the wireless WAN link with a mean delay near 8.5 ms plus jitter and testing its effect on selectivity, instead of an ideal fixed delay.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "8.5 ms for the 5G network, which is significantly higher than that of a wired Ethernet"
+      },
+      {
+        "page": 1,
+        "text": "network. The results also indicate that the high latency and jitter compromise the selectivity"
+      }
+    ],
+    "key_values": [
+      "5G mean latency 8.5 ms (measured datasets)",
+      "Mean latency 12.0 ms after full packet reordering",
+      "Wired Ethernet reference latency 1.0 ms, jitter 0.1 ms"
+    ]
+  },
+  {
+    "file": "02_IEC/WPRC_Routable_GOOSE_SV_Overview_2021.pdf",
+    "title": "Applications, Overview, and Architectures of the Routable GOOSE and SV",
+    "authors_or_org": "J. Chai (Pepco), H. Falk (Out of the Box Consulting), M. Adamiak (Adamiak Consulting); Western Protective Relay Conference",
+    "year": 2021,
+    "url": "https://esic.wsu.edu/documents/2023/10/western-protective-relay-conference-2021-applications-overview-and-architectures-of-the-routable-goose-and-sv.pdf",
+    "topic": "2. Wireless WAN for distribution automation",
+    "supports": "Justifies using R-GOOSE (UDP/IP multicast, secured with a KDC) for recloser and DER signalling across the WAN, because Layer 2 GOOSE is dropped by routers.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "as it only had Layer 2 (Ethernet) addressing."
+      },
+      {
+        "page": 1,
+        "text": "report (now deprecated). The latest release of the 61850 standard (Edition 2 –"
+      },
+      {
+        "page": 6,
+        "text": "Routable message was created by adding a UDP-Multicast IP header to the message."
+      }
+    ],
+    "key_values": [
+      "IEC TR 61850-90-5 deprecated; R-GOOSE/R-SV defined in IEC 61850 Ed. 2 Amd. 1 (UDP multicast)"
+    ]
+  },
+  {
+    "file": "03_IEEE/5GPPP_Empowering_Vertical_Industries_5G_2020.pdf",
+    "title": "Empowering Vertical Industries through 5G Networks: Current Status and Future Trends (v1.0)",
+    "authors_or_org": "5G PPP Technology Board and 5G IA Verticals Task Force",
+    "year": 2020,
+    "url": "https://doi.org/10.5281/zenodo.3698113",
+    "topic": "2. Wireless WAN for distribution automation",
+    "supports": "Justifies the wireless WAN targets for grid automation traffic (URLLC slice, RTT below 5 ms as a best case, availability at least 99.99 %) and separation of SCADA and control traffic by network slicing.",
+    "highlights": [
+      {
+        "page": 52,
+        "text": "leading to very strict URLLC requirements around 4-5 ms"
+      },
+      {
+        "page": 53,
+        "text": "networks are related to low latency (Round-trip Time – RTT< 5 ms)"
+      },
+      {
+        "page": 53,
+        "text": "Reliability and availability should be above 99.99%."
+      }
+    ],
+    "key_values": [
+      "Smart grid self-healing URLLC 4-5 ms",
+      "Secondary substation RTT < 5 ms, availability > 99.99 %"
+    ]
+  },
+  {
+    "file": "06_Papers/Mederer_FailSafe_Adaptive_Protection_IEC61850_PESGM_2026.pdf",
+    "title": "Field-ready implementation of fail-safe adaptive protection relay schemes",
+    "authors_or_org": "C. Mederer, T. Lorz, J. Jaeger (FAU Erlangen-Nürnberg); IEEE PES GM 2026 (conference preprint)",
+    "year": 2026,
+    "url": "https://index.mirasmart.com/PESGM2026/PDFfiles/PESGM2026-001484.pdf",
+    "topic": "3. Control centre / setting-group change via MMS; centralised adaptive protection",
+    "supports": "Justifies the central adaptive unit writing settings and switching setting groups over IEC 61850 MMS with write confirmation, and a reserved fallback group on GOOSE-heartbeat loss (also topic 5).",
+    "highlights": [
+      {
+        "page": 3,
+        "text": "is based on IEC 61850 MMS, each write request triggers a"
+      },
+      {
+        "page": 2,
+        "text": "for writing, and one as a fallback in case of communication"
+      },
+      {
+        "page": 3,
+        "text": "timer exceeds a threshold of 120 ms, the IED activates its"
+      },
+      {
+        "page": 1,
+        "text": "about 100 ms. By implementing GOOSE communication,"
+      }
+    ],
+    "key_values": [
+      "Three setting groups: active, write, fallback",
+      "GOOSE heartbeat every 100 ms; IED fallback threshold 120 ms",
+      "RTU declares IED lost after two consecutive 300 ms cycles",
+      "Setting-group change about 100 ms (cited)",
+      "GOOSE-loss detection max time 1-60 s (cited prior work)"
+    ]
+  },
+  {
+    "file": "06_Papers/Memon_Adaptive_Protection_IEC61850_Offline_Energies_2020.pdf",
+    "title": "An Adaptive Protection for Radial AC Microgrid Using IEC 61850 Communication Standard: Algorithm Proposal Using Offline Simulations",
+    "authors_or_org": "A. A. Memon, K. Kauhaniemi (University of Vaasa); Energies 13(20):5316",
+    "year": 2020,
+    "url": "https://www.mdpi.com/1996-1073/13/20/5316",
+    "topic": "3. Control centre / setting-group change via MMS; centralised adaptive protection",
+    "supports": "Justifies the centralised option (central controller changes the active setting group) versus the decentralised option, and pre-planned setting groups derived from offline simulations.",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "can be implemented either in a centralized manner by using a microgrid central controller to change"
+      },
+      {
+        "page": 2,
+        "text": "breaker. The centralized adaptive protection scheme necessarily requires a redundant microgrid central"
+      }
+    ],
+    "key_values": [
+      "Setting groups per mode: higher group grid-connected, lower group islanded"
+    ]
+  },
+  {
+    "file": "06_Papers/Coffele_Adaptive_Overcurrent_Distribution_IEEE_TPWRD_2015.pdf",
+    "title": "An Adaptive Overcurrent Protection Scheme for Distribution Networks (author accepted manuscript)",
+    "authors_or_org": "F. Coffele, C. Booth, A. Dysko (University of Strathclyde); IEEE Trans. Power Delivery 30(2)",
+    "year": 2015,
+    "url": "https://strathprints.strath.ac.uk/53409/",
+    "topic": "3. Control centre / setting-group change via MMS; centralised adaptive protection",
+    "supports": "Justifies the layered architecture in which the relay trips autonomously on local data and the central coordination layer only adapts settings, so a communication failure leaves protection functional with non-optimised settings (also topic 5).",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "The execution layer is an autonomous layer, i.e. the tripping"
+      },
+      {
+        "page": 2,
+        "text": "coordination layer, the overcurrent protection is not affected."
+      },
+      {
+        "page": 2,
+        "text": "mean that the protection settings are not optimized until the"
+      }
+    ],
+    "key_values": [
+      "Three layers: execution (relays), coordination (adaptive), energy management"
+    ]
+  },
+  {
+    "file": "06_Papers/GutierrezRojas_Review_Adaptive_Protection_Communications_arXiv_2020.pdf",
+    "title": "Review of the State-of-the-Art on Adaptive Protection for Microgrids based on Communications",
+    "authors_or_org": "D. Gutierrez-Rojas, P. H. J. Nardelli, G. Mendes, P. Popovski; IEEE Trans. Industrial Informatics (arXiv:2007.13479)",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2007.13479",
+    "topic": "4. Adaptive protection reviews and methods",
+    "supports": "Justifies classifying the adaptive scheme by communication technology (wired/wireless incl. 4G), control approach (centralised/decentralised) and the risk of stationary settings when the central server is lost.",
+    "highlights": [
+      {
+        "page": 6,
+        "text": "The SCADA system is used to perform the online adaptive"
+      },
+      {
+        "page": 6,
+        "text": "communication capabilities with a central server, leaving all"
+      },
+      {
+        "page": 6,
+        "text": "protection devices operating with stationary settings or not"
+      }
+    ],
+    "key_values": []
+  },
+  {
+    "file": "06_Papers/Singh_Protection_Coordination_DER_Review_PCMP_2017.pdf",
+    "title": "Protection coordination in distribution systems with and without distributed energy resources - a review",
+    "authors_or_org": "M. Singh; Protection and Control of Modern Power Systems 2:27 (open access)",
+    "year": 2017,
+    "url": "https://doi.org/10.1186/s41601-017-0061-1",
+    "topic": "4. Adaptive protection reviews and methods",
+    "supports": "Justifies the problem statement (DER fault contribution causes overcurrent relay maloperation) and online setting update as the adaptive remedy.",
+    "highlights": [
+      {
+        "page": 5,
+        "text": "settings of over current relays are updated in online"
+      },
+      {
+        "page": 9,
+        "text": "current relay are re-defined which are mal-operating due"
+      }
+    ],
+    "key_values": []
+  },
+  {
+    "file": "03_IEEE/ORNL_Adaptive_Protective_Relay_Settings_Vision_2022.pdf",
+    "title": "Adaptive Protective Relay Settings - A Vision to the Future",
+    "authors_or_org": "S. Mukherjee, M. Marshall, T. Smith, E. Piesciorovsky, I. Snyder, C. Sticht (Oak Ridge National Laboratory)",
+    "year": 2022,
+    "url": "https://www.osti.gov/servlets/purl/1863312",
+    "topic": "4. Adaptive protection reviews and methods",
+    "supports": "Gives the working definition of adaptive relaying (online adjustment of settings to prevailing system conditions) used in the model.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "Abstract— Adaptive relaying utilizes the continuously changing"
+      },
+      {
+        "page": 1,
+        "text": "status of the power system as the basis for online adjustment of the"
+      }
+    ],
+    "key_values": []
+  },
+  {
+    "file": "06_Papers/GutierrezRojas_Adaptive_Protection_Cyber_Attacks_TCSII_2023.pdf",
+    "title": "Operational Issues on Adaptive Protection of Microgrids Due to Cyber Attacks (accepted version)",
+    "authors_or_org": "D. Gutierrez-Rojas, I. Demidov, A. Kontou, D. Lagos, S. Sahoo, P. J. Nardelli; IEEE Trans. Circuits and Systems II 70(8)",
+    "year": 2023,
+    "url": "https://vbn.aau.dk/ws/files/708673708/Operational_Issues_on_Adaptive_Protection_of_Microgrids_Due_to_Cyber_Attacks.pdf",
+    "topic": "5. Communication failure handling (fallback, data loss, bad data injection)",
+    "supports": "Justifies including false data injection on the setting-group channel as a failure mode of the centralised scheme (setting groups delivered from one central entity).",
+    "highlights": [
+      {
+        "page": 2,
+        "text": "Abstract—This brief shows how false data injection attacks"
+      },
+      {
+        "page": 2,
+        "text": "entity and the setting groups are delivered unidirectionally."
+      }
+    ],
+    "key_values": []
+  },
+  {
+    "file": "03_IEEE/NIST_SEMATECH_eHandbook_Ch5_Process_Improvement_DOE_2012.pdf",
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods, Chapter 5: Process Improvement (design of experiments)",
+    "authors_or_org": "NIST / SEMATECH",
+    "year": 2012,
+    "url": "https://itl.nist.gov/div898/handbook/toolaids/pff/pri.pdf",
+    "topic": "6. Design of experiments for simulation campaigns",
+    "supports": "Justifies the campaign design using a full factorial on the main factors and Latin square blocking of nuisance factors.",
+    "highlights": [
+      {
+        "page": 48,
+        "text": "Latin square designs, and the related Graeco-Latin square and"
+      },
+      {
+        "page": 61,
+        "text": "called a full factorial design in two levels."
+      }
+    ],
+    "key_values": [
+      "2-level full factorial with k factors has 2^k runs",
+      "Latin square blocks 2 nuisance factors; Graeco-Latin 3; Hyper-Graeco-Latin 4"
+    ]
+  },
+  {
+    "file": "03_IEEE/NIST_SEMATECH_eHandbook_Ch7_Product_Process_Comparisons_2012.pdf",
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods, Chapter 7: Product and Process Comparisons (section 7.2.4.1 confidence intervals for proportions)",
+    "authors_or_org": "NIST / SEMATECH",
+    "year": 2012,
+    "url": "https://itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf",
+    "topic": "6. Design of experiments for simulation campaigns",
+    "supports": "Justifies reporting misoperation rates with the Wilson score interval (recommended by Agresti-Coull and Brown-Cai-DasGupta) instead of the Wald interval.",
+    "highlights": [
+      {
+        "page": 45,
+        "text": "The method recommended by Agresti and Coull (1998) and also by Brown, Cai"
+      },
+      {
+        "page": 45,
+        "text": "and DasGupta (2001) (the methodology was originally developed by Wilson in"
+      }
+    ],
+    "key_values": [
+      "Wilson score interval (1927) for a binomial proportion"
+    ]
+  },
+  {
+    "file": "03_IEEE/Sandia_Helton_Davis_Latin_Hypercube_Sampling_SAND2001-0417_2002.pdf",
+    "title": "Latin Hypercube Sampling and the Propagation of Uncertainty in Analyses of Complex Systems (SAND2001-0417)",
+    "authors_or_org": "J. C. Helton, F. J. Davis (Sandia National Laboratories)",
+    "year": 2002,
+    "url": "https://doi.org/10.2172/806696",
+    "topic": "6. Design of experiments for simulation campaigns",
+    "supports": "Justifies Latin hypercube sampling of continuous campaign factors (fault resistance, DER output, fault location) for dense stratification with fewer runs than random sampling.",
+    "highlights": [
+      {
+        "page": 19,
+        "text": "Latin hypercube sampling can be viewed as a com-"
+      },
+      {
+        "page": 19,
+        "text": "cube sampling does have the property of densely"
+      }
+    ],
+    "key_values": [
+      "Each sample element weight wi = 1/nS"
+    ]
+  },
+  {
+    "file": "02_IEC/SEL_Line_Protection_Redundancy_Reliability_2011.pdf",
+    "title": "Line Protection: Redundancy, Reliability, and Affordability",
+    "authors_or_org": "E. O. Schweitzer III, D. Whitehead, H. J. Altuve Ferrer, D. A. Tziouvaras, D. A. Costello, D. Sánchez Escobedo (SEL)",
+    "year": 2011,
+    "url": "https://selinc.com/api/download/8483/",
+    "topic": "7. Evaluation of protection performance",
+    "supports": "Gives the dependability (trip for in-zone faults) and security (no trip for out-of-zone faults) definitions that map onto the confusion matrix of relay decisions.",
+    "highlights": [
+      {
+        "page": 3,
+        "text": "be sensitive, dependable (trip for all in-zone faults), and"
+      },
+      {
+        "page": 3,
+        "text": "secure (restrain for all out-of-zone faults or in the absence of"
+      },
+      {
+        "page": 8,
+        "text": "which component failures may cause a failure to trip (a"
+      }
+    ],
+    "key_values": []
+  },
+  {
+    "file": "03_IEEE/ORNL_NERC_Misoperations_Review_2021.pdf",
+    "title": "NERC MISOPS (ORNL/SPR-2021/2345)",
+    "authors_or_org": "C. Sticht (Oak Ridge National Laboratory)",
+    "year": 2021,
+    "url": "https://info.ornl.gov/sites/publications/Files/Pub170005.pdf",
+    "topic": "7. Evaluation of protection performance",
+    "supports": "Gives the NERC misoperation categories (failure to trip, slow trip, unnecessary trip) used as the failure classes F-1 to F-5 and the off-diagonal cells of the confusion matrix.",
+    "highlights": [
+      {
+        "page": 16,
+        "text": "1. Failure to Trip – During Fault – A failure of a Composite Protection System to operate for a"
+      },
+      {
+        "page": 16,
+        "text": "3. Slow Trip – During Fault – A Composite Protection System operation that is slower than"
+      },
+      {
+        "page": 16,
+        "text": "5. Unnecessary Trip – During Fault – An unnecessary Composite Protection System operation for"
+      }
+    ],
+    "key_values": [
+      "Unnecessary trips 95 % of reported misoperations in the five-year window"
+    ]
+  },
+  {
+    "file": "06_Papers/Almas_Vanfretti_Relay_Testing_RT_HIL_IPST_2013.pdf",
+    "title": "Methodologies for Power Protection Relay Testing: From Conventional to Real-Time Hardware-in-the-Loop (HIL) Simulation Approaches",
+    "authors_or_org": "M. S. Almas, L. Vanfretti (KTH); IPST 2013 Vancouver",
+    "year": 2013,
+    "url": "https://sites.ecse.rpi.edu/~vanfrl/documents/publications/conference/2013/CP044_IPST_Vancouver_protection_testing_RT.pdf",
+    "topic": "8. Software-in-the-loop / hardware-in-the-loop testing with IEC 61850",
+    "supports": "Justifies closed-loop testing of relay logic against a simulated network with GOOSE trip signals, as opposed to standalone open-loop injection.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "the utilization of GOOSE messages for status, control and"
+      },
+      {
+        "page": 1,
+        "text": "protection purposes puts an extra requirement to completely test"
+      }
+    ],
+    "key_values": []
+  },
+  {
+    "file": "06_Papers/Loenders_GOOSE_Performance_Testing_CHIL_KULeuven_2018.pdf",
+    "title": "Performance testing of IEC 61850 GOOSE messaging in a permissive transfer trip scheme with controller-hardware-in-the-loop (title per KU Leuven Lirias record)",
+    "authors_or_org": "R. Loenders, J. Beerten, D. Van Hertem (KU Leuven)",
+    "year": 2018,
+    "url": "https://lirias.kuleuven.be/retrieve/515363",
+    "topic": "8. Software-in-the-loop / hardware-in-the-loop testing with IEC 61850",
+    "supports": "Justifies evaluating GOOSE signalling dynamically in closed loop (latency and dependability) and the GOOSE retransmission model with minimum and maximum intervals.",
+    "highlights": [
+      {
+        "page": 1,
+        "text": "messaging. Dynamic system testing is suggested to evaluate real"
+      },
+      {
+        "page": 2,
+        "text": "acknowledgements, instead a retransmission mechanism is used."
+      },
+      {
+        "page": 3,
+        "text": "3ms for a trip and 20ms for a pilot signal."
+      }
+    ],
+    "key_values": [
+      "GOOSE retransmission min/max typically 2 ms and 2 s",
+      "Transfer time 3 ms for trip, 20 ms for pilot signal"
+    ]
+  },
+  {
+    "file": "02_IEC/IEC_60870-5-104_Interoperability_APP_V2_0_0_en.pdf",
+    "title": "Remote control protocol IEC 60870-5-104 Interoperability (APP V2.0.0)",
+    "authors_or_org": "Interoperability list (local copy, issuer as per document header)",
+    "year": 2025,
+    "url": "local copy",
+    "topic": "3. Control centre / setting-group change via MMS; centralised adaptive protection",
+    "supports": "Gives the SCADA telecontrol link timers (t0 to t3) used to bound the control-centre to RTU path and its loss detection, as a contrast to the MMS/GOOSE timing.",
+    "highlights": [
+      {
+        "page": 18,
+        "text": "Maximum range for timeouts t0 to t2: 1 s to 255 s, accuracy 1 s."
+      },
+      {
+        "page": 18,
+        "text": "Time-out for acknowledges in case of no data"
+      }
+    ],
+    "key_values": [
+      "t0 = 30 s, t1 = 15 s, t2 = 10 s, t3 = 20 s (default and selected values)"
+    ]
+  },
+  {
+    "file": "04_SPLN/SPLN_S3.001-2021_Peralatan_SCADA.pdf",
+    "title": "SPLN S3.001:2021 Peralatan SCADA",
+    "authors_or_org": "PT PLN (Persero)",
+    "year": 2021,
+    "url": "local copy",
+    "topic": "3. Control centre / setting-group change via MMS; centralised adaptive protection",
+    "supports": "Gives the PLN distribution SCADA response-time limits that bound the slow path between the control centre and field equipment.",
+    "highlights": [
+      {
+        "page": 39,
+        "text": "Response time pada sistem distribusi paling lambat dari"
+      },
+      {
+        "page": 39,
+        "text": "remote control 2 detik (untuk PMT/CB) dan 6"
+      }
+    ],
+    "key_values": [
+      "Distribution: telesignaling 6 s, telemetering 10 s, remote control 12 s (execution to status change at master station)",
+      "Transmission: telesignaling 3 s, telemetering 2 s, remote control 2 s (PMT/CB) and 6 s (others)"
+    ]
+  },
+  {
+    "file": "04_SPLN/SPLN_S5.001-2-2022_Teleinformasi_Data_Distribusi.pdf",
+    "title": "SPLN S5.001-2:2022 Teleinformasi Data Distribusi",
+    "authors_or_org": "PT PLN (Persero)",
+    "year": 2022,
+    "url": "local copy",
+    "topic": "3. Control centre / setting-group change via MMS; centralised adaptive protection",
+    "supports": "Justifies the 1 ms event time-stamp resolution and IEC 61850 signal typing for relays/IEDs and recloser (PBO/PMCB) data points reported to the DCC.",
+    "highlights": [
+      {
+        "page": 23,
+        "text": "sumber sinyal masukan alarm atau event dengan resolusi 1 mili detik."
+      },
+      {
+        "page": 57,
+        "text": "Sinyal TSS jika berasal dari relay/IED yang berbasis IEC 61850 maka menggunakan tipe"
+      }
+    ],
+    "key_values": [
+      "Event/alarm time-stamp resolution 1 ms"
+    ]
+  }
+]
